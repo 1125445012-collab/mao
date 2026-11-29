@@ -246,7 +246,7 @@ return `<div class="kc ${on?'on':''}" data-a="kpick" data-v="${k}" role="button"
 <div class="kn"><h3>${k}</h3><small>${b.en}</small></div>
 <div class="km">${M('體型',szn,PW3(sz))}${M('運動',LV[ex-1],PW(ex))}${M('陪伴',nd>=4?'高需求':nd==3?'中':'低需求',PW(nd))}${M('掉毛',LV[sh-1],PW(sh))}</div>
 <div class="kst">${kstT(on)}</div></div>
-<div class="kb" data-a="kflip"><div class="kbh"><img ${mdog(b,'sit','','face')} alt=""><div><small>${b.tag} · 壽命 ${LS[k]} 歲</small><h4>${k}</h4></div></div>
+<div class="kb" data-a="kflip"><div class="kbh"><img src="${A['ic_'+b.k]}" class="kic" alt=""><div><small>${b.tag} · 壽命 ${LS[k]} 歲</small><h4>${k}</h4></div></div>
 <h5>CARE · 四個照顧需求</h5><ul class="kbn"><li><b>運動</b><span>${b.n.act}</span></li><li><b>陪伴</b><span>${b.n.alone}</span></li><li><b>毛髮</b><span>${b.n.care}</span></li><li><b>花費</b><span>${b.n.cost}</span></li></ul>
 <div class="kbr"><b>REMINDER · 飼養提醒</b>${b.n.train}</div>
 <button class="kbk" data-a="kflip" aria-label="翻回正面">↻ 翻回正面</button></div></div></div>`}
