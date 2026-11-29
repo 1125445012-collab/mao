@@ -288,7 +288,7 @@ function leaf(pi){const it=SEQ[pi],d=it.d,el=document.createElement('article');e
 hdr=(ic,tp)=>`<div class="lh"><div><div class="ic">${ic}</div><div class="mt">${SG[si][0]} · DAY ${FS[si]}–${SG[si][2]}</div><div class="tm ${sd?'sd':''}">${sd?'● 突發事件':'◐ '+MD[d%4]} · ${tp}</div></div><div class="dy${it.t=='t'?' gh':''}"><small>DAY</small><b>${String(d).padStart(2,'0')}</b></div></div>`;
 if(it.t=='f'){const sc=(S.health+S.happy)/2,ln=sc>=75?'牠的一生沒有戲劇性的轉折，只是一天一天，被你放在心上。':sc>=50?'這一生裡有幾次你慢了一步，但你一直在，牠都看見了。':'這段路比你想像的更重。這不是失敗，而是真實的重量：陪一隻狗走完一生，本來就不輕。';
 el.innerHTML=`${hdr('★','回顧')}<h2>${S.name} 的一生</h2><p class="sc">${ln}</p><div class="btns"><button class="tr2" data-a="memo">查看回憶錄 →</button></div>`;return el}
-if(it.t=='t'){const x=D.t[it.i];el.dataset.k='t';if(it.i>=6)el.dataset.du=7500;el.innerHTML=`${hdr(x.ic,x.tp)}<div class="tw"><h2 class="tt2">${x.t}</h2><p class="tb">${fill(x.b)}</p></div>${ORN}<div class="pz"></div>`;return el}
+if(it.t=='t'){const x=D.t[it.i],tp=(D.tip||[])[it.i];el.dataset.k='t';el.dataset.du=it.i>=6?9000:tp?7000:3600;el.innerHTML=`${hdr(x.ic,x.tp)}<div class="tw"><h2 class="tt2">${x.t}</h2><p class="tb">${fill(x.b)}</p>${tp?`<p class="ttip"><b>小知識</b>${fill(tp)}</p>`:''}</div>${ORN}<div class="pz"></div>`;return el}
 const tag=TG[q.id],ec=E[q.id]&&E[q.id](),ex=(D.b4[q.id]||[]).filter(x=>S.ex.includes(x[0])).map(x=>x[1]),notes=[ec,...ex,tag&&bn[tag]].filter(Boolean),U={money:'花基金',time:'花時間',delay:'先放著'};
 el.dataset.id=q.id;if(sd)el.dataset.sd=1;
 el.innerHTML=`${hdr(q.icon,q.topic)}${sd?'<div class="tmr"><span>突發事件・15 秒內決定</span><em><i></i></em><b>15</b></div>':''}<h2>${q.title}</h2><p class="sc">${fill(SC[q.id]?SC[q.id]():q.scene)}</p>${notes.length?`<p class="nt">${notes.join('<br>')}</p>`:''}<div class="ops">${shuf(q.options.map((o,i)=>[o,i])).map(([o,oi],k)=>`<button class="opt" data-a="pick" data-i="${oi}"><i>${'ABC'[k]}</i><span><b>${fill(o.label)}</b><em>${o.uses.map(u=>U[u]).filter(Boolean).join(' · ')}</em></span></button>`).join('')}</div>`;return el}
@@ -317,17 +317,24 @@ function knowPop(lf,html){const m=document.createElement('div');m.className='knm
 const done=()=>{m.remove();tear(lf)};m.addEventListener('click',ev=>{if(ev.target.closest('.kn-go'))done()});m.addEventListener('keydown',ev=>{if(ev.key=='Escape')done()});
 document.body.append(m);const g=$('.kn-go',m);g&&g.focus({preventScroll:true})}
 /* 知識說明區：結果、為什麼、正確觀念、下次怎麼做；選項 0 是建議做法 */
-function knowHTML(e,oi,dv,hp){const k=(D.k||{})[e.id];if(!k)return'<div class="kn kn-0"><button class="tr2 kn-go" data-a="tear">翻到下一天 →</button></div>';
-const o=e.options[oi],best=e.options[0],V=[['做得好','v0'],['還可以更好','v1'],['需要調整','v2']][Math.min(oi,2)],
+/* 資料檢查：每一題都要有 D.k（缺少時在主控台提醒，畫面仍會顯示結果） */
+(D.q||[]).forEach(q=>{const k=(D.k||{})[q.id];if(!k||!k.why||!k.rule||!k.next||!(k.bad||[]).length)console.warn('[知識說明] 缺少或不完整：',q.id)});
+function knowHTML(e,oi,dv,hp){const k=(D.k||{})[e.id]||{},
+o=e.options[oi],best=e.options[0],V=[['做得好','v0'],['還可以更好','v1'],['需要調整','v2']][Math.min(oi,2)],
 fx=['健康','心情','羈絆'].map((n,i)=>dv[i]?`<em class="${dv[i]>0?'up':'dn'}">${n} ${dv[i]>0?'+':'−'}${Math.abs(dv[i])}</em>`:'').join(''),
 pre=(PRE[e.id]||[]).map(id=>SEQ.find(x=>x.t=='q'&&x.id==id)).filter(s=>s&&s.d<S.day).sort((a,b)=>a.d-b.d).map(s=>`DAY ${String(s.d).padStart(2,'0')}「${EV(s.id).title}」`),
-row=(n,t,d)=>`<div><dt><i>${n}</i>${t}</dt><dd>${d}</dd></div>`;
+row=(n,t,d)=>d?`<div><dt><i>${n}</i>${t}</dt><dd>${d}</dd></div>`:'',
+/* 選對：說明為什麼好；選另外兩個：先說這個做法的問題，再告訴他更好的做法 */
+why=oi?((k.bad||[])[oi-1]||'')+`更好的做法是「${fill(best.label)}」。`:'你選對了！'+fill(k.why||''),
+/* 下次怎麼做：把要記住的重點用顏色標出來 */
+nx=k.next?(k.key&&k.next.includes(k.key)?fill(k.next).replace(fill(k.key),`<mark class="kn-k">${fill(k.key)}</mark>`):fill(k.next)):'',
+cs=k.c!=null&&D.cs?`<p class="kn-c"><b>想學更多？</b>最後的「必修課・${D.cs[k.c]}」：${k.ch||''}</p>`:'';
 return`<div class="kn" role="region" aria-label="知識說明"><div class="kn-h"><b class="kn-v ${V[1]}">${V[0]}</b><small>WHY · 照顧小知識</small></div><h3 class="kn-t"><span>${e.icon||''}</span>DAY ${String(S.day).padStart(2,'0')}・${e.title}</h3><dl>
 ${row(1,'你的選擇造成什麼結果？',fill(o.result)+(hp&&o.helper?`（${o.helper}）`:'')+(fx?`<span class="kn-fx">${fx}</span>`:''))}
-${row(2,'為什麼這樣做比較好？',(oi?`更好的做法是「${fill(best.label)}」。`:'你選對了！')+fill(k.why))}
-${row(3,'正確的照顧觀念是什麼？',fill(k.rule))}
-${row(4,'如果下次遇到相同情況，應該怎麼處理？',fill(k.next))}</dl>
-${pre.length?`<p class="kn-l">還記得 ${pre.join('、')}學到的事嗎？</p>`:''}<button class="tr2 kn-go" data-a="tear">我懂了，翻到下一天 →</button></div>`}
+${row(2,'為什麼這樣做比較好？',why)}
+${row(3,'正確的照顧觀念是什麼？',fill(k.rule||''))}
+${row(4,'如果下次遇到相同情況，應該怎麼處理？',nx)}</dl>
+${pre.length?`<p class="kn-l">還記得 ${pre.join('、')}學到的事嗎？</p>`:''}${cs}<button class="tr2 kn-go" data-a="tear">我懂了，翻到下一天 →</button></div>`}
 /* 隨機突發事件視窗 */
 function plan(){return[]}
 function dayStart(){clearTimeout(S.pt);S.pend=0;if(S.sdDays.includes(S.day)&&!S.sdDone.includes(S.day)){S.pend=1;S.pt=setTimeout(showPop,2500+Math.random()*5500)}}
