@@ -221,6 +221,7 @@ body:has(.mm) #tskip{bottom:14px!important}
 .mdg.np,.ksc img.np{transform:translateX(-50%) scaleX(-1)}
 .mdg.np{height:72%}.mdg.np.play{height:66%}
 .nmp img.np,.kbh img.np{scale:-1 1}
+.kbh img.kic{width:54px;height:54px;flex:none;padding:7px;border-radius:50%;background:#F6EAD8}/* 卡片背面左上角：用犬種 icon（assets/icons） */
 .mdg.np{animation-name:mdgin}@keyframes mdgin{from{opacity:0;transform:translateX(calc(-50% + 26px)) scaleX(-1)}}
 /* 柴犬、柯基 SVG：半身圖貼齊下緣；朝左的翻成朝右 */
 .qz-dog.sv img{object-position:50% 100%}.qz-dog.sv.mir img{scale:-1 1}
