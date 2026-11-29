@@ -27,7 +27,7 @@ ${card('01', '為什麼要體驗 30 天？',
 ${card('02', '每天要做什麼？',
     `<div class="gd-leaf"><small>DAY 05 · 散步</small><b>雨天的散步時間</b><i class="gd-op"><em>A</em>穿雨衣出門走一圈</i><i class="gd-op on"><em>B</em>在家玩嗅聞遊戲</i><i class="gd-op"><em>C</em>今天先放著</i></div><img class="gd-p2" src="${img('cvBowl')}" alt="">`,
     `<ul class="gd-list"><li><b>1</b><span><strong>讀情境，做選擇。</strong>每天的日曆上有一件生活小事，從 A、B、C 裡選一個。選項下方會標示要「花時間」「花基金」，還是「先放著」。</span></li>
-<li><b>2</b><span><strong>撕下日曆，進入下一天。</strong>選完後日曆會自己翻頁。畫面上方的速度鈕可以暫停，或切換 1×、2×、4×。</span></li>
+<li><b>2</b><span><strong>看小知識，再撕下日曆。</strong>選完會出現說明：你的選擇造成什麼結果、為什麼、正確觀念，以及下次怎麼做。看完按「我懂了」翻到下一天。</span></li>
 <li><b class="im"><img src="${img('cgA')}" alt=""></b><span><strong>突發事件要 15 秒內決定。</strong>時間到沒選，就會當作「先放著」。</span></li>
 <li><b class="im"><img src="${img('cvHouse')}" alt=""></b><span><strong>第 7、14、21、28 天有親子任務。</strong>和家人聊一聊照顧、花費、看醫生和未來的安排。</span></li></ul>`, 1)}
 

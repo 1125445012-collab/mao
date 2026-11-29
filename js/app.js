@@ -69,10 +69,14 @@ const SCN={r_dinner:'dine',e_noeat:'dine',r_appetite:'dine',r_shop:'dine',r_groo
 const EV=id=>D.q.find(x=>x.id==id);
 let SEQ=[];
 function shuf(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a}
+/* 學習脈絡：PRE 列出「要先學過哪幾件事，才會遇到這件事」。同一階段內仍隨機排序，但一定先教觀念、再出現問題。
+   例：先「第一頓晚餐」學餵食 → 才會「突然不吃飯」；先「如廁訓練」→ 才會「隨地大小便」；先「陪伴與活動」→ 才會「咬壞家具」。 */
+const PRE={e_noeat:['r_dinner'],e_pee:['r_potty'],e_chew:['r_activity'],r_social:['r_activity'],r_groom:['r_activity'],e_itch:['r_checkup'],r_longplan:['r_overtime'],e_abnormal:['r_appetite'],e_medical:['e_abnormal','r_budget']};
+function tsort(a){const out=[],left=a.slice();while(left.length){const ok=left.filter(id=>!(PRE[id]||[]).some(p=>left.includes(p))),c=ok[Math.random()*ok.length|0];out.push(c);left.splice(left.indexOf(c),1)}return out}
 function buildSeq(){const q=id=>({t:'q',id}),x=i=>({t:'t',i});
-const ST=[{q:['r_dinner','r_safezone','e_noeat','r_potty','r_alone','e_pee'],t:[0]},{q:['r_family','r_activity','r_social','e_chew','r_groom'],t:[1,3]},{q:['r_overtime','r_longplan','r_shop','e_itch','r_checkup'],t:[2,4]},{q:['r_appetite','r_pace','e_abnormal','r_budget','e_medical'],t:[5],last:'r_final'}];
+const ST=[{first:'r_dinner',q:['r_safezone','e_noeat','r_potty','r_alone','e_pee'],t:[0]},{q:['r_family','r_activity','r_social','e_chew','r_groom'],t:[1,3]},{q:['r_overtime','r_longplan','r_shop','e_itch','r_checkup'],t:[2,4]},{q:['r_appetite','r_pace','e_abnormal','r_budget','e_medical'],t:[5],last:'r_final'}];
 const out=[];
-ST.forEach(s=>{const cs=shuf(s.q).map(q);if(s.last)cs.push(q(s.last));const n=cs.length,max=s.last?n-1:n,gaps=shuf(Array.from({length:max},(_,i)=>i+1)).slice(0,s.t.length).sort((a,b)=>a-b),ts=shuf(s.t);
+ST.forEach(s=>{const cs=tsort(s.q).map(q);if(s.first)cs.unshift(q(s.first));if(s.last)cs.push(q(s.last));const n=cs.length,max=s.last?n-1:n,gaps=shuf(Array.from({length:max},(_,i)=>i+1)).slice(0,s.t.length).sort((a,b)=>a-b),ts=shuf(s.t);
  cs.forEach((c,i)=>{out.push(c);const g=gaps.indexOf(i+1);if(g>=0)out.push(x(ts[g]))})});
 out.push(x(6));out.push(x(7));
 SEQ=out.map((o,i)=>({...o,d:i+1}));SEQ.push({t:'f',d:30})}
@@ -99,7 +103,7 @@ function cvStop(){CVA.forEach(a=>{try{a.cancel()}catch(e){}});CVA=[];CVT.forEach
 const CVX=k=>k=='dog'||k=='house'?[.5,1]:k=='cal'?[.5,0]:k=='pgC'?[.1,0]:[.5,.5];
 function cover(){S.step=0;S.reg=0;S.owner=null;const rg=$('.rgm');if(rg)rg.remove();S.kseen={};S.b='柴犬';cvStop();window.bgmRestart&&bgmRestart();
 const cvh=CVO.map(([k,a,x,y,w,h,c],i)=>`<div class="cvo ${c} ${k=='dog'?'':''}" data-k="${k}" style="left:calc(${x+w*CVX(k)[0]}/2576*100cqw - ${w*CVX(k)[0]}*var(--s));top:calc(${y+h*CVX(k)[1]}/1248*100cqh - ${h*CVX(k)[1]}*var(--s));width:calc(${w}*var(--s));--s:var(${c=='ttl'?'--k':'--u'});--t:${(4.4+i*.37%2.6).toFixed(2)}s;--l:${(-i*.7).toFixed(1)}s;--dy:${i%2?-2.4:-3.2}%;--r0:${i%2?-1.2:1}deg;--r1:${i%2?1:-1.2}deg"><div class="cvi"><img src="${A[a]}" alt="" draggable="false"></div></div>`).join('');
-app.innerHTML=`<section class="cvf" id="cv">${nav(-1)}<div class="hs" id="hs"><div class="cam" id="cam"><img class="hbg" src="${A.cvBg}" alt="毛評估所">${cvh}</div></div><div class="cmf"><h1 class="cmh2">領養前，<br>先過 <em>30</em> 天。</h1><p class="cms2"><b>30 DAYS</b>在迎接牠之前，先練習一起生活 30 天。</p><div class="cmb"><button class="go" data-a="start">開始體驗 →</button></div></div><p class="chint"><i></i>一頁日曆是一天・選完會自動翻到下一天</p><div class="rwf">${Object.values(B).map(b=>`<img src="${A[b.k]}" alt="">`).join('')}</div></section>`;scrollTo(0,0);cvPlay()}
+app.innerHTML=`<section class="cvf" id="cv">${nav(-1)}<div class="hs" id="hs"><div class="cam" id="cam"><img class="hbg" src="${A.cvBg}" alt="毛評估所">${cvh}</div></div><div class="cmf"><h1 class="cmh2">領養前，<br>先過 <em>30</em> 天。</h1><p class="cms2"><b>30 DAYS</b>在迎接牠之前，先練習一起生活 30 天。</p><div class="cmb"><button class="go" data-a="start">開始體驗 →</button></div></div><p class="chint"><i></i>一頁日曆是一天・選完看小知識，再翻到下一天</p><div class="rwf">${Object.values(B).map(b=>`<img src="${A[b.k]}" alt="">`).join('')}</div></section>`;scrollTo(0,0);cvPlay()}
 function cvPlay(){const cv=$('#cv'),hs=$('#hs'),cam=$('#cam');if(!hs)return;
 const fin=()=>{cvStop();cv.classList.add('idle','cta')};
 if(RM||matchMedia('(prefers-reduced-motion:reduce)').matches){fin();return}
@@ -301,10 +305,24 @@ function burstDog(bad){const r=$('#dw').getBoundingClientRect();burst(r.left+r.w
 function nar(d){const it=SEQ[S.pi];if(!it||it.t!='q')return;const q=EV(it.id),tg=q&&TG[q.id],n=tg&&B[S.b].n[tg];if(n)setTimeout(()=>say('<p>'+n+'</p>',1),500)}
 function say(x,raw){const sc=$('#scn');if(!sc)return;$$('.bub',sc).forEach(v=>v.remove());const d=document.createElement('div');d.className='bub';if(raw)d.innerHTML=x;else d.textContent=fill(x);sc.append(d);setTimeout(()=>d.remove(),7000)}
 function pick(btn){const lf=btn.closest('.leaf'),ops=btn.parentNode;if(ops.classList.contains('dn'))return;ops.classList.add('dn');
-const e=D.q.find(q=>q.id==lf.dataset.id),o=e.options[+btn.dataset.i],h0=S.health+S.happy,hp=apply(e,o);(S.hist=S.hist||[]).push({d:S.day,e,o});window.achCheck&&achCheck();
+const e=D.q.find(q=>q.id==lf.dataset.id),oi=+btn.dataset.i,o=e.options[oi],h0=S.health+S.happy,v0=[S.health,S.happy,S.trust],hp=apply(e,o);(S.hist=S.hist||[]).push({d:S.day,e,o});window.achCheck&&achCheck();
 $$('.opt',ops).forEach(x=>x.classList.add(x==btn?'on':'off'));
 say(o.result+(hp&&o.helper?'（'+o.helper+'）':''));hud();burstDog(S.health+S.happy<h0);
-clearTimeout(S.at);S.at=setTimeout(()=>tear(lf),1000/(S.sp||1))}
+/* 選完不自動翻頁：先出現知識說明區，看完按「我懂了」再翻到下一天 */
+clearTimeout(S.at);ops.insertAdjacentHTML('afterend',knowHTML(e,oi,[S.health,S.happy,S.trust].map((v,i)=>Math.round(v-v0[i])),hp));
+const kn=$('.kn',lf);if(kn){if(matchMedia('(max-width:900px)').matches)setTimeout(()=>{const sc=$('.lf-scene'),off=sc&&getComputedStyle(sc).position=='sticky'?sc.offsetHeight+12:90,y=btn.getBoundingClientRect().top+scrollY-off,y0=scrollY;scrollTo({top:y,behavior:RM?'auto':'smooth'});setTimeout(()=>{if(Math.abs(scrollY-y0)<2&&Math.abs(y-y0)>2)scrollTo(0,y)},700)},60);else lf.scrollTo({top:Math.max(0,kn.offsetTop-ops.offsetHeight-24),behavior:RM?'auto':'smooth'});setTimeout(()=>{const g=$('.kn-go',lf);if(g&&g.isConnected)g.focus({preventScroll:true})},450)}}
+/* 知識說明區：結果、為什麼、正確觀念、下次怎麼做；選項 0 是建議做法 */
+function knowHTML(e,oi,dv,hp){const k=(D.k||{})[e.id];if(!k)return'<div class="kn"><button class="tr2 kn-go" data-a="tear">翻到下一天 →</button></div>';
+const o=e.options[oi],best=e.options[0],V=[['做得好','v0'],['還可以更好','v1'],['需要調整','v2']][Math.min(oi,2)],
+fx=['健康','心情','羈絆'].map((n,i)=>dv[i]?`<em class="${dv[i]>0?'up':'dn'}">${n} ${dv[i]>0?'+':'−'}${Math.abs(dv[i])}</em>`:'').join(''),
+pre=(PRE[e.id]||[]).map(id=>SEQ.find(x=>x.t=='q'&&x.id==id)).filter(s=>s&&s.d<S.day).sort((a,b)=>a.d-b.d).map(s=>`DAY ${String(s.d).padStart(2,'0')}「${EV(s.id).title}」`),
+row=(n,t,d)=>`<div><dt><i>${n}</i>${t}</dt><dd>${d}</dd></div>`;
+return`<div class="kn" role="region" aria-label="知識說明"><div class="kn-h"><b class="kn-v ${V[1]}">${V[0]}</b><small>WHY · 照顧小知識</small></div><dl>
+${row(1,'你的選擇造成什麼結果？',fill(o.result)+(hp&&o.helper?`（${o.helper}）`:'')+(fx?`<span class="kn-fx">${fx}</span>`:''))}
+${row(2,'為什麼這樣做比較好？',(oi?`比較好的做法是「${fill(best.label)}」。`:'你選了建議的做法。')+fill(k.why))}
+${row(3,'正確的照顧觀念是什麼？',fill(k.rule))}
+${row(4,'如果下次遇到相同情況，應該怎麼處理？',fill(k.next))}</dl>
+${pre.length?`<p class="kn-l">延續你在 ${pre.join('、')}學到的觀念</p>`:''}<button class="tr2 kn-go" data-a="tear">我懂了，翻到下一天 →</button></div>`}
 /* 隨機突發事件視窗 */
 function plan(){return[]}
 function dayStart(){clearTimeout(S.pt);S.pend=0;if(S.sdDays.includes(S.day)&&!S.sdDone.includes(S.day)){S.pend=1;S.pt=setTimeout(showPop,2500+Math.random()*5500)}}
