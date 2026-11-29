@@ -532,10 +532,37 @@ body:has(.rgm) #tskip{z-index:99999}
 .gd-out .o3{right:2%;top:16px;width:30%;transform:rotate(7deg);background:#22303a}.gd-out .o3 b{color:#F6E8CB}
 .gd-out .o3 i{width:56px;height:56px;margin-top:6px;background:#fff;border-radius:4px;background-image:linear-gradient(90deg,#22303a 50%,transparent 0),linear-gradient(#22303a 50%,transparent 0);background-size:14px 14px;background-color:#fff;box-shadow:inset 0 0 0 4px #fff}
 .gd-go{display:block;margin:20px auto 0}
+/* 翻頁說明書：所有頁疊在同一格（高度取最高的一頁，翻頁時視窗不會跳），一次只顯示一頁 */
+.gd-book{margin-top:16px;perspective:1800px}
+.gd-pages{display:grid}
+.gd-pg{grid-area:1/1;margin-top:0!important;padding-bottom:46px!important;visibility:hidden;opacity:0;pointer-events:none;border:1px solid var(--line9);box-shadow:inset 16px 0 18px -16px rgba(59,42,32,.3),0 14px 30px -20px rgba(59,42,32,.55);backface-visibility:hidden}
+.gd-pg.on{visibility:visible;opacity:1;pointer-events:auto}
+.gd-pg.out-nx,.gd-pg.out-pv{visibility:visible}
+.gd-pg.out-nx{z-index:2;transform-origin:left center;animation:gdTurn .62s cubic-bezier(.5,0,.7,.4) both}
+.gd-pg.in-nx{animation:gdUnder .62s ease both}
+.gd-pg.in-pv{z-index:2;transform-origin:left center;animation:gdBack .62s cubic-bezier(.2,.7,.3,1) both}
+.gd-pg.out-pv{animation:gdFade .5s ease both}
+@keyframes gdTurn{0%{transform:rotateY(0)}70%{opacity:1}100%{transform:rotateY(-105deg);opacity:0}}
+@keyframes gdUnder{from{opacity:.35;transform:scale(.985)}}
+@keyframes gdBack{0%{transform:rotateY(-105deg);opacity:0}30%{opacity:1}100%{transform:rotateY(0)}}
+@keyframes gdFade{to{opacity:0}}
+@media(prefers-reduced-motion:reduce){.gd-pg{animation:none!important}}
+.gd-folio{position:absolute;right:22px;bottom:14px;font:700 12px/1 var(--num);letter-spacing:.14em;color:#A8967F}
+.gd-nav{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:18px}
+.gd-nav [hidden]{display:none!important}
+.gd-pv,.gd-nx{height:44px;padding:0 20px;border-radius:99px;border:1px solid var(--line9);background:#fff;font:800 14.5px/1 var(--sans);color:var(--ink9);cursor:pointer;white-space:nowrap}
+.gd-nx{background:var(--ink9);border-color:var(--ink9);color:#FAF1E0}.gd-nx:hover{background:var(--or,#DE7228);border-color:var(--or,#DE7228)}
+.gd-pv:disabled{opacity:.35;cursor:default}
+.gd-nav .gd-go{margin:0}
+.gd-dots2{display:flex;gap:8px;align-items:center}
+.gd-dots2 button{width:9px;height:9px;padding:0;border:0;border-radius:99px;background:#D9C6AE;cursor:pointer;transition:width .25s,background .25s}
+.gd-dots2 button.on{width:26px;background:var(--or,#DE7228)}
 /* 中等寬度：右上角按鈕變窄，讓出位置給中間的步驟列 */
 @media(max-width:1919px){#gdb span{font-size:0}#gdb span::after{content:"說明";font-size:12.5px}#gdb{padding:0 11px 0 10px}#snd::after,#rps::after{content:none!important}#snd,#rps{padding:0 10px}}
 @media(min-width:761px) and (max-width:1279px){.dk>span{display:none}.dk.on>span{display:block}.dk+.dk{margin-left:24px}.dk+.dk::before{width:12px;right:calc(100% + 6px)}}
 @media(max-width:900px){.gd-flow{grid-template-columns:repeat(3,minmax(0,1fr))}.gd-flow li:nth-child(3)::after{display:none}}
 @media(max-width:760px){#sndw .sndr{gap:6px}#gdb,#achb,#snd,#rps{width:34px;padding:0;justify-content:center;justify-items:center}#gdb span,#achb span{display:none}
 .gd-b{border-radius:24px;padding:22px 14px 18px}.gd-c,.gd-c.rev{grid-template-columns:1fr}.gd-c.rev .gd-pic{order:0}.gd-pic{min-height:0}.gd-stat{grid-template-columns:1fr}.gd-stat>div{grid-template-columns:84px minmax(0,1fr);column-gap:12px;align-items:center}.gd-si{grid-row:span 3;height:84px}
-.gd-flow{grid-template-columns:repeat(2,minmax(0,1fr))}.gd-flow li::after{display:none}.gd-leaf{transform:none}}
+.gd-flow{grid-template-columns:repeat(2,minmax(0,1fr))}.gd-flow li::after{display:none}.gd-leaf{transform:none}
+.gd-pg{align-content:start}
+.gd-nav{gap:8px;position:sticky;z-index:3;bottom:-18px;margin:12px -14px -18px;padding:10px 14px 14px;background:var(--card);border-top:1px solid var(--line9)}.gd-pv,.gd-nx{height:40px;padding:0 13px;font-size:13.5px}.gd-dots2{gap:5px}.gd-dots2 button{width:7px;height:7px}.gd-dots2 button.on{width:18px}.gd-nav .gd-go{padding-left:14px;padding-right:14px;font-size:14px}}
