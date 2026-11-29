@@ -11,6 +11,7 @@ const pm=$('.ptm');if(pm){ck($('[data-pt=x]',pm));return}
 const pop=$('.pop');if(pop){const d=$('.ops.dn',pop);if(!d)ck(rnd($$('.opt',pop)));else{const c=$('[data-a=pclose]',pop);if(c&&!c.closest('[hidden]'))c.click()}return}
 const lf=$('.leaf:not(.tear)');if(!lf)return;const ops=$('.ops',lf);if(ops&&!ops.classList.contains('dn')){const o=rnd($$('.opt',ops));ck(o);clearTimeout(S.at);tear(lf)}else if(!ops)tear(lf)},160)}
 bt.addEventListener('click',()=>{
+const gd=$('.gd-m');if(gd){ck($('.gd-x',gd));return}
 const fs=$('.fsv');if(fs){if(!$('[name=q1]:checked',fs))ck(rnd($$('[name=q1]',fs)));if(!$('[name=q2]:checked',fs))ck(rnd($$('[name=q2]',fs)));ck($('.rgo',fs));return}
 const pm=$('.ptm');if(pm){ck($('[data-pt=x]',pm));return}
 const fdm=$('.fdm');if(fdm){ck($('[data-fd=go]',fdm));return}

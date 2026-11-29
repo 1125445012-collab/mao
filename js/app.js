@@ -188,7 +188,8 @@ const f=$('form',m),err=(id,t)=>{const el=id=='rgok'?$('#rge',m):$('#'+id,m).par
 f.addEventListener('submit',ev=>{ev.preventDefault();const n=$('#rgn',m).value.trim(),a=$('#rga',m).value.trim(),ag=+a,ok=$('#rgok',m).checked;
 err('rgn',n?'':'請填寫小飼主的名字');err('rga',!a?'請填寫年齡':(ag>=1&&ag<=120&&Number.isInteger(ag))?'':'請填 1 到 120 的數字');err('rgok',ok?'':'請勾選上面的承諾，才能開始評估');
 const bad=[!n&&'rgn',(!a||!(ag>=1&&ag<=120&&Number.isInteger(ag)))&&'rga',!ok&&'rgok'].find(Boolean);if(bad){$('#'+bad,m).focus();return}
-S.owner={n,a:ag,w:$('#rgw',m).value,p:$('#rgp',m).value,ok:1};S.ex=RGT[S.owner.w]?[RGT[S.owner.w]]:[];S.reg=1;if(S.step<4){S.b=best();setup()}m.classList.add('out');setTimeout(()=>m.remove(),RM?0:300);const r=$('.rgo',m).getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2)});
+const first=!S.reg;S.owner={n,a:ag,w:$('#rgw',m).value,p:$('#rgp',m).value,ok:1};S.ex=RGT[S.owner.w]?[RGT[S.owner.w]]:[];S.reg=1;
+/* 第一次登記完成後，自動打開一次遊玩說明 */if(first&&window.guideOpen)setTimeout(()=>{if(!$('.gd-m'))guideOpen()},RM?0:450);if(S.step<4){S.b=best();setup()}m.classList.add('out');setTimeout(()=>m.remove(),RM?0:300);const r=$('.rgo',m).getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2)});
 ['rgn','rga'].forEach(id=>$('#'+id,m).addEventListener('input',()=>err(id,'')));$('#rgok',m).addEventListener('change',()=>err('rgok',''));
 $('.rgh',m).addEventListener('click',()=>{m.remove();cover()});
 document.body.append(m);setTimeout(()=>{const i=$('#rgn',m);if(i&&!i.value)i.focus()},350)}
@@ -323,10 +324,10 @@ pre=(PRE[e.id]||[]).map(id=>SEQ.find(x=>x.t=='q'&&x.id==id)).filter(s=>s&&s.d<S.
 row=(n,t,d)=>`<div><dt><i>${n}</i>${t}</dt><dd>${d}</dd></div>`;
 return`<div class="kn" role="region" aria-label="知識說明"><div class="kn-h"><b class="kn-v ${V[1]}">${V[0]}</b><small>WHY · 照顧小知識</small></div><h3 class="kn-t"><span>${e.icon||''}</span>DAY ${String(S.day).padStart(2,'0')}・${e.title}</h3><dl>
 ${row(1,'你的選擇造成什麼結果？',fill(o.result)+(hp&&o.helper?`（${o.helper}）`:'')+(fx?`<span class="kn-fx">${fx}</span>`:''))}
-${row(2,'為什麼這樣做比較好？',(oi?`比較好的做法是「${fill(best.label)}」。`:'你選了建議的做法。')+fill(k.why))}
+${row(2,'為什麼這樣做比較好？',(oi?`更好的做法是「${fill(best.label)}」。`:'你選對了！')+fill(k.why))}
 ${row(3,'正確的照顧觀念是什麼？',fill(k.rule))}
 ${row(4,'如果下次遇到相同情況，應該怎麼處理？',fill(k.next))}</dl>
-${pre.length?`<p class="kn-l">延續你在 ${pre.join('、')}學到的觀念</p>`:''}<button class="tr2 kn-go" data-a="tear">我懂了，翻到下一天 →</button></div>`}
+${pre.length?`<p class="kn-l">還記得 ${pre.join('、')}學到的事嗎？</p>`:''}<button class="tr2 kn-go" data-a="tear">我懂了，翻到下一天 →</button></div>`}
 /* 隨機突發事件視窗 */
 function plan(){return[]}
 function dayStart(){clearTimeout(S.pt);S.pend=0;if(S.sdDays.includes(S.day)&&!S.sdDone.includes(S.day)){S.pend=1;S.pt=setTimeout(showPop,2500+Math.random()*5500)}}
