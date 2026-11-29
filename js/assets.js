@@ -100,6 +100,10 @@ shiba_play:'assets/poses/shiba-play.webp',
 shiba_sad:'assets/poses/shiba-sad.webp',
 shiba_stand:'assets/poses/shiba-stand.webp',
 shiba_sit:'assets/poses/shiba-sit.webp',
+/* 離別儀式：為牠準備一份心意 */
+gf_bed:'assets/gifts/bed.png',
+gf_bone:'assets/gifts/bone.png',
+gf_toy:'assets/gifts/toy.png',
 /* 能不能吃 */
 f_apple:'assets/foods/apple.webp',
 f_banana:'assets/foods/banana.webp',
