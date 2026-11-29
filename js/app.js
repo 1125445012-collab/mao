@@ -267,7 +267,7 @@ app.innerHTML=nav(1)+`<main class="mtc"><section class="mtop" id="mtop"></sectio
 function nameModal(){if($('.nmd'))return;const k=S.b,b=B[k],m=document.createElement('div');m.className='nmd';m.setAttribute('role','dialog');m.setAttribute('aria-modal','true');
 m.innerHTML=`<div class="nmb n2"><button class="nx" data-a="nmx" aria-label="關閉">×</button><div class="nmp${SVP[b.k]&&SVB.includes(SVP[b.k].face)?' bust':''}" style="--c:${b.ac};background-image:url(${A.home})"><img ${mdog(b,'sit','','face')} alt="${k}"></div><div class="nmf"><small>NAME · IT</small><h2>替牠取個名字</h2><p>${k}・契合度 ${fit(k).pct}%</p><input class="nm2" id="nm2" maxlength="8" placeholder="小白" value="${S.name}" autocomplete="off"><div class="chp">${['小白','麻糬','黑糖','棉花','豆花','可樂'].map(n=>`<button data-a="nmchip" data-v="${n}">${n}</button>`).join('')}</div><p class="nmn">認養，是承諾照顧一個生命 ${LS[k]||'10–15'} 年。</p><button class="go" data-a="nmgo">開始 30 天 →</button></div></div>`;
 m.addEventListener('click',e=>{if(e.target===m)m.remove()});app.append(m);const i=$('#nm2');i.addEventListener('keydown',e=>{if(e.key=='Enter'){S.name=i.value.trim()||'小白';play()}else if(e.key=='Escape')m.remove()});setTimeout(()=>i.focus(),250);burst(innerWidth/2,innerHeight/2)}
-function stopAll(){clearInterval(S.iv);clearTimeout(S.at);clearInterval(S.rv);clearTimeout(S.pt);S.pop=0;S.pend=0}
+function stopAll(){$$('.knm').forEach(x=>x.remove());clearInterval(S.iv);clearTimeout(S.at);clearInterval(S.rv);clearTimeout(S.pt);S.pop=0;S.pend=0}
 function init(){const p=S.pf,sm=({1:50,2:60,3:75,4:88}[p.athome]||60)-({low:0,high:12}[p.outing]||0),u={1:12,2:40,3:60,5:72}[p.members]||40;
 buildSeq();Object.assign(S,{pi:0,day:1,happy:70,health:90,trust:35,stress:10,time:sm,family:Math.max(5,u),money:30000,spent:0,bor:0,flags:[],hist:[],ab:{},sud:0,sudT:0,sp:1,sdDays:plan(),sdDone:[],pop:0,pend:0,ps:null});clearInterval(S.iv);clearTimeout(S.at);clearTimeout(S.pt);clearInterval(S.rv);root.style.setProperty('--t',1)}
 function play(){init();window.achCheck&&achCheck('start');{const k=B[S.b].k;if(NPH[k])Object.keys(NPH[k]).forEach(p=>{new Image().src=A[k+'_'+p]})}app.innerHTML=nav(2)+`<main class="lf"><section class="lf-scene"><div class="scn" id="scn">${['home','park','play','clinic','bath','dine'].map(k=>`<div class="sl" data-s="${k}" style="background-image:url(${A[k]})"></div>`).join('')}<div class="dogw" id="dw"><img class="dog" src="${A[npose(SEQ[0]||{},scene(1))||B[S.b].k]}" alt="${S.b}"></div></div><div class="hud9"><div class="who"><b>${S.name}</b><small>${B[S.b].en}・${S.b}</small></div><div class="age"><b id="sn"></b><u id="su"></u></div><div class="spd" id="spd">${[[0,"⏸"],[1,"1×"],[2,"2×"],[4,"4×"]].map(([v,l])=>`<button class="${v==1?"on":""}" data-a="spd" data-v="${v}" aria-label="${v?"自動翻頁 "+v+" 倍速":"手動翻頁"}">${l}</button>`).join("")}</div></div><div class="sts" id="hud"></div><div class="tkb9"><span>DAY <b id="tkd">01</b>/ 30</span><div class="tkb" id="tk"></div></div></section><aside class="pad9"><div class="cal"><div class="pile"></div><div class="rg"><i></i><i></i><i></i><i></i></div></div></aside></main>`;
@@ -308,16 +308,20 @@ function pick(btn){const lf=btn.closest('.leaf'),ops=btn.parentNode;if(ops.class
 const e=D.q.find(q=>q.id==lf.dataset.id),oi=+btn.dataset.i,o=e.options[oi],h0=S.health+S.happy,v0=[S.health,S.happy,S.trust],hp=apply(e,o);(S.hist=S.hist||[]).push({d:S.day,e,o});window.achCheck&&achCheck();
 $$('.opt',ops).forEach(x=>x.classList.add(x==btn?'on':'off'));
 say(o.result+(hp&&o.helper?'（'+o.helper+'）':''));hud();burstDog(S.health+S.happy<h0);
-/* 選完不自動翻頁：先出現知識說明區，看完按「我懂了」再翻到下一天 */
-clearTimeout(S.at);ops.insertAdjacentHTML('afterend',knowHTML(e,oi,[S.health,S.happy,S.trust].map((v,i)=>Math.round(v-v0[i])),hp));
-const kn=$('.kn',lf);if(kn){if(matchMedia('(max-width:900px)').matches)setTimeout(()=>{const sc=$('.lf-scene'),off=sc&&getComputedStyle(sc).position=='sticky'?sc.offsetHeight+12:90,y=btn.getBoundingClientRect().top+scrollY-off,y0=scrollY;scrollTo({top:y,behavior:RM?'auto':'smooth'});setTimeout(()=>{if(Math.abs(scrollY-y0)<2&&Math.abs(y-y0)>2)scrollTo(0,y)},700)},60);else lf.scrollTo({top:Math.max(0,kn.offsetTop-ops.offsetHeight-24),behavior:RM?'auto':'smooth'});setTimeout(()=>{const g=$('.kn-go',lf);if(g&&g.isConnected)g.focus({preventScroll:true})},450)}}
+/* 選完不自動翻頁：先讓玩家看到數值和狗狗表情變化，再跳出知識說明視窗，按「我懂了」才翻到下一天 */
+clearTimeout(S.at);const dv=[S.health,S.happy,S.trust].map((v,i)=>Math.round(v-v0[i]));
+setTimeout(()=>{if(!lf.isConnected||lf.classList.contains('tear')||$('.knm'))return;knowPop(lf,knowHTML(e,oi,dv,hp))},RM?0:650)}
+/* 知識說明彈跳視窗：放在 body 底下；關閉（我懂了／Esc）就翻到下一天 */
+function knowPop(lf,html){const m=document.createElement('div');m.className='knm';m.setAttribute('role','dialog');m.setAttribute('aria-modal','true');m.setAttribute('aria-label','知識說明');m.innerHTML=html;
+const done=()=>{m.remove();tear(lf)};m.addEventListener('click',ev=>{if(ev.target.closest('.kn-go'))done()});m.addEventListener('keydown',ev=>{if(ev.key=='Escape')done()});
+document.body.append(m);const g=$('.kn-go',m);g&&g.focus({preventScroll:true})}
 /* 知識說明區：結果、為什麼、正確觀念、下次怎麼做；選項 0 是建議做法 */
-function knowHTML(e,oi,dv,hp){const k=(D.k||{})[e.id];if(!k)return'<div class="kn"><button class="tr2 kn-go" data-a="tear">翻到下一天 →</button></div>';
+function knowHTML(e,oi,dv,hp){const k=(D.k||{})[e.id];if(!k)return'<div class="kn kn-0"><button class="tr2 kn-go" data-a="tear">翻到下一天 →</button></div>';
 const o=e.options[oi],best=e.options[0],V=[['做得好','v0'],['還可以更好','v1'],['需要調整','v2']][Math.min(oi,2)],
 fx=['健康','心情','羈絆'].map((n,i)=>dv[i]?`<em class="${dv[i]>0?'up':'dn'}">${n} ${dv[i]>0?'+':'−'}${Math.abs(dv[i])}</em>`:'').join(''),
 pre=(PRE[e.id]||[]).map(id=>SEQ.find(x=>x.t=='q'&&x.id==id)).filter(s=>s&&s.d<S.day).sort((a,b)=>a.d-b.d).map(s=>`DAY ${String(s.d).padStart(2,'0')}「${EV(s.id).title}」`),
 row=(n,t,d)=>`<div><dt><i>${n}</i>${t}</dt><dd>${d}</dd></div>`;
-return`<div class="kn" role="region" aria-label="知識說明"><div class="kn-h"><b class="kn-v ${V[1]}">${V[0]}</b><small>WHY · 照顧小知識</small></div><dl>
+return`<div class="kn" role="region" aria-label="知識說明"><div class="kn-h"><b class="kn-v ${V[1]}">${V[0]}</b><small>WHY · 照顧小知識</small></div><h3 class="kn-t"><span>${e.icon||''}</span>DAY ${String(S.day).padStart(2,'0')}・${e.title}</h3><dl>
 ${row(1,'你的選擇造成什麼結果？',fill(o.result)+(hp&&o.helper?`（${o.helper}）`:'')+(fx?`<span class="kn-fx">${fx}</span>`:''))}
 ${row(2,'為什麼這樣做比較好？',(oi?`比較好的做法是「${fill(best.label)}」。`:'你選了建議的做法。')+fill(k.why))}
 ${row(3,'正確的照顧觀念是什麼？',fill(k.rule))}
@@ -340,7 +344,7 @@ $('.pf',m).hidden=false;$('.pb',m).classList.add('end');hud();burstDog(S.health+
 function pclose(){clearInterval(S.iv);const m=$('.pop');if(m)m.remove();S.pop=0;S.ps=null;hud();sched()}
 function sched(){clearInterval(S.rv);const l=$('.leaf:not(.tear)');if(!l||l.dataset.k!='t')return;l._p=l._p||0;let last=Date.now();
 S.rv=setInterval(()=>{const n=Date.now();if(S.sp)l._p+=(n-last)*S.sp;last=n;const z=$('.pz',l);if(z)z.textContent=S.sp?'':'已暫停・按 1× 繼續';if(l._p>=(+l.dataset.du||3600)){clearInterval(S.rv);tear(l)}},80)}
-function tear(btn){const lf=btn.closest('.leaf');if(!lf||lf.classList.contains('tear')||S.pi>=SEQ.length-1)return;clearTimeout(S.at);clearInterval(S.rv);S.pi++;if(SEQ[S.pi].t=='f')setTimeout(()=>farewell(),RM?0:120);const pd=SEQ[S.pi].d;if(pd!=S.day)S.time=cl(S.time+10);S.day=pd;const nx=leaf(S.pi),d=.95/(S.sp||1);
+function tear(btn){$$('.knm').forEach(x=>x.remove());const lf=btn.closest('.leaf');if(!lf||lf.classList.contains('tear')||S.pi>=SEQ.length-1)return;clearTimeout(S.at);clearInterval(S.rv);S.pi++;if(SEQ[S.pi].t=='f')setTimeout(()=>farewell(),RM?0:120);const pd=SEQ[S.pi].d;if(pd!=S.day)S.time=cl(S.time+10);S.day=pd;const nx=leaf(S.pi),d=.95/(S.sp||1);
 lf.style.animationDuration=d+'s';lf.classList.add('tear');$('.cal').append(nx);setTimeout(()=>lf.remove(),RM?320:d*1000+40);hud();nar(S.day);sched();window.ptDay&&ptDay(S.day);
 if(matchMedia('(max-width:900px)').matches)scrollTo({top:0,behavior:'smooth'})}
 function go(fn,x,y){if(RM||S.tr){fn();return}S.tr=1;const c=$('.cover');if(c)c.classList.add('go');root.style.setProperty('--x',x+'px');root.style.setProperty('--y',y+'px');burst(x,y);
