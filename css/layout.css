@@ -421,13 +421,27 @@ body:has(.rgm) #tskip{z-index:99999}
 /* 一生：左邊場景 66%、右邊日曆 34%；日曆選項精簡 */
 @media(min-width:901px){
 .lf{grid-template-columns:minmax(0,66fr) minmax(0,34fr)}
-.lf .leaf h2{font-size:clamp(20px,min(5cqw,3.6vh),32px)}
-.lf .leaf .sc{font-size:clamp(14px,min(2.7cqw,2.1vh),18px)}
+.lf .leaf h2{font-size:clamp(23px,min(5.6cqw,4vh),34px)}
+.lf .leaf .sc{font-size:clamp(16px,min(3.4cqw,2.4vh),19px);line-height:1.75}
+.lf .leaf .mt{font-size:clamp(13.5px,3cqw,16px)}.lf .leaf .tm{font-size:clamp(14px,3.1cqw,17px)}
+.lf .leaf .dy small{font-size:13px}.lf .leaf .nt{font-size:clamp(14px,3cqw,16px)}
+.lf .leaf .opt em{font-size:12px}
 .lf .leaf .ops{gap:clamp(8px,1.2vh,12px);margin-top:clamp(14px,2.2vh,22px)}
 .lf .leaf .opt{min-height:clamp(50px,7vh,66px);padding:9px clamp(12px,2.6cqw,18px) 9px clamp(10px,2cqw,14px);gap:clamp(10px,2.2cqw,14px);border-radius:14px}
 .lf .leaf .opt i,.lf .leaf .opt:nth-child(n) i{width:clamp(30px,5.4cqw,38px);height:clamp(30px,5.4cqw,38px);font-size:clamp(14px,2.6cqw,17px);border-radius:10px}
-.lf .leaf .opt b{font-size:clamp(13.5px,min(2.6cqw,2vh),16px);line-height:1.45}
+.lf .leaf .opt b{font-size:clamp(15.5px,min(3.3cqw,2.3vh),18px);line-height:1.45}
 }
+/* 手機、平板的日曆紙：小字一起放大 */
+@media(max-width:900px){.lf .leaf .mt{font-size:13.5px}.lf .leaf .tm{font-size:14px}.lf .leaf .sc{font-size:16px;line-height:1.75}.lf .leaf .nt{font-size:14px}.lf .leaf .opt b{font-size:16px}.lf .leaf .opt em{font-size:12px}}
+/* 回憶錄拍立得：字放大到正常閱讀大小（原本 .pc span 統一壓成 13px） */
+.pl .bb{font-size:14px;padding:5px 13px}
+.pl .pr em{font-size:14px}
+.pl .pc .pt{font-size:clamp(18px,1.7vw,21px)}
+.pl .pc .po{font-size:15.5px;line-height:1.55}.pl .po i{margin-top:7px}
+.pl.big .pc .pt{font-size:22px}.pl.big .pc .po{font-size:17px}
+.pi span{font-size:15px}.pi small{font-size:14px}
+/* 放大照片旁的說明 */
+.lb small{font-size:13px!important}.lb p{font-size:16.5px!important;line-height:1.75}.lb .ch b{font-size:13px!important}
 /* 模擬評估表開頭：深色大卡＋四格數字＋結論卡 */
 .eh{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border-radius:36px;overflow:hidden;background:#1E3440;color:#FFF7EC;margin-top:52px}
 .eh-l{padding:clamp(24px,4vw,48px);display:flex;flex-direction:column;justify-content:center}
