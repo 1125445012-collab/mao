@@ -57,10 +57,12 @@ corgi:{q:{r_alone:'cgL',e_outing:'cgL',r_longplan:'cgB',e_abnormal:'cgL',r_appet
 /* SVG 在「一生」的高度（%）、半身圖（底邊貼齊畫面下緣）、原圖朝左要翻成朝右的 */
 SVH={shZ:22,shP:38,shL:57,shE:54,shA:54,shS:54,cgL:25,cgS:48,cgW:34,cgA:52,cgB:50,cgH:52},SVB=['shL','shE','shA','shS','cgA','cgB','cgH'],SVF=['shZ','shA','shS','cgL','cgS','cgW','cgA','cgB'];
 /* 其他六種狗：NPH 各姿態原圖高度（決定大小比例）、NPQ 題目→姿態、NPT 純文字頁→姿態 */
-const NPH={mutt:{sleep:182,play:414,sad:396,stand:459,sit:463},golden:{sleep:194,play:394,sad:389,stand:444,sit:458},maltese:{sleep:202,play:393,sad:377,stand:407,sit:395},poodle:{sleep:216,play:374,sad:372,stand:449,sit:454},pom:{sleep:267,play:398,sad:394,stand:436,sit:445},husky:{sleep:231,play:391,sad:347,stand:420,sit:422}},
+const NPH={mutt:{sleep:182,play:414,sad:396,stand:459,sit:463},golden:{sleep:194,play:394,sad:389,stand:444,sit:458},maltese:{sleep:202,play:393,sad:377,stand:407,sit:395},poodle:{sleep:216,play:374,sad:372,stand:449,sit:454},pom:{sleep:267,play:398,sad:394,stand:436,sit:445},husky:{sleep:231,play:391,sad:347,stand:420,sit:422,walk:345}},
+/* 個別犬種多出來的姿態：哈士奇的 walk 散步（跟柴犬牽繩圖用在同樣的題目） */
+NPX={husky:{q:{r_social:'walk',r_overtime:'walk',r_pace:'walk'},t:{4:'walk'}}},
 NPQ={r_dinner:'sad',r_safezone:'stand',e_noeat:'sad',r_potty:'stand',r_alone:'sad',e_pee:'sit',r_family:'sit',r_activity:'play',r_social:'sad',e_chew:'play',r_groom:'sit',r_overtime:'sit',r_longplan:'sad',r_shop:'stand',e_itch:'sad',r_checkup:'sit',r_appetite:'sad',r_pace:'sit',e_abnormal:'sleep',r_budget:'sit',e_medical:'sad',r_final:'sit',e_outing:'sad',e_supply:'sit'},
 NPT={0:'sleep',1:'sit',2:'stand',3:'sit',4:'stand',5:'sleep',6:'sleep',7:'sleep'},
-npose=(it,sn)=>{const k=B[S.b].k,v=SVP[k];if(v)return it.t=='f'?v.z:it.t=='t'?v.t[it.i]||v.d:v.q[it.id]||v.d;return k+'_'+(it.t=='f'?'sleep':it.t=='t'?NPT[it.i]||'stand':NPQ[it.id]||(sn=='park'||sn=='play'?'play':'stand'))},
+npose=(it,sn)=>{const k=B[S.b].k,v=SVP[k];if(v)return it.t=='f'?v.z:it.t=='t'?v.t[it.i]||v.d:v.q[it.id]||v.d;const x=NPX[k]||{q:{},t:{}};return k+'_'+(it.t=='f'?'sleep':it.t=='t'?x.t[it.i]||NPT[it.i]||'stand':x.q[it.id]||NPQ[it.id]||(sn=='park'||sn=='play'?'play':'stand'))},
 npLow=np=>{const k=B[S.b].k,v=SVP[k];return v?(np==v.z?np:v.low):np.endsWith('_sleep')?np:k+'_sad'},
 nph=(key,base)=>{if(SVH[key])return (base*SVH[key]/46).toFixed(1)+'%';const [k,p]=key.split('_');return (base*NPH[k][p]/NPH[k].stand).toFixed(1)+'%'};
 const SCN={r_dinner:'dine',e_noeat:'dine',r_appetite:'dine',r_shop:'dine',r_groom:'bath',r_activity:'play',r_social:'park',r_pace:'park',r_overtime:'park',r_final:'park',e_itch:'clinic',r_checkup:'clinic',e_abnormal:'clinic',e_medical:'clinic'};
