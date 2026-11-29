@@ -174,6 +174,7 @@ ${pn ? `<p class="ptn">${pn}</p>` : ''}
     document.querySelectorAll('.ptm .ptl').forEach(l => { l.outerHTML = listHTML() });
     document.querySelectorAll('.ptm .ptp b').forEach(b => { b.textContent = `${nDone()} / ${PT.length}` });
     document.querySelectorAll('.fam-rp').forEach(s => { s.outerHTML = window.famReport() });
+    if (window.lmapRefresh) lmapRefresh(); /* 必修課的學習地圖：家庭分工的完成度跟著更新 */
   };
 
   document.addEventListener('click', e => {

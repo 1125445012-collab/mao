@@ -270,7 +270,7 @@ m.innerHTML=`<div class="nmb n2"><button class="nx" data-a="nmx" aria-label="關
 m.addEventListener('click',e=>{if(e.target===m)m.remove()});app.append(m);const i=$('#nm2');i.addEventListener('keydown',e=>{if(e.key=='Enter'){S.name=i.value.trim()||'小白';play()}else if(e.key=='Escape')m.remove()});setTimeout(()=>i.focus(),250);burst(innerWidth/2,innerHeight/2)}
 function stopAll(){$$('.knm').forEach(x=>x.remove());clearInterval(S.iv);clearTimeout(S.at);clearInterval(S.rv);clearTimeout(S.pt);S.pop=0;S.pend=0}
 function init(){const p=S.pf,sm=({1:50,2:60,3:75,4:88}[p.athome]||60)-({low:0,high:12}[p.outing]||0),u={1:12,2:40,3:60,5:72}[p.members]||40;
-buildSeq();Object.assign(S,{pi:0,day:1,happy:70,health:90,trust:35,stress:10,time:sm,family:Math.max(5,u),money:30000,spent:0,bor:0,flags:[],hist:[],ab:{},sud:0,sudT:0,sp:1,sdDays:plan(),sdDone:[],pop:0,pend:0,ps:null});clearInterval(S.iv);clearTimeout(S.at);clearTimeout(S.pt);clearInterval(S.rv);root.style.setProperty('--t',1)}
+buildSeq();Object.assign(S,{pi:0,day:1,happy:70,health:90,trust:35,stress:10,time:sm,family:Math.max(5,u),money:30000,spent:0,bor:0,flags:[],hist:[],ab:{},sud:0,sudT:0,sp:1,sdDays:plan(),sdDone:[],pop:0,pend:0,ps:null,learn:{},qz:{}});clearInterval(S.iv);clearTimeout(S.at);clearTimeout(S.pt);clearInterval(S.rv);root.style.setProperty('--t',1)}
 function play(){init();window.achCheck&&achCheck('start');{const k=B[S.b].k;if(NPH[k])Object.keys(NPH[k]).forEach(p=>{new Image().src=A[k+'_'+p]})}app.innerHTML=nav(2)+`<main class="lf"><section class="lf-scene"><div class="scn" id="scn">${['home','park','play','clinic','bath','dine'].map(k=>`<div class="sl" data-s="${k}" style="background-image:url(${A[k]})"></div>`).join('')}<div class="dogw" id="dw"><img class="dog" src="${A[npose(SEQ[0]||{},scene(1))||B[S.b].k]}" alt="${S.b}"></div></div><div class="hud9"><div class="who"><b>${S.name}</b><small>${B[S.b].en}・${S.b}</small></div><div class="age"><b id="sn"></b><u id="su"></u></div><div class="spd" id="spd">${[[0,"⏸"],[1,"1×"],[2,"2×"],[4,"4×"]].map(([v,l])=>`<button class="${v==1?"on":""}" data-a="spd" data-v="${v}" aria-label="${v?"自動翻頁 "+v+" 倍速":"手動翻頁"}">${l}</button>`).join("")}</div></div><div class="sts" id="hud"></div><div class="tkb9"><span>DAY <b id="tkd">01</b>/ 30</span><div class="tkb" id="tk"></div></div></section><aside class="pad9"><div class="cal"><div class="pile"></div><div class="rg"><i></i><i></i><i></i><i></i></div></div></aside></main>`;
 hud(1);const l=leaf(0);l.classList.add('drop');$('.cal').append(l);nar(1);sched();window.ptStart&&ptStart();scrollTo(0,0)}
 function hud(first){const si=sg(S.day),sn=S.ps||scene(S.day);$('#sn').textContent=AGE[Math.min(S.day,30)-1];$('#su').textContent=SH[si];
@@ -311,12 +311,37 @@ $$('.opt',ops).forEach(x=>x.classList.add(x==btn?'on':'off'));
 say(o.result+(hp&&o.helper?'（'+o.helper+'）':''));hud();burstDog(S.health+S.happy<h0);
 /* 選完不自動翻頁：先讓玩家看到數值和狗狗表情變化，再跳出知識說明視窗，按「我懂了」才翻到下一天 */
 clearTimeout(S.at);const dv=[S.health,S.happy,S.trust].map((v,i)=>Math.round(v-v0[i]));
-setTimeout(()=>{if(!lf.isConnected||lf.classList.contains('tear')||$('.knm'))return;knowPop(lf,knowHTML(e,oi,dv,hp))},RM?0:650)}
+/* 學習紀錄：哪一天學了哪一題、當天有沒有選對；「已閱讀」要等看完小知識按「我懂了」才算 */
+(S.learn=S.learn||{})[e.id]={d:S.day,ok:oi==0?1:0,read:0};
+setTimeout(()=>{if(!lf.isConnected||lf.classList.contains('tear')||$('.knm'))return;knowPop(lf,knowHTML(e,oi,dv,hp),e.id)},RM?0:650)}
 /* 知識說明彈跳視窗：放在 body 底下；關閉（我懂了／Esc）就翻到下一天 */
-function knowPop(lf,html){const m=document.createElement('div');m.className='knm';m.setAttribute('role','dialog');m.setAttribute('aria-modal','true');m.setAttribute('aria-label','知識說明');m.innerHTML=html;
-const done=()=>{m.remove();tear(lf)};m.addEventListener('click',ev=>{if(ev.target.closest('.kn-go'))done()});m.addEventListener('keydown',ev=>{if(ev.key=='Escape')done()});
+function knowPop(lf,html,id){const m=document.createElement('div');m.className='knm';m.setAttribute('role','dialog');m.setAttribute('aria-modal','true');m.setAttribute('aria-label','知識說明');m.innerHTML=html;
+const done=()=>{const L=S.learn&&S.learn[id];if(L)L.read=1;m.remove();tear(lf)};m.addEventListener('click',ev=>{if(ev.target.closest('.kn-go'))done()});m.addEventListener('keydown',ev=>{if(ev.key=='Escape')done()});
 document.body.append(m);const g=$('.kn-go',m);g&&g.focus({preventScroll:true})}
 /* 知識說明區：結果、為什麼、正確觀念、下次怎麼做；選項 0 是建議做法 */
+/* ===== 學習地圖：每日知識 ↔ 必修主題 =====
+   每一題知識記兩件事：read 有沒有看完小知識（已閱讀）、ok 當天有沒有選對。
+   必修課的測驗另外記在 S.qz：能不能吃／身體語言／迷思翻翻卡記答對題數；牠幾歲／一生花費記有沒有動手練習；家庭分工看親子任務完成幾個。
+   一題要「已學會」＝看完小知識＋當天選對＋該主題測驗表現良好；只看過不算學會。 */
+function qrec(t,ok){const Q=S.qz=S.qz||{},q=Q[t]=Q[t]||{s:0,n:0};if(ok==null)q.p=1;else{q.n++;if(ok)q.s++}lmapRefresh()}
+function qstat(t){const q=(S.qz||{})[t]||{s:0,n:0};
+if(t==5){const F=window.famData?famData():{t:{}},n=Object.values(F.t||{}).filter(Boolean).length;return n>=3?{g:1,t:`親子任務 ${n}/4 ✓`}:{g:0,t:n?`親子任務 ${n}/4`:'親子任務未完成'}}
+if(t==0||t==3)return q.p?{g:1,t:'已動手練習 ✓'}:{g:0,t:'還沒練習'};
+if(!q.n)return{g:0,t:'還沒測驗'};const r=q.s/q.n;
+return q.n<5?{g:0,t:`測驗中 ${q.s}/${q.n}`}:r>=.8?{g:1,t:`測驗良好 ${q.s}/${q.n} ✓`}:{g:0,w:1,t:`再練習 ${q.s}/${q.n}`}}
+function lmapHTML(){const L=S.learn||{},ids=Object.keys(L).filter(id=>D.k&&D.k[id]).sort((a,b)=>L[a].d-L[b].d);
+const st=id=>{const x=L[id],g=qstat(D.k[id].c).g;return !x.read?['未閱讀','s0']:!x.ok?['待複習','s1']:g?['已學會','s3']:['已閱讀・待測驗','s2']};
+const tot=ids.length,cnt=k=>ids.filter(id=>st(id)[1]==k).length;
+return `<section class="lmap" id="lmap"><div class="lmh"><div><small>MY LEARNING MAP · 學習地圖</small><h3>你在 30 天裡學過的事</h3><p>每天的小知識都屬於一個必修主題。看完小知識是「已閱讀」；當天選對、再到下面的必修課測驗答得好，才算「已學會」。</p></div>
+<div class="lmsum"><span class="s3"><b>${cnt('s3')}</b>已學會</span><span class="s2"><b>${cnt('s2')}</b>待測驗</span><span class="s1"><b>${cnt('s1')}</b>待複習</span><span class="s0"><b>${cnt('s0')}</b>未閱讀</span></div></div>
+<div class="lmg">${(D.cs||[]).map((name,c)=>{const my=ids.filter(id=>D.k[id].c==c),q=qstat(c);return `<article class="lmc"><div class="lmt"><b>${name}</b><span class="lq ${q.g?'g':q.w?'w':''}">${q.t}</span></div><p class="lmd">${(D.cd||[])[c]||''}</p>
+<ul>${my.length?my.map(id=>{const s=st(id);return `<li><em>DAY ${String(L[id].d).padStart(2,'0')}</em><span>${EV(id).title}</span><i class="${s[1]}">${s[0]}</i></li>`}).join(''):'<li class="no">這個主題還沒有學過的日子</li>'}</ul>
+<button class="lmgo" data-lm="${c}">${c==5?'去完成親子任務':'去必修課練習'} →</button></article>`}).join('')}</div>
+${tot?'':'<p class="lmn">還沒有學習紀錄。完成「一生」的 30 天後，這裡會列出你學過的知識。</p>'}</section>`}
+function lmapRefresh(){const el=$('#lmap');if(el)el.outerHTML=lmapHTML()}
+document.addEventListener('click',ev=>{const b=ev.target.closest('[data-lm]');if(!b)return;const c=+b.dataset.lm;
+if(c==5){const p=$('.ptlw');p&&p.scrollIntoView({behavior:RM?'auto':'smooth',block:'start'});return}
+const t=$(`#ltb [data-l="${c}"]`);if(t){t.click();$('#ltb').scrollIntoView({behavior:RM?'auto':'smooth',block:'start'})}});
 /* 資料檢查：每一題都要有 D.k（缺少時在主控台提醒，畫面仍會顯示結果） */
 (D.q||[]).forEach(q=>{const k=(D.k||{})[q.id];if(!k||!k.why||!k.rule||!k.next||!(k.bad||[]).length)console.warn('[知識說明] 缺少或不完整：',q.id)});
 function knowHTML(e,oi,dv,hp){const k=(D.k||{})[e.id]||{},
@@ -329,7 +354,7 @@ why=oi?((k.bad||[])[oi-1]||'')+`更好的做法是「${fill(best.label)}」。`:
 /* 下次怎麼做：把要記住的重點用顏色標出來 */
 nx=k.next?(k.key&&k.next.includes(k.key)?fill(k.next).replace(fill(k.key),`<mark class="kn-k">${fill(k.key)}</mark>`):fill(k.next)):'',
 cs=k.c!=null&&D.cs?`<p class="kn-c"><b>想學更多？</b>最後的「必修課・${D.cs[k.c]}」：${k.ch||''}</p>`:'';
-return`<div class="kn" role="region" aria-label="知識說明"><div class="kn-h"><b class="kn-v ${V[1]}">${V[0]}</b><small>WHY · 照顧小知識</small></div><h3 class="kn-t"><span>${e.icon||''}</span>DAY ${String(S.day).padStart(2,'0')}・${e.title}</h3><dl>
+return`<div class="kn" role="region" aria-label="知識說明"><div class="kn-h"><b class="kn-v ${V[1]}">${V[0]}</b><small>WHY · 照顧小知識</small>${k.c!=null&&D.cs?`<span class="kn-tp">必修主題・${D.cs[k.c]}</span>`:''}</div><h3 class="kn-t"><span>${e.icon||''}</span>DAY ${String(S.day).padStart(2,'0')}・${e.title}</h3><dl>
 ${row(1,'你的選擇造成什麼結果？',fill(o.result)+(hp&&o.helper?`（${o.helper}）`:'')+(fx?`<span class="kn-fx">${fx}</span>`:''))}
 ${row(2,'為什麼這樣做比較好？',why)}
 ${row(3,'正確的照顧觀念是什麼？',fill(k.rule||''))}
@@ -464,6 +489,7 @@ ${(()=>{const N=cs.length,cx=190,cy=165,R=100,pt=(i,r)=>{const t=-Math.PI/2+i*2*
 ${lw?`<div class="nxt"><small>下次可以這樣</small><p>你在「${AB[low.k]}」比較吃力。像「${lw.e.title}」那天，你選了「${fill(lw.o.label)}」；${bst(lw)?'更好的做法是「'+fill(bst(lw).label)+'」。':'值得再想想。'}</p></div>`:`<div class="nxt"><small>做得很好</small><p>六個面向你都顧到了。真正的養狗，比這一生模擬更累，也更值得。</p></div>`}
 <small class="mlg">每個圓點是一次選擇，亮起的是理想做法。</small><div class="btns"><button class="tr2 ol" data-m="bk1">← 回到回憶錄</button><button class="tr2" data-m="l3">飼養迷思大揭密 →</button></div></div>`})()}</section>
 <section class="m3" id="m3"><div class="rbn" style="background-image:url(${SCI.dine})"><img src="${A[dk]}" alt=""><div><small>CHAPTER 03 · BEFORE YOU ADOPT</small><b>成為飼主的必修課</b></div></div><div class="lh3"><small>BEFORE YOU ADOPT · 養狗須知</small><h2>成為飼主的<br>必修課</h2><p>每一堂都能動手玩。答錯沒關係，牠不會知道，但你會記得。</p></div>
+${lmapHTML()}
 <nav class="ltb" id="ltb" role="tablist"><button class="on" data-l="0"><b>01</b>牠幾歲？</button><button data-l="1"><b>02</b>能不能吃</button><button data-l="2"><b>03</b>身體語言</button><button data-l="3"><b>04</b>一生花費</button><button data-l="4"><b>05</b>迷思翻翻卡</button></nav>
 <div class="lpn" id="lpn"></div>${window.ptLab?`<div class="ptlw">${ptLab()}</div>`:''}
 <div class="rcs"><div class="rcl"><small>TAKE IT HOME · 帶走這份紀錄</small><h3>${S.name} 的陪伴紀錄，<br>帶回家收藏</h3><p>用手機掃描你的專屬 QR 碼，就能下載 ${S.name} 的成果小卡，存進相簿或傳給朋友。</p><div class="qrr"><div class="qrbox" id="qrbox"><span class="rcph">正在產生 QR 碼…</span></div><ol class="qst"><li><b>1</b>打開手機相機，對準 QR 碼</li><li><b>2</b>點開連結，看見你的小卡</li><li><b>3</b>按「下載成果小卡」收藏</li></ol></div><p class="qhint" id="qhint" role="status"></p><button class="qdl" data-qv="dl">或直接在這台裝置下載小卡（PNG）</button></div><div class="rcw" id="rcw"><span class="rcph">正在製作成果小卡…</span></div></div>
@@ -605,14 +631,14 @@ const draw=[()=>{const h=human(R.age,R.sz);return `<div class="lart nb">${LP(11,
 ()=>`<div class="lbody wide"><div class="ftop"><h3>是真的，還是迷思？</h3><span class="sc3">答對 ${R.my} / ${R.mn}</span></div><p class="lx">先猜，再翻開卡片。</p><div class="myg">${MY.map((x,i)=>`<div class="mc ${R.md&&R.md[i]!=null?'fl '+(R.md[i]==x[1]?'ok':'no'):''}" data-i="${i}"><div class="mf"><img class="mim" src="${A['m_'+x[4]]}" alt=""><b>${x[0]}</b><div><button data-ma="0">是真的</button><button data-ma="1">是迷思</button></div></div><div class="mb2"><b>${x[1]?'迷思':'是真的'}</b><span>${x[2]}</span></div></div>`).join('')}</div><button class="lk" data-lr="m">重新玩一次</button></div>`];
 const show=(i)=>{R.t=i;m.dataset.th=i;$$('#ltb button',m).forEach((b,k)=>b.classList.toggle('on',k==i));P.innerHTML=`<article class="lpa${R.na&&i==0?' na':''}">${draw[i]()}</article>`};
 $('#ltb',m).addEventListener('click',e=>{const b=e.target.closest('[data-l]');if(b){R.na=0;show(+b.dataset.l)}});
-P.addEventListener('input',e=>{if(e.target.id=='agR'){R.age=+e.target.value;const h=human(R.age,R.sz);P.querySelector('.lbub').textContent='我現在相當於人類 '+h+' 歲';P.querySelector('.slx b').textContent=R.age;P.querySelector('.aout b').textContent=h;P.querySelector('.lnote').textContent=ageNote(R.age)}else if(e.target.id=='cyR'){R.cy=+e.target.value;show(3);$('#cyR',m).focus()}});
+P.addEventListener('input',e=>{if(e.target.id=='agR'){qrec(0);R.age=+e.target.value;const h=human(R.age,R.sz);P.querySelector('.lbub').textContent='我現在相當於人類 '+h+' 歲';P.querySelector('.slx b').textContent=R.age;P.querySelector('.aout b').textContent=h;P.querySelector('.lnote').textContent=ageNote(R.age)}else if(e.target.id=='cyR'){qrec(3);R.cy=+e.target.value;show(3);$('#cyR',m).focus()}});
 P.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;
-if(t.closest('#szA')){const v=+t.dataset.v;R.sz=v;if(szOf(R.br)!=v){const L=SZB[v];R.br=L[Math.floor(Math.random()*L.length)]}R.na=1;show(0)}else if(t.closest('#szC')){R.cs=+t.dataset.v;show(3)}
-else if(t.dataset.o){R[t.dataset.o]=R[t.dataset.o]?0:1;show(3)}
-else if(t.dataset.ans!=null){const c=t.closest('.fc'),i=+c.dataset.i;R.fd=R.fd||{};if(R.fd[i]!=null)return;R.fd[i]=+t.dataset.ans;R.fn++;if(R.fd[i]==FD[i][1])R.fs++;show(1)}
-else if(t.dataset.bj!=null){if(R.bd!=null)return;R.bd=+t.dataset.bj;R.bn=(R.bn||0)+(R.bd==BQ[R.bi][2]?1:0);window.achLab&&achLab('bq',R.bd==BQ[R.bi][2]);show(2)}
+if(t.closest('#szA')){qrec(0);const v=+t.dataset.v;R.sz=v;if(szOf(R.br)!=v){const L=SZB[v];R.br=L[Math.floor(Math.random()*L.length)]}R.na=1;show(0)}else if(t.closest('#szC')){qrec(3);R.cs=+t.dataset.v;show(3)}
+else if(t.dataset.o){qrec(3);R[t.dataset.o]=R[t.dataset.o]?0:1;show(3)}
+else if(t.dataset.ans!=null){const c=t.closest('.fc'),i=+c.dataset.i;R.fd=R.fd||{};if(R.fd[i]!=null)return;R.fd[i]=+t.dataset.ans;R.fn++;if(R.fd[i]==FD[i][1])R.fs++;qrec(1,R.fd[i]==FD[i][1]);show(1)}
+else if(t.dataset.bj!=null){if(R.bd!=null)return;R.bd=+t.dataset.bj;R.bn=(R.bn||0)+(R.bd==BQ[R.bi][2]?1:0);qrec(2,R.bd==BQ[R.bi][2]);window.achLab&&achLab('bq',R.bd==BQ[R.bi][2]);show(2)}
 else if(t.dataset.lr=='bn'){R.bi=(R.bi+1)%BQ.length;if(R.bi==0)BQ=pg(BQa,6);R.bd=null;R.bo=null;show(2)}
-else if(t.dataset.ma!=null){const c=t.closest('.mc'),i=+c.dataset.i;R.md=R.md||{};if(R.md[i]!=null)return;R.md[i]=+t.dataset.ma;R.mn++;if(R.md[i]==MY[i][1])R.my++;show(4)}
+else if(t.dataset.ma!=null){const c=t.closest('.mc'),i=+c.dataset.i;R.md=R.md||{};if(R.md[i]!=null)return;R.md[i]=+t.dataset.ma;R.mn++;if(R.md[i]==MY[i][1])R.my++;qrec(4,R.md[i]==MY[i][1]);show(4)}
 else if(t.dataset.lr=='f'){FD=pg(FDa,8,{1:4,0:4});R.fd={};R.fs=0;R.fn=0;show(1)}else if(t.dataset.lr=='m'){MY=pg(MYa,6,{1:3,0:2});R.md={};R.my=0;R.mn=0;show(4)}});
 show(0)};
 labInit();m.focus();}
