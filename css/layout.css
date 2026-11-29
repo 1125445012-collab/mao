@@ -652,3 +652,8 @@ body:has(.rgm) #tskip{z-index:99999}
 .gd-fam i{width:64px;height:64px;border-radius:50%;background:#fff;display:grid;place-items:center;overflow:hidden}.gd-fam img{width:78%;height:78%;object-fit:contain}
 .gd-fam b{font:700 11.5px/1 var(--num);letter-spacing:.12em;color:#B06A2E}.gd-fam span{font:800 14.5px/1.45 var(--sans);color:var(--ink9)}
 @media(max-width:760px){.gd-fam{grid-template-columns:repeat(2,minmax(0,1fr))}.gd-kn{transform:none}.gd-tx p{font-size:15px}}
+/* ===== 知識說明 v74：要記住的重點、必修課連結、故事頁小知識 ===== */
+.kn mark.kn-k{padding:1px 6px;border-radius:6px;background:#FFE08A;color:#7A3E0E;font-weight:800;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.kn-c{margin:10px 0 0;padding:9px 12px;border-radius:12px;background:#EAF1E3;font:600 13px/1.6 var(--sans);color:#3E5A35}.kn-c b{margin-right:4px;color:#2F4A27}
+.ttip{margin:14px 0 0;padding:10px 12px;border-radius:12px;background:#FFF3D6;border:1px dashed #E9C98A;font:600 14px/1.7 var(--sans);color:#6B4A1E}
+.ttip b{display:inline-block;margin-right:6px;padding:2px 8px;border-radius:99px;background:#DE7228;color:#fff;font:800 11.5px/1.5 var(--sans)}
