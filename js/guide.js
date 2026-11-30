@@ -36,7 +36,7 @@ ${card('03', '每天怎麼玩？',
 <p class="gd-note">沒有題目的日子會自己翻頁，可以用上方的 ⏸、1×、2×、4× 暫停或加快。</p>`, 1)}
 
 ${card('04', '選完會跳出「小知識」',
-    `<div class="gd-kn"><span class="gd-kv">做得好</span><ol><li>結果怎麼樣？</li><li>為什麼這樣做比較好？</li><li>正確的照顧方法</li><li>下次可以怎麼做？</li></ol><i>我懂了 →</i></div>`,
+    `<div class="gd-kn"><span class="gd-kv">做得好</span><ol><li>結果怎麼樣？</li><li>為什麼？</li><li>正確的照顧方法</li><li>下次可以怎麼做？</li></ol><i>我懂了 →</i></div>`,
     `<p>每次選完，都會跳出一個小視窗，告訴你<b>這樣做好不好、為什麼</b>。</p>
 <div class="gd-tags"><span class="v0">做得好</span><span class="v1">還可以更好</span><span class="v2">需要調整</span></div>
 <p class="gd-note">選錯也沒關係，看完就學會了！</p>`)}

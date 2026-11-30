@@ -179,16 +179,16 @@ const RGW=['散步、逛公園','在家陪伴、一起放鬆','一起出遊、�
 function regModal(){if($('.rgm'))return;const o=S.owner||{},m=document.createElement('div');m.className='rgm';m.setAttribute('role','dialog');m.setAttribute('aria-modal','true');m.setAttribute('aria-labelledby','rgt');
 const sz=b=>['小型犬','中型犬','大型犬'][SZ(b)-1];
 m.innerHTML=`<form class="rgb" novalidate><div class="rgi" aria-hidden="true"><svg viewBox="0 0 40 40"><ellipse cx="20" cy="26" rx="8.5" ry="7" fill="currentColor"/><ellipse cx="9.5" cy="17" rx="3.6" ry="4.6" transform="rotate(-18 9.5 17)" fill="currentColor"/><ellipse cx="16" cy="11" rx="3.6" ry="4.8" transform="rotate(-6 16 11)" fill="currentColor"/><ellipse cx="24" cy="11" rx="3.6" ry="4.8" transform="rotate(6 24 11)" fill="currentColor"/><ellipse cx="30.5" cy="17" rx="3.6" ry="4.6" transform="rotate(18 30.5 17)" fill="currentColor"/></svg></div>
-<small class="rge0">OWNER · REGISTRATION</small><h2 id="rgt">歡迎來到「毛評估所」</h2><p class="rgs">在開始評估之前，請先填寫小飼主登記表！</p>
+<small class="rge0">OWNER · REGISTRATION</small><h2 id="rgt">歡迎來到「毛評估所」</h2><p class="rgs">填好小飼主登記表，就可以出發囉！</p>
 <div class="rgg"><label class="rgf"><span>小飼主姓名 <b>*</b></span><input id="rgn" maxlength="10" placeholder="例如：小毛" autocomplete="off" value="${o.n||RGD.n[0]}"><span class="chp rgc" data-for="rgn">${RGD.n.map(v=>`<button type="button" data-v="${v}">${v}</button>`).join('')}</span><em></em></label>
 <label class="rgf"><span>小飼主年齡 <b>*</b></span><input id="rga" type="number" inputmode="numeric" min="1" max="120" placeholder="例如：9" value="${o.a||RGD.a[2]}"><span class="chp rgc" data-for="rga">${RGD.a.map(v=>`<button type="button" data-v="${v}">${v} 歲</button>`).join('')}</span><em></em></label>
 <label class="rgf"><span>最想和毛孩一起做的事</span><select id="rgw">${RGW.map(x=>`<option${o.w==x?' selected':''}>${x}</option>`).join('')}</select></label>
 <label class="rgf"><span>心中想養的狗狗</span><select id="rgp"><option value="">還不確定</option>${Object.keys(B).map(k=>`<option value="${k}"${o.p==k?' selected':''}>${k}（${sz(B[k])}）</option>`).join('')}</select></label></div>
-<label class="rgk"><input type="checkbox" id="rgok"${o.ok?' checked':''}><span>我願意認真參與這 30 天的學習與實作，了解養狗狗需要每天餵食、散步、清理、看醫生與陪伴，做一個有責任感的小飼主！</span></label><em class="rge" id="rge"></em>
+<label class="rgk"><input type="checkbox" id="rgok"${o.ok?' checked':''}><span><b>我答應</b>認真完成這 30 天：每天餵牠、帶牠散步、幫牠清理、帶牠看醫生，還要常常陪牠玩！</span></label><em class="rge" id="rge"></em>
 <button type="submit" class="rgo">歡迎小飼主，開始評估！</button><button type="button" class="rgh">← 回首頁</button></form>`;
 const f=$('form',m),err=(id,t)=>{const el=id=='rgok'?$('#rge',m):$('#'+id,m).parentElement.querySelector('em');el.textContent=t||'';if(id!='rgok')$('#'+id,m).classList.toggle('bad',!!t)};
 f.addEventListener('submit',ev=>{ev.preventDefault();const n=$('#rgn',m).value.trim(),a=$('#rga',m).value.trim(),ag=+a,ok=$('#rgok',m).checked;
-err('rgn',n?'':'請填寫小飼主的名字');err('rga',!a?'請填寫年齡':(ag>=1&&ag<=120&&Number.isInteger(ag))?'':'請填 1 到 120 的數字');err('rgok',ok?'':'請勾選上面的承諾，才能開始評估');
+err('rgn',n?'':'請填寫小飼主的名字');err('rga',!a?'請填寫年齡':(ag>=1&&ag<=120&&Number.isInteger(ag))?'':'請填 1 到 120 的數字');err('rgok',ok?'':'勾選上面的約定，就能開始囉！');
 const bad=[!n&&'rgn',(!a||!(ag>=1&&ag<=120&&Number.isInteger(ag)))&&'rga',!ok&&'rgok'].find(Boolean);if(bad){$('#'+bad,m).focus();return}
 const first=!S.reg;S.owner={n,a:ag,w:$('#rgw',m).value,p:$('#rgp',m).value,ok:1};S.ex=RGT[S.owner.w]?[RGT[S.owner.w]]:[];S.reg=1;
 /* 第一次登記完成後，自動打開一次遊玩說明 */if(first&&window.guideOpen)setTimeout(()=>{if(!$('.gd-m'))guideOpen()},RM?0:450);if(S.step<4){S.b=best();setup()}m.classList.add('out');setTimeout(()=>m.remove(),RM?0:300);const r=$('.rgo',m).getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2)});
@@ -272,7 +272,7 @@ if(first)c._kt=setTimeout(()=>{if(!c.isConnected)return;kflip(c,0);c._kt=setTime
 function match(keep){const ord=rank();S.best=ord[0];if(!keep)S.b=ord[0];
 app.innerHTML=nav(1)+`<main class="mtc"><section class="mtop" id="mtop"></section><section class="mbot" id="kbot"><p class="ot9">八位毛孩<small>點卡片認識牠，也可以換一隻。</small></p><div class="kg">${ord.map(kcard).join('')}</div></section></main>`;mtop();scrollTo(0,0)}
 function nameModal(){if($('.nmd'))return;const k=S.b,b=B[k],m=document.createElement('div');m.className='nmd';m.setAttribute('role','dialog');m.setAttribute('aria-modal','true');
-m.innerHTML=`<div class="nmb n2"><button class="nx" data-a="nmx" aria-label="關閉">×</button><div class="nmp${SVP[b.k]&&SVB.includes(SVP[b.k].face)?' bust':''}" style="--c:${b.ac};background-image:url(${A.home})"><img ${mdog(b,'sit','','face')} alt="${k}"></div><div class="nmf"><small>NAME · IT</small><h2>替牠取個名字</h2><p>${k}・契合度 ${fit(k).pct}%</p><input class="nm2" id="nm2" maxlength="8" placeholder="小白" value="${S.name}" autocomplete="off"><div class="chp">${['小白','麻糬','黑糖','棉花','豆花','可樂'].map(n=>`<button data-a="nmchip" data-v="${n}">${n}</button>`).join('')}</div><p class="nmn">認養，是承諾照顧一個生命 ${LS[k]||'10–15'} 年。</p><button class="go" data-a="nmgo">開始 30 天 →</button></div></div>`;
+m.innerHTML=`<div class="nmb n2"><button class="nx" data-a="nmx" aria-label="關閉">×</button><div class="nmp${SVP[b.k]&&SVB.includes(SVP[b.k].face)?' bust':''}" style="--c:${b.ac};background-image:url(${A.home})"><img ${mdog(b,'sit','','face')} alt="${k}"></div><div class="nmf"><small>NAME · IT</small><h2>替牠取個名字</h2><p>${k}・契合度 ${fit(k).pct}%</p><input class="nm2" id="nm2" maxlength="8" placeholder="小白" value="${S.name}" autocomplete="off"><div class="chp">${['小白','麻糬','黑糖','棉花','豆花','可樂'].map(n=>`<button data-a="nmchip" data-v="${n}">${n}</button>`).join('')}</div><p class="nmn">養牠，就是答應陪牠 ${LS[k]||'10–15'} 年喔！</p><button class="go" data-a="nmgo">開始 30 天 →</button></div></div>`;
 m.addEventListener('click',e=>{if(e.target===m)m.remove()});app.append(m);const i=$('#nm2');i.addEventListener('keydown',e=>{if(e.key=='Enter'){S.name=i.value.trim()||'小白';play()}else if(e.key=='Escape')m.remove()});setTimeout(()=>i.focus(),250);burst(innerWidth/2,innerHeight/2)}
 function stopAll(){$$('.knm').forEach(x=>x.remove());clearInterval(S.iv);clearTimeout(S.at);clearInterval(S.rv);clearTimeout(S.pt);S.pop=0;S.pend=0}
 function init(){const p=S.pf,sm=({1:50,2:60,3:75,4:88}[p.athome]||60)-({low:0,high:12}[p.outing]||0),u={1:12,2:40,3:60,5:72}[p.members]||40;
@@ -361,10 +361,10 @@ why=oi?((k.bad||[])[oi-1]||'')+`更好的做法是「${fill(best.label)}」。`:
 nx=k.next?(k.key&&k.next.includes(k.key)?fill(k.next).replace(fill(k.key),`<mark class="kn-k">${fill(k.key)}</mark>`):fill(k.next)):'',
 cs=k.c!=null&&D.cs?`<p class="kn-c"><b>想學更多？</b>最後的「必修課・${D.cs[k.c]}」：${k.ch||''}</p>`:'';
 return`<div class="kn" role="region" aria-label="知識說明"><div class="kn-h"><b class="kn-v ${V[1]}">${V[0]}</b><small>WHY · 照顧小知識</small>${k.c!=null&&D.cs?`<span class="kn-tp">必修主題・${D.cs[k.c]}</span>`:''}</div><h3 class="kn-t"><span>${e.icon||''}</span>DAY ${String(S.day).padStart(2,'0')}・${e.title}</h3><dl>
-${row(1,'你的選擇造成什麼結果？',fill(o.result)+(hp&&o.helper?`（${o.helper}）`:'')+(fx?`<span class="kn-fx">${fx}</span>`:''))}
-${row(2,'為什麼這樣做比較好？',why)}
-${row(3,'正確的照顧觀念是什麼？',fill(k.rule||''))}
-${row(4,'如果下次遇到相同情況，應該怎麼處理？',nx)}</dl>
+${row(1,'結果怎麼樣？',fill(o.result)+(hp&&o.helper?`（${o.helper}）`:'')+(fx?`<span class="kn-fx">${fx}</span>`:''))}
+${row(2,'為什麼？',why)}
+${row(3,'正確的照顧方法',fill(k.rule||''))}
+${row(4,'下次可以怎麼做？',nx)}</dl>
 ${pre.length?`<p class="kn-l">還記得 ${pre.join('、')}學到的事嗎？</p>`:''}${cs}<button class="tr2 kn-go" data-a="tear">我懂了，翻到下一天 →</button></div>`}
 /* 隨機突發事件視窗 */
 function plan(){return[]}
@@ -432,12 +432,12 @@ const sk=(a,b)=>{f.classList.add('x');setTimeout(()=>{f.classList.remove('x');b(
 const st1=()=>`<div class="fwb"><small>DAY 30 · 最後一天</small><div class="fwd"><img src="${dk}" alt=""></div><h2>陪牠走完最後一段</h2><p>清晨的光灑進來，${nm}靜靜地靠在你身邊。<br>牠的呼吸很輕，像在說：「我很累了，但我很安心。」</p><button class="tr2" data-f="1">陪牠走完最後一段 →</button></div>`,
 PK=[0,1,2,3,4].sort(()=>Math.random()-.5).slice(0,4).map(c=>({c,k:Math.floor(Math.random()*SC[c][2].length)})),base=c=>SC.slice(0,c).reduce((n,x)=>n+x[2].length,0),
 st2=()=>`<div class="fwk"><div class="fwkt"><span class="fwke">FAREWELL · 離別儀式</span><span class="fwkp"><i class="now"></i><i></i></span></div>
-<div class="fwkn"><b>1</b><span>/ 2</span></div><h2>你想對${nm}說什麼？</h2><p class="fwks">挑一句最接近你現在心情的話，也可以寫下自己的。</p>
+<div class="fwkn"><b>1</b><span>/ 2</span></div><h2>你想對${nm}說什麼？</h2><p class="fwks">選一句想對牠說的話，或是自己寫一句。</p>
 <div class="fwka">${PK.map((x,i)=>{const gi=base(x.c)+x.k;return `<button class="fwa${st.w===gi?' on':''}" data-f="w" data-i="${gi}" style="--i:${i}"><i>${'ABCD'[i]}</i><b>「${SC[x.c][2][x.k]}」</b></button>`}).join('')}</div>
-<label class="fwi" data-f="own"><span class="fwil"><i>★</i>或者，寫下你自己的話</span><input id="fwin" maxlength="40" placeholder="例如：下輩子，我還要當你的家人" autocomplete="off"></label>
+<label class="fwi" data-f="own"><span class="fwil"><i>★</i>或是，自己寫一句</span><input id="fwin" maxlength="40" placeholder="例如：下輩子，我還要當你的家人" autocomplete="off"></label>
 <div class="fwkf"><button class="tr2" data-f="2" disabled>請先選一句話</button></div></div>`,
 st3=()=>`<div class="fwk"><div class="fwkt"><span class="fwke">FAREWELL · 離別儀式</span><span class="fwkp"><i class="done"></i><i class="now"></i></span></div>
-<div class="fwkn"><b>2</b><span>/ 2</span></div><h2>為${nm}準備一份心意</h2><p class="fwks">選一份你想送給牠的禮物，陪牠走一段路。</p>
+<div class="fwkn"><b>2</b><span>/ 2</span></div><h2>為${nm}準備一份心意</h2><p class="fwks">選一個禮物，送給牠。</p>
 <div class="fwga">${GF.map((g,i)=>`<button class="fwg${st.g===i?' on':''}" data-f="g" data-i="${i}" style="--i:${i}"><span class="gi im"><img src="${A['gf_'+g[0]]}" alt=""></span><b>${g[1]}</b><em>${g[2]}</em></button>`).join('')}</div>
 <div class="fwkf"><button class="tr2" data-f="3" disabled>請先選一份心意</button></div></div>`,
 st4=()=>`<div class="fwn"><div class="stars">${stars}</div><div class="fwb"><div class="moon"><img src="${dk}" alt=""></div><h2>${nm}回到汪星了</h2><p>你說：「${st.w<0?st.own.replace(/[<>&]/g,''):SAY[st.w]}」<br>${GF[st.g][3]}<br>夜空裡多了一顆星星，牠會一直看著你。</p><button class="tr2" data-f="4">翻開陪伴回憶錄 →</button></div></div>`;
