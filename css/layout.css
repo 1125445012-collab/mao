@@ -888,3 +888,59 @@ body:has(.rgm) #tskip{z-index:99999}
 .rk li em{font:800 12px var(--num,sans-serif);font-style:normal;color:#B06A2E}.rk li b{font:900 16px/1.4 var(--sans);color:var(--ink9)}.rk li span{font:600 14.5px/1.6 var(--sans);color:#4A3F33}
 .rwarn{margin:12px 0 0;padding:12px 16px;border-radius:16px;background:#FFF3D6;border:2px solid #F2C46D;font:800 15.5px/1.7 var(--sans);color:#7A3E0E}
 @media(max-width:700px){.rkid{grid-template-columns:1fr}}
+/* ===== v80 全站一致的視覺規範（參考「動態版」的紙卡系統，配色沿用毛²評估所的咖啡＋橘＋米白） =====
+   ・所有彈出視窗：同一種背景遮罩、同一種紙卡外框（米白紙紋、32px 圓角、深陰影）、同一種標題與小標籤、同一種關閉鈕
+   ・按鈕：主要＝深咖啡膠囊（底部立體邊，滑過變橘）；次要＝外框膠囊。高度至少 52px
+   ・視窗裡的選項卡：白底圓角卡＋柔和陰影；選取＝深色外框＋淡橘底 */
+:root{--ui-paper:#FFF8EC;--ui-paper2:#F6EADA;--ui-line:#EADBC6;--ui-ink:#3B2A20;--ui-ink2:#6b5846;--ui-sun:#EE8A34;--ui-sun-d:#C2661E;
+--ui-shadow:0 1px 0 rgba(59,42,32,.06),0 10px 28px -14px rgba(59,42,32,.38);--ui-shadow-lg:0 2px 0 rgba(59,42,32,.05),0 30px 60px -24px rgba(40,26,16,.55);--ui-r:32px;--ui-r2:20px}
+/* 遮罩 */
+.rgm,.ach-m,.ptm,.fdm,.knm,.nmd{background:rgba(40,26,16,.55)!important;backdrop-filter:blur(6px)!important;-webkit-backdrop-filter:blur(6px)!important}
+/* 紙卡外框 */
+.rgb,.ach-b,.ptb,.fdb,.gd-b,.kn.kid,.nmb{background:var(--ui-paper) var(--grain)!important;border:1px solid var(--line9)!important;border-radius:var(--ui-r)!important;box-shadow:var(--ui-shadow-lg)!important;color:var(--ui-ink)}
+.ptb.ok{border-color:var(--line9)!important}
+/* 標題與小標籤 */
+.rgb h2,.ach-b h2,.ptb h2,.fdb h2,.gd-b h2,.nmf h2,.fwk h2{font:900 clamp(26px,3vw,32px)/1.25 var(--serif9)!important;letter-spacing:.01em;color:var(--ui-ink)}
+.kn.kid .kn-t,.kn.kid .kn-top .kn-t{font-family:var(--serif9);font-weight:900}
+.ach-e,.rge0,.nmf>small,.fwke{display:block;font:500 12px/1.2 var(--num)!important;letter-spacing:.22em!important;text-transform:uppercase;color:#7a6a58!important}
+.ptg{font:700 12px/1 var(--num)!important;letter-spacing:.14em}
+/* 關閉鈕 */
+.ach-x,.nmb .nx{position:absolute;top:16px;right:16px;z-index:3;width:40px;height:40px;display:grid;place-items:center;border-radius:50%;background:rgba(59,42,32,.07);font:700 17px/1 var(--sans)!important;color:var(--ui-ink2);transition:background .2s,transform .3s var(--spring)}
+.ach-x:hover,.nmb .nx:hover{background:#FBE3C8;color:var(--ui-ink);transform:rotate(90deg)}
+/* 主要按鈕（所有頁面與視窗一致） */
+.tr2,.go,.rgo,.hold{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border:0!important;border-radius:999px!important;background:var(--ui-ink)!important;color:#FAF1E0!important;font:800 17px/1.2 var(--sans)!important;letter-spacing:.04em!important;box-shadow:0 6px 0 -2px #1E140D,0 14px 24px -14px rgba(40,26,16,.7)!important;transition:transform .25s var(--spring),background .25s,color .25s,box-shadow .25s!important}
+.tr2:hover,.go:hover,.rgo:hover{background:var(--ui-sun)!important;color:#2b1a0e!important;box-shadow:0 6px 0 -2px var(--ui-sun-d),0 16px 26px -14px rgba(238,138,52,.8)!important;transform:translateY(-2px)}
+.tr2:active,.go:active,.rgo:active{transform:translateY(2px) scale(.98)}
+.tr2:disabled,.go:disabled{opacity:.38!important;transform:none!important;cursor:not-allowed}
+/* 次要按鈕 */
+.tr2.ol{background:transparent!important;color:var(--ui-ink)!important;border:2px solid var(--ui-ink)!important;box-shadow:none!important}
+.tr2.ol:hover{background:var(--ui-ink)!important;color:#FAF1E0!important}
+.tr2.sm{min-height:44px;padding:0 18px;font-size:15px!important}
+.rgh,.bk2{min-height:44px;font:700 15px var(--sans)!important;color:var(--ui-ink2)!important;text-decoration:underline;text-underline-offset:5px}
+/* 視窗裡的選項卡：白底＋柔和陰影；選取＝深色外框＋淡橘底 */
+.kq,.kn-s,.kc1,.rk,.lmc,.ptq,.ptt{border-radius:var(--ui-r2)!important}
+.kq{background:#fff!important;box-shadow:var(--ui-shadow)}
+.ktile,.kdog,.kbub,.kst2,.chc,.pqb,.ach-tb,.fsl,.qz .cd{border-radius:18px!important;background:#fff;border:2px solid transparent!important;box-shadow:var(--ui-shadow);transition:transform .3s var(--spring),border-color .2s,background .2s,box-shadow .2s}
+.ktile:hover,.kdog:hover,.kbub:hover,.kst2:hover,.chc:hover:not(:disabled),.pqb:hover,.ach-tb:hover,.qz .cd:hover{transform:translateY(-3px);box-shadow:0 1px 0 rgba(59,42,32,.06),0 16px 30px -14px rgba(59,42,32,.45)}
+.ktile.on,.kdog.on,.kbub.on,.chc.on,.ach-tb.sel,.qz .cd.on{border-color:var(--ui-ink)!important;background:#FFF4E6!important}
+.kst2.on,.pqb.on,.chc.good{border-color:#7C9A68!important;background:#F0F6E8!important}
+.chc.miss{border-color:#D9A03B!important;border-style:dashed!important;background:#FFF7E3!important}
+.chc.wrong{border-color:#C9B9A2!important;background:#F4EFE6!important}
+.fsl{border-style:dashed!important;border-color:rgba(59,42,32,.22)!important;box-shadow:none}.fsl.ok{border-style:solid!important;border-color:var(--ui-line)!important;box-shadow:var(--ui-shadow)}.fsl.ov{border-color:var(--ui-sun)!important}
+/* 輸入框 */
+.kq>input,.kstep input,.nm2,.fadd input,.fwk .fwi input{border-radius:16px}
+.kq>input,.kstep input,.nm2,.fadd input{border:2px solid var(--ui-line)!important;background:#fff!important}
+.kq>input:focus,.kstep input:focus,.nm2:focus,.fadd input:focus{border-color:var(--ui-sun)!important;outline:none}
+/* 小提醒區塊（綠＝正向、黃＝注意、紅＝要大人協助） */
+.fsn,.rwarn,.ptw,.kn-next{border-radius:18px!important}
+/* 通知（成就、完成任務）統一成紙卡 */
+.ach-toast,.dday{background:var(--ui-paper) var(--grain)!important;border-radius:var(--ui-r2)!important;box-shadow:var(--ui-shadow-lg)!important}
+.ach-toast{border:2px solid var(--ui-sun)!important}.dday{border:2px solid #7C9A68!important}
+/* 離別儀式的紙卡也一致 */
+.fwk{background:var(--ui-paper) var(--grain)!important;border-radius:var(--ui-r)!important;box-shadow:var(--ui-shadow-lg)!important}
+.fwa,.fwg{border-radius:18px!important;box-shadow:var(--ui-shadow)!important}.fwa.on,.fwg.on{border-color:var(--ui-ink)!important;background:#FFF4E6!important}
+/* 頁面上的大卡片（評估題卡、配對主卡、日曆紙、回憶錄、評估表、必修課）圓角與陰影一致 */
+.qz-card,.mcard,.lf .leaf,.lmap,.fam-rp,.ach-rp,.ptlw,.rcs{border-radius:var(--ui-r)!important}
+.qz-card,.mcard,.lmap,.rcs{box-shadow:var(--ui-shadow-lg)!important}
+@media(max-width:560px){:root{--ui-r:26px}.tr2,.go,.rgo{min-height:50px;padding:0 20px}}
+.ftray{background:var(--ui-paper2)!important;border-radius:var(--ui-r2)!important}.fcd{background:#fff!important;border-radius:16px!important;box-shadow:var(--ui-shadow)}
