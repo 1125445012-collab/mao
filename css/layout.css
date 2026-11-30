@@ -812,3 +812,79 @@ body:has(.rgm) #tskip{z-index:99999}
 .rgb.kid .rgo{text-align:center}.rgb.kid .rgh{display:block;margin:14px auto 0}
 .kn.kid{display:block}
 .kn.kid .kn-go{width:calc(100% - 40px);justify-content:center;text-align:center}@media(max-width:560px){.kn.kid .kn-go{width:calc(100% - 28px)}}
+/* ===== v79 9–12 歲閱讀規範：全站文字尺寸、按鈕點擊範圍、選取狀態，以及新增的小挑戰、完成回饋、親子討論卡、報告卡片 =====
+   主標題 28–36px、任務標題 24–30px、內文 17–19px、選項 16–18px、補充 14–16px、按鈕 17–18px；按鈕至少 48px 高 */
+:root{--kid-ok:#5E8A4E;--kid-warn:#C98A12;--kid-risk:#C2473B}
+/* 按鈕 */
+.tr2,.go{min-height:48px;font-size:17px}
+/* 評估題目 */
+.qz-card>p{font-size:17px!important;line-height:1.7!important;color:#5b4838!important}
+.qz .cd{min-height:96px}.qz .cd b{font-size:17.5px!important}.qz .cd small{font-size:14.5px!important;color:#6b5846!important}
+.qz .cd .op.on{display:inline-block;padding:3px 10px;border-radius:99px;background:var(--kid-ok);color:#fff;font:800 12.5px/1.4 var(--sans);letter-spacing:0}
+.qz-eb{font:800 14px/1.2 var(--sans)!important;letter-spacing:.04em!important}
+.qz-num{align-items:baseline;gap:4px}.qz-num .qz-of,.qz-num span{font:800 15px var(--sans)}
+/* 配對卡背面 */
+.kbn li span{font-size:15px;line-height:1.65}.kbn li b{font-size:15px}.kb h5{font-size:15px;letter-spacing:.02em}.kbr{font-size:14.5px;line-height:1.65}
+.chk>div{font-size:15.5px}
+/* 每日任務：情境 17–19px、選項 16–18px、選取後打勾 */
+.lf .leaf .sc{font-size:clamp(17px,min(3.4cqw,2.4vh),19px)!important;line-height:1.75!important;color:#4f3e30!important}
+.lf .leaf .opt{min-height:58px!important;position:relative}
+.lf .leaf .opt b{font-size:clamp(16px,min(3.3cqw,2.3vh),18px)!important;line-height:1.5!important}
+.lf .leaf .opt em{font-size:13px!important}
+.lf .leaf .opt.on::after{content:"✓ 你選的";position:absolute;top:-10px;right:10px;padding:2px 9px;border-radius:99px;background:var(--or);color:#fff;font:800 12px/1.5 var(--sans)}
+.lf .leaf .tw .tb{font-size:clamp(17px,min(3.3cqw,2.3vh),19px)}
+@media(max-width:900px){.lf .leaf .sc{font-size:17px!important}.lf .leaf .opt b{font-size:16.5px!important}}
+/* 照顧小知識：四段 */
+.kn-top{padding:18px 20px 6px}
+.kn.kid .kn-top .kn-t{margin:8px 0 0;font-size:clamp(20px,2.4vw,24px)}
+.kn-s{margin:10px 20px 0;padding:12px 16px;border-radius:18px;background:#fff;border:2px solid #EFE3CF}
+.kn-s h4,.kn-next h4{margin:0 0 4px;font:900 16px/1.4 var(--sans);color:#7A3E0E}
+.kn-s p{margin:0;font:600 17px/1.7 var(--sans);color:var(--ink9)}
+.kn-dog{display:flex;align-items:center;gap:12px;background:#F6EEDF;border-color:#F6EEDF}
+.kn-dog img{flex:none;width:84px;height:84px;object-fit:contain;filter:drop-shadow(0 6px 6px rgba(40,30,20,.2))}
+.kn-dog .kn-fx{display:flex;flex-wrap:wrap;gap:5px;margin:6px 0 0}
+.kn.kid .kn-next{display:block;margin:12px 20px 0;padding:14px 16px;border:3px solid #F2C46D;background:#FFF3D6}
+.kn-next .kn-key{display:block;margin:2px 0 6px;font:900 clamp(22px,2.6vw,26px)/1.35 var(--sans);color:#A3501A}
+.kn.kid .kn-next p{font-size:16px}
+.kn-more{margin:10px 20px 0;display:grid;gap:8px}
+.kn-rule{margin:0;padding:10px 14px;border-radius:14px;background:#F6EEDF;font:600 15px/1.7 var(--sans);color:#4A3F33}.kn-rule b{display:block;font-weight:900;color:var(--ink9)}
+.kn.kid .kn-more .kn-l,.kn.kid .kn-more .kn-c{margin:0;font-size:14.5px}
+@media(max-width:560px){.kn-s,.kn.kid .kn-next,.kn-more{margin-left:14px;margin-right:14px}.kn-top{padding:16px 14px 4px}.kn-dog img{width:68px;height:68px}}
+/* 小挑戰 */
+.chh{margin:6px 20px 0;font:700 16px/1.6 var(--sans);color:#5b4838}
+.chi{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:12px 20px 0}
+.chc{position:relative;display:grid;justify-items:center;align-content:start;gap:4px;min-height:104px;padding:12px 6px 10px;border:3px solid #EADBC2;border-radius:18px;background:#fff;cursor:pointer;transition:transform .15s,border-color .2s,background .2s}
+.chc:hover:not(:disabled){transform:translateY(-2px)}
+.chc i{font-style:normal;font-size:34px;line-height:1.1}.chc b{font:800 15px/1.35 var(--sans);color:var(--ink9);text-align:center}
+.chc small{font:600 12.5px/1.45 var(--sans);color:#6b5846;text-align:center}.chc small:empty{display:none}
+.chc.on{border-color:var(--or);background:#FFF1DD}.chc.on::after{content:"✓";position:absolute;top:-10px;right:-8px;width:26px;height:26px;border-radius:50%;background:var(--or);color:#fff;font:900 14px/26px var(--sans);text-align:center}
+.chc.good{border-color:var(--kid-ok);background:#EEF5E8}.chc.good::after{content:"✓";background:var(--kid-ok)}
+.chc.miss{border-color:var(--kid-warn);border-style:dashed;background:#FFF7E3}.chc.miss::after{content:"漏掉";position:absolute;top:-10px;right:-8px;width:auto;padding:0 7px;height:24px;border-radius:99px;background:var(--kid-warn);color:#fff;font:900 11.5px/24px var(--sans)}
+.chc.wrong{border-color:#C9B9A2;background:#F4EFE6}.chc.wrong::after{content:"不用選";position:absolute;top:-10px;right:-8px;width:auto;padding:0 7px;height:24px;border-radius:99px;background:#9A8A72;color:#fff;font:900 11.5px/24px var(--sans)}
+.chc:disabled{cursor:default}
+.chr{margin:12px 20px 0;font:800 16.5px/1.6 var(--sans);color:var(--ink9)}.chr:empty{display:none}
+@media(max-width:640px){.chi{grid-template-columns:repeat(2,minmax(0,1fr));margin-left:14px;margin-right:14px}.chh,.chr{margin-left:14px;margin-right:14px}}
+/* 完成今天的任務 */
+.dday{position:fixed;z-index:9500;top:18px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:12px;padding:12px 20px 12px 14px;border-radius:20px;background:#F0F7EA;border:3px solid var(--kid-ok);box-shadow:0 16px 30px -14px rgba(40,60,30,.55);animation:ddIn .45s cubic-bezier(.2,1.3,.4,1) both;transition:opacity .4s,transform .4s}
+.dday.out{opacity:0;transform:translate(-50%,-14px)}
+.dday i{font-style:normal;font-size:30px}.dday b{display:block;font:900 17px/1.3 var(--sans);color:#2F4A27}.dday small{display:block;margin-top:2px;font:700 14px var(--sans);color:#4F7A3A}
+@keyframes ddIn{from{opacity:0;transform:translate(-50%,-20px) scale(.9)}to{opacity:1;transform:translate(-50%,0)}}
+@media (prefers-reduced-motion:reduce){.dday{animation:none}}
+/* 親子討論卡 */
+.ptw{margin:12px 0 0;padding:12px 14px;border-radius:16px;background:#FDECE8;border:2px solid #F0B8AD;font:800 15px/1.6 var(--sans);color:#8E2F24}
+.pqs{display:grid;gap:8px;margin-top:14px}.pqs>small{font:800 14px var(--sans);color:#7A3E0E}
+.pqb{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:56px;padding:10px 14px;border:2.5px solid #EADBC2;border-radius:16px;background:#fff;text-align:left;cursor:pointer;transition:border-color .2s,background .2s}
+.pqb span{font:800 16px/1.5 var(--sans);color:var(--ink9)}.pqb em{flex:none;padding:4px 10px;border-radius:99px;background:#F6EEDF;font:800 12.5px/1.3 var(--sans);font-style:normal;color:#7A6650}
+.pqb.on{border-color:var(--kid-ok);background:#F0F7EA}.pqb.on em{background:var(--kid-ok);color:#fff}
+.pdone{display:block;width:100%;min-height:56px;margin-top:14px;padding:12px 16px;border:3px dashed var(--or);border-radius:18px;background:#FFF6E8;font:900 17px/1.4 var(--sans);color:#A3501A;cursor:pointer;transition:background .2s}
+.pdone:hover{background:#FFEBD0}.pdone.on{border:3px solid var(--kid-ok);background:#EEF5E8;color:#2F4A27}.pdone small{display:block;margin-top:2px;font:700 12.5px var(--sans);color:#4F7A3A}
+.pts{font-size:16.5px!important;line-height:1.7!important}
+/* 評估報告：做得好／再練習 */
+.rkid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:18px}
+.rk{padding:16px;border-radius:20px;background:#fff;border:2px solid #EADBC2}.rk.ok{border-color:#BFD5AE;background:#F4F9EF}.rk.up{border-color:#F2D193;background:#FFF8E8}
+.rk h4{margin:0 0 8px;font:900 18px var(--sans);color:var(--ink9)}.rk p{margin:0;font:600 15.5px/1.7 var(--sans)}
+.rk ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.rk li{display:grid;gap:2px;padding:9px 12px;border-radius:14px;background:#fff}
+.rk li em{font:800 12px var(--num,sans-serif);font-style:normal;color:#B06A2E}.rk li b{font:900 16px/1.4 var(--sans);color:var(--ink9)}.rk li span{font:600 14.5px/1.6 var(--sans);color:#4A3F33}
+.rwarn{margin:12px 0 0;padding:12px 16px;border-radius:16px;background:#FFF3D6;border:2px solid #F2C46D;font:800 15.5px/1.7 var(--sans);color:#7A3E0E}
+@media(max-width:700px){.rkid{grid-template-columns:1fr}}
