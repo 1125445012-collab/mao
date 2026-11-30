@@ -173,13 +173,15 @@ function qdog(i){const k=B[S.b].k,h=NPH[k],p=QZP[i];if(!qdog.pre){qdog.pre=1;Obj
 const v=SVP[k];if(v){const s=v.quiz[i];return `<div class="qz-dog sv${SVB.includes(s)?' bust':''}${SVF.includes(s)?' mir':''} ${s}" id="qzd"><img src="${A[s]}" alt="${S.b}">`}
 return h?`<div class="qz-dog np ${p}" id="qzd"><img src="${A[k+'_'+p]}" style="height:${Math.min(112,104*h[p]/h.stand).toFixed(1)}%" alt="${S.b}">`:`<div class="qz-dog" id="qzd"><img src="${A[k]}" alt="${S.b}">`}
 /* 小飼主登記表：進入評估第 1 題前填寫一次（回首頁後重新填） */
+/* 登記表的預設選項：欄位先帶入預設值，可以點選項快速換，也可以直接改成自己的 */
+const RGD={n:['小飼主','小毛','小寶','小樂'],a:[8,9,10,11,12]};
 const RGW=['散步、逛公園','在家陪伴、一起放鬆','一起出遊、旅行','教牠新把戲','拍照、留下紀錄'];
 function regModal(){if($('.rgm'))return;const o=S.owner||{},m=document.createElement('div');m.className='rgm';m.setAttribute('role','dialog');m.setAttribute('aria-modal','true');m.setAttribute('aria-labelledby','rgt');
 const sz=b=>['小型犬','中型犬','大型犬'][SZ(b)-1];
 m.innerHTML=`<form class="rgb" novalidate><div class="rgi" aria-hidden="true"><svg viewBox="0 0 40 40"><ellipse cx="20" cy="26" rx="8.5" ry="7" fill="currentColor"/><ellipse cx="9.5" cy="17" rx="3.6" ry="4.6" transform="rotate(-18 9.5 17)" fill="currentColor"/><ellipse cx="16" cy="11" rx="3.6" ry="4.8" transform="rotate(-6 16 11)" fill="currentColor"/><ellipse cx="24" cy="11" rx="3.6" ry="4.8" transform="rotate(6 24 11)" fill="currentColor"/><ellipse cx="30.5" cy="17" rx="3.6" ry="4.6" transform="rotate(18 30.5 17)" fill="currentColor"/></svg></div>
 <small class="rge0">OWNER · REGISTRATION</small><h2 id="rgt">歡迎來到「毛評估所」</h2><p class="rgs">在開始評估之前，請先填寫小飼主登記表！</p>
-<div class="rgg"><label class="rgf"><span>小飼主姓名 <b>*</b></span><input id="rgn" maxlength="10" placeholder="例如：小毛" autocomplete="off" value="${o.n||''}"><em></em></label>
-<label class="rgf"><span>小飼主年齡 <b>*</b></span><input id="rga" type="number" inputmode="numeric" min="1" max="120" placeholder="例如：9" value="${o.a||''}"><em></em></label>
+<div class="rgg"><label class="rgf"><span>小飼主姓名 <b>*</b></span><input id="rgn" maxlength="10" placeholder="例如：小毛" autocomplete="off" value="${o.n||RGD.n[0]}"><span class="chp rgc" data-for="rgn">${RGD.n.map(v=>`<button type="button" data-v="${v}">${v}</button>`).join('')}</span><em></em></label>
+<label class="rgf"><span>小飼主年齡 <b>*</b></span><input id="rga" type="number" inputmode="numeric" min="1" max="120" placeholder="例如：9" value="${o.a||RGD.a[2]}"><span class="chp rgc" data-for="rga">${RGD.a.map(v=>`<button type="button" data-v="${v}">${v} 歲</button>`).join('')}</span><em></em></label>
 <label class="rgf"><span>最想和毛孩一起做的事</span><select id="rgw">${RGW.map(x=>`<option${o.w==x?' selected':''}>${x}</option>`).join('')}</select></label>
 <label class="rgf"><span>心中想養的狗狗</span><select id="rgp"><option value="">還不確定</option>${Object.keys(B).map(k=>`<option value="${k}"${o.p==k?' selected':''}>${k}（${sz(B[k])}）</option>`).join('')}</select></label></div>
 <label class="rgk"><input type="checkbox" id="rgok"${o.ok?' checked':''}><span>我願意認真參與這 30 天的學習與實作，了解養狗狗需要每天餵食、散步、清理、看醫生與陪伴，做一個有責任感的小飼主！</span></label><em class="rge" id="rge"></em>
@@ -190,7 +192,11 @@ err('rgn',n?'':'請填寫小飼主的名字');err('rga',!a?'請填寫年齡':(ag
 const bad=[!n&&'rgn',(!a||!(ag>=1&&ag<=120&&Number.isInteger(ag)))&&'rga',!ok&&'rgok'].find(Boolean);if(bad){$('#'+bad,m).focus();return}
 const first=!S.reg;S.owner={n,a:ag,w:$('#rgw',m).value,p:$('#rgp',m).value,ok:1};S.ex=RGT[S.owner.w]?[RGT[S.owner.w]]:[];S.reg=1;
 /* 第一次登記完成後，自動打開一次遊玩說明 */if(first&&window.guideOpen)setTimeout(()=>{if(!$('.gd-m'))guideOpen()},RM?0:450);if(S.step<4){S.b=best();setup()}m.classList.add('out');setTimeout(()=>m.remove(),RM?0:300);const r=$('.rgo',m).getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2)});
-['rgn','rga'].forEach(id=>$('#'+id,m).addEventListener('input',()=>err(id,'')));$('#rgok',m).addEventListener('change',()=>err('rgok',''));
+['rgn','rga'].forEach(id=>$('#'+id,m).addEventListener('input',()=>err(id,'')));
+/* 預設選項：點一下就填入；目前的值會亮起；點進欄位時，若還是預設值就整段選取，直接打字就能取代 */
+const rgOn=()=>$$('.rgc',m).forEach(c=>{const v=$('#'+c.dataset.for,m).value.trim();$$('button',c).forEach(b=>b.classList.toggle('on',b.dataset.v==v))});rgOn();
+$$('.rgc',m).forEach(c=>c.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;e.preventDefault();const i=$('#'+c.dataset.for,m);i.value=b.dataset.v;err(i.id,'');rgOn();i.focus();i.select()}));
+['rgn','rga'].forEach(id=>{const i=$('#'+id,m);i.addEventListener('input',rgOn);i.addEventListener('focus',()=>{if($$('.rgc button',m).some(b=>b.dataset.v==i.value.trim()))setTimeout(()=>i.select(),0)})});$('#rgok',m).addEventListener('change',()=>err('rgok',''));
 $('.rgh',m).addEventListener('click',()=>{m.remove();cover()});
 document.body.append(m);setTimeout(()=>{const i=$('#rgn',m);if(i&&!i.value)i.focus()},350)}
 /* 小飼主名牌：登記後整個流程固定在畫面右下角。不能點（點擊會穿過去）；底下有按鈕或文字時自動變淡，不擋內容 */
