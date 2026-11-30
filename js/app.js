@@ -176,27 +176,41 @@ return h?`<div class="qz-dog np ${p}" id="qzd"><img src="${A[k+'_'+p]}" style="h
 /* 登記表的預設選項：欄位先帶入預設值，可以點選項快速換，也可以直接改成自己的 */
 const RGD={n:['小飼主','小毛','小寶','小樂'],a:[8,9,10,11,12]};
 const RGW=['散步、逛公園','在家陪伴、一起放鬆','一起出遊、旅行','教牠新把戲','拍照、留下紀錄'];
-function regModal(){if($('.rgm'))return;const o=S.owner||{},m=document.createElement('div');m.className='rgm';m.setAttribute('role','dialog');m.setAttribute('aria-modal','true');m.setAttribute('aria-labelledby','rgt');
-const sz=b=>['小型犬','中型犬','大型犬'][SZ(b)-1];
-m.innerHTML=`<form class="rgb" novalidate><div class="rgi" aria-hidden="true"><svg viewBox="0 0 40 40"><ellipse cx="20" cy="26" rx="8.5" ry="7" fill="currentColor"/><ellipse cx="9.5" cy="17" rx="3.6" ry="4.6" transform="rotate(-18 9.5 17)" fill="currentColor"/><ellipse cx="16" cy="11" rx="3.6" ry="4.8" transform="rotate(-6 16 11)" fill="currentColor"/><ellipse cx="24" cy="11" rx="3.6" ry="4.8" transform="rotate(6 24 11)" fill="currentColor"/><ellipse cx="30.5" cy="17" rx="3.6" ry="4.6" transform="rotate(18 30.5 17)" fill="currentColor"/></svg></div>
-<small class="rge0">OWNER · REGISTRATION</small><h2 id="rgt">歡迎來到「毛評估所」</h2><p class="rgs">填好小飼主登記表，就可以出發囉！</p>
-<div class="rgg"><label class="rgf"><span>小飼主姓名 <b>*</b></span><input id="rgn" maxlength="10" placeholder="例如：小毛" autocomplete="off" value="${o.n||RGD.n[0]}"><span class="chp rgc" data-for="rgn">${RGD.n.map(v=>`<button type="button" data-v="${v}">${v}</button>`).join('')}</span><em></em></label>
-<label class="rgf"><span>小飼主年齡 <b>*</b></span><input id="rga" type="number" inputmode="numeric" min="1" max="120" placeholder="例如：9" value="${o.a||RGD.a[2]}"><span class="chp rgc" data-for="rga">${RGD.a.map(v=>`<button type="button" data-v="${v}">${v} 歲</button>`).join('')}</span><em></em></label>
-<label class="rgf"><span>最想和毛孩一起做的事</span><select id="rgw">${RGW.map(x=>`<option${o.w==x?' selected':''}>${x}</option>`).join('')}</select></label>
-<label class="rgf"><span>心中想養的狗狗</span><select id="rgp"><option value="">還不確定</option>${Object.keys(B).map(k=>`<option value="${k}"${o.p==k?' selected':''}>${k}（${sz(B[k])}）</option>`).join('')}</select></label></div>
-<label class="rgk"><input type="checkbox" id="rgok"${o.ok?' checked':''}><span><b>我答應</b>認真完成這 30 天：每天餵牠、帶牠散步、幫牠清理、帶牠看醫生，還要常常陪牠玩！</span></label><em class="rge" id="rge"></em>
-<button type="submit" class="rgo">歡迎小飼主，開始評估！</button><button type="button" class="rgh">← 回首頁</button></form>`;
-const f=$('form',m),err=(id,t)=>{const el=id=='rgok'?$('#rge',m):$('#'+id,m).parentElement.querySelector('em');el.textContent=t||'';if(id!='rgok')$('#'+id,m).classList.toggle('bad',!!t)};
+/* 小飼主證：上方是會跟著填寫即時更新的證件卡；下面一步一步填（名字、年齡、想一起做的事、想養的狗）。
+   承諾不用打勾，改成「按一下蓋上爪印」。欄位 id 不變（rgn、rga、rgw、rgp、rgok），測試用 SKIP 也照常能用。 */
+const RGE={'散步、逛公園':'🌳','在家陪伴、一起放鬆':'🛋️','一起出遊、旅行':'🚗','教牠新把戲':'🎾','拍照、留下紀錄':'📸'};
+const RGL={'散步、逛公園':'散步逛公園','在家陪伴、一起放鬆':'在家放鬆','一起出遊、旅行':'出去旅行','教牠新把戲':'教新把戲','拍照、留下紀錄':'拍照紀錄'};
+function regModal(){if($('.rgm'))return;const o=S.owner||{},m=document.createElement('div');m.className='rgm kid';m.setAttribute('role','dialog');m.setAttribute('aria-modal','true');m.setAttribute('aria-labelledby','rgt');
+const w0=o.w||RGW[0],p0=o.p||'';
+m.innerHTML=`<form class="rgb kid" novalidate>
+<div class="kcard" aria-hidden="true"><div class="kc-top"><b>🐾 毛評估所</b><small>小飼主證・OWNER CARD</small></div>
+<div class="kc-body"><i class="kc-av">${OWI}</i><div class="kc-tx"><b id="kcN"></b><span id="kcA"></span><span class="kc-w" id="kcW"></span></div><i class="kc-dog" id="kcP"></i></div>
+<div class="kc-stamp${o.ok?' on':''}" id="kcS"><span>🐾</span><small>認真照顧</small></div></div>
+<h2 id="rgt">嗨！先做一張小飼主證吧</h2>
+<section class="kq"><h3><i>👋</i>你叫什麼名字？</h3><input id="rgn" maxlength="10" placeholder="寫下你的名字" autocomplete="off" value="${o.n||RGD.n[0]}"><span class="chp rgc" data-for="rgn">${RGD.n.map(v=>`<button type="button" data-v="${v}">${v}</button>`).join('')}</span><em></em></section>
+<section class="kq"><h3><i>🎂</i>你幾歲？</h3><div class="kstep"><button type="button" data-ag="-1" aria-label="少一歲">−</button><input id="rga" type="number" inputmode="numeric" min="1" max="120" value="${o.a||RGD.a[2]}" aria-label="年齡"><span>歲</span><button type="button" data-ag="1" aria-label="多一歲">＋</button></div><span class="chp rgc" data-for="rga">${RGD.a.map(v=>`<button type="button" data-v="${v}">${v} 歲</button>`).join('')}</span><em></em></section>
+<section class="kq"><h3><i>🐶</i>最想和狗狗一起做什麼？</h3><div class="ktiles">${RGW.map(x=>`<button type="button" class="ktile${x==w0?' on':''}" data-w="${x}"><i>${RGE[x]}</i><span>${RGL[x]||x}</span></button>`).join('')}</div><input type="hidden" id="rgw" value="${w0}"></section>
+<section class="kq"><h3><i>💭</i>心裡想養哪種狗狗？<small>還不確定也沒關係</small></h3><div class="kdogs"><button type="button" class="kdog${p0?'':' on'}" data-p=""><i class="kq0">？</i><span>還不確定</span></button>${Object.keys(B).map(k=>`<button type="button" class="kdog${p0==k?' on':''}" data-p="${k}"><img src="${A['ic_'+B[k].k]}" alt=""><span>${k}</span></button>`).join('')}</div><input type="hidden" id="rgp" value="${p0}"></section>
+<section class="kpl"><input type="checkbox" id="rgok" hidden${o.ok?' checked':''}><button type="button" class="kpaw${o.ok?' on':''}" aria-pressed="${!!o.ok}"><i>🐾</i><span>${o.ok?'已經蓋好爪印了！':'按一下，蓋上我的爪印'}</span></button><p>我會每天餵牠、陪牠散步、幫牠清理，生病時帶牠看醫生。</p><em class="rge" id="rge"></em></section>
+<button type="submit" class="rgo">領取小飼主證，出發！</button><button type="button" class="rgh">← 回首頁</button></form>`;
+const f=$('form',m),err=(id,t)=>{const el=id=='rgok'?$('#rge',m):$('#'+id,m).closest('.kq').querySelector('em');el.textContent=t||'';if(id!='rgok')$('#'+id,m).classList.toggle('bad',!!t)};
+/* 證件卡即時更新 */
+const card=()=>{const n=$('#rgn',m).value.trim(),a=$('#rga',m).value.trim(),w=$('#rgw',m).value,p=$('#rgp',m).value;$('#kcN',m).textContent=n||'你的名字';$('#kcA',m).textContent=a?a+' 歲':'？ 歲';$('#kcW',m).textContent=(RGE[w]||'')+' 最想'+(RGL[w]||w);$('#kcP',m).innerHTML=p?`<img src="${A['ic_'+B[p].k]}" alt="">`:'<b>？</b>'};
+const pledge=on=>{$('#rgok',m).checked=on;const b=$('.kpaw',m);b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);$('span',b).textContent=on?'已經蓋好爪印了！':'按一下，蓋上我的爪印';$('#kcS',m).classList.toggle('on',on);if(on){err('rgok','');const r=b.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2)}};
 f.addEventListener('submit',ev=>{ev.preventDefault();const n=$('#rgn',m).value.trim(),a=$('#rga',m).value.trim(),ag=+a,ok=$('#rgok',m).checked;
-err('rgn',n?'':'請填寫小飼主的名字');err('rga',!a?'請填寫年齡':(ag>=1&&ag<=120&&Number.isInteger(ag))?'':'請填 1 到 120 的數字');err('rgok',ok?'':'勾選上面的約定，就能開始囉！');
-const bad=[!n&&'rgn',(!a||!(ag>=1&&ag<=120&&Number.isInteger(ag)))&&'rga',!ok&&'rgok'].find(Boolean);if(bad){$('#'+bad,m).focus();return}
+err('rgn',n?'':'寫下你的名字吧！');err('rga',!a?'告訴我們你幾歲吧！':(ag>=1&&ag<=120&&Number.isInteger(ag))?'':'年齡要是 1 到 120 的數字喔');err('rgok',ok?'':'記得先蓋上爪印喔！');
+const bad=[!n&&'rgn',(!a||!(ag>=1&&ag<=120&&Number.isInteger(ag)))&&'rga',!ok&&'rgok'].find(Boolean);if(bad){const el=bad=='rgok'?$('.kpaw',m):$('#'+bad,m);el.focus();el.scrollIntoView({block:'center',behavior:RM?'auto':'smooth'});if(bad=='rgok'){el.classList.remove('shk');void el.offsetWidth;el.classList.add('shk')}return}
 const first=!S.reg;S.owner={n,a:ag,w:$('#rgw',m).value,p:$('#rgp',m).value,ok:1};S.ex=RGT[S.owner.w]?[RGT[S.owner.w]]:[];S.reg=1;
 /* 第一次登記完成後，自動打開一次遊玩說明 */if(first&&window.guideOpen)setTimeout(()=>{if(!$('.gd-m'))guideOpen()},RM?0:450);if(S.step<4){S.b=best();setup()}m.classList.add('out');setTimeout(()=>m.remove(),RM?0:300);const r=$('.rgo',m).getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2)});
-['rgn','rga'].forEach(id=>$('#'+id,m).addEventListener('input',()=>err(id,'')));
 /* 預設選項：點一下就填入；目前的值會亮起；點進欄位時，若還是預設值就整段選取，直接打字就能取代 */
-const rgOn=()=>$$('.rgc',m).forEach(c=>{const v=$('#'+c.dataset.for,m).value.trim();$$('button',c).forEach(b=>b.classList.toggle('on',b.dataset.v==v))});rgOn();
+const rgOn=()=>{$$('.rgc',m).forEach(c=>{const v=$('#'+c.dataset.for,m).value.trim();$$('button',c).forEach(b=>b.classList.toggle('on',b.dataset.v==v))});card()};rgOn();
 $$('.rgc',m).forEach(c=>c.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;e.preventDefault();const i=$('#'+c.dataset.for,m);i.value=b.dataset.v;err(i.id,'');rgOn();i.focus();i.select()}));
-['rgn','rga'].forEach(id=>{const i=$('#'+id,m);i.addEventListener('input',rgOn);i.addEventListener('focus',()=>{if($$('.rgc button',m).some(b=>b.dataset.v==i.value.trim()))setTimeout(()=>i.select(),0)})});$('#rgok',m).addEventListener('change',()=>err('rgok',''));
+['rgn','rga'].forEach(id=>{const i=$('#'+id,m);i.addEventListener('input',()=>{err(id,'');rgOn()});i.addEventListener('focus',()=>{if($$('.rgc button',m).some(b=>b.dataset.v==i.value.trim()))setTimeout(()=>i.select(),0)})});
+f.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;
+if(t.dataset.ag){const i=$('#rga',m),v=Math.min(120,Math.max(1,(+i.value||RGD.a[2])+(+t.dataset.ag)));i.value=v;err('rga','');rgOn()}
+else if(t.dataset.w!=null){$('#rgw',m).value=t.dataset.w;$$('.ktile',m).forEach(x=>x.classList.toggle('on',x==t));card()}
+else if(t.dataset.p!=null){$('#rgp',m).value=t.dataset.p;$$('.kdog',m).forEach(x=>x.classList.toggle('on',x==t));card()}
+else if(t.classList.contains('kpaw'))pledge(!$('#rgok',m).checked)});
 $('.rgh',m).addEventListener('click',()=>{m.remove();cover()});
 document.body.append(m);setTimeout(()=>{const i=$('#rgn',m);if(i&&!i.value)i.focus()},350)}
 /* 小飼主名牌：登記後整個流程固定在畫面右下角。不能點（點擊會穿過去）；底下有按鈕或文字時自動變淡，不擋內容 */
@@ -272,8 +286,10 @@ if(first)c._kt=setTimeout(()=>{if(!c.isConnected)return;kflip(c,0);c._kt=setTime
 function match(keep){const ord=rank();S.best=ord[0];if(!keep)S.b=ord[0];
 app.innerHTML=nav(1)+`<main class="mtc"><section class="mtop" id="mtop"></section><section class="mbot" id="kbot"><p class="ot9">八位毛孩<small>點卡片認識牠，也可以換一隻。</small></p><div class="kg">${ord.map(kcard).join('')}</div></section></main>`;mtop();scrollTo(0,0)}
 function nameModal(){if($('.nmd'))return;const k=S.b,b=B[k],m=document.createElement('div');m.className='nmd';m.setAttribute('role','dialog');m.setAttribute('aria-modal','true');
-m.innerHTML=`<div class="nmb n2"><button class="nx" data-a="nmx" aria-label="關閉">×</button><div class="nmp${SVP[b.k]&&SVB.includes(SVP[b.k].face)?' bust':''}" style="--c:${b.ac};background-image:url(${A.home})"><img ${mdog(b,'sit','','face')} alt="${k}"></div><div class="nmf"><small>NAME · IT</small><h2>替牠取個名字</h2><p>${k}・契合度 ${fit(k).pct}%</p><input class="nm2" id="nm2" maxlength="8" placeholder="小白" value="${S.name}" autocomplete="off"><div class="chp">${['小白','麻糬','黑糖','棉花','豆花','可樂'].map(n=>`<button data-a="nmchip" data-v="${n}">${n}</button>`).join('')}</div><p class="nmn">養牠，就是答應陪牠 ${LS[k]||'10–15'} 年喔！</p><button class="go" data-a="nmgo">開始 30 天 →</button></div></div>`;
-m.addEventListener('click',e=>{if(e.target===m)m.remove()});app.append(m);const i=$('#nm2');i.addEventListener('keydown',e=>{if(e.key=='Enter'){S.name=i.value.trim()||'小白';play()}else if(e.key=='Escape')m.remove()});setTimeout(()=>i.focus(),250);burst(innerWidth/2,innerHeight/2)}
+m.innerHTML=`<div class="nmb n2"><button class="nx" data-a="nmx" aria-label="關閉">×</button><div class="nmp${SVP[b.k]&&SVB.includes(SVP[b.k].face)?' bust':''}" style="--c:${b.ac};background-image:url(${A.home})"><img ${mdog(b,'sit','','face')} alt="${k}"><span class="ntag" aria-hidden="true"><i>🐾</i><b id="ntg">${S.name||'？'}</b></span></div><div class="nmf"><small>NAME · IT</small><h2>幫牠取個名字吧！</h2><p>${k}・和你的契合度 ${fit(k).pct}%</p><div class="nmrow"><input class="nm2" id="nm2" maxlength="8" placeholder="寫下名字" value="${S.name}" autocomplete="off"><button class="ndice" type="button" data-a="nmdice" aria-label="隨機想一個名字">🎲</button></div><div class="chp">${NMS.slice(0,6).map(n=>`<button data-a="nmchip" data-v="${n}">${n}</button>`).join('')}</div><p class="nmn">💛 牠會陪你 ${LS[k]||'10–15'} 年，要好好照顧牠喔！</p><button class="go" data-a="nmgo">帶牠回家，開始 30 天 →</button></div></div>`;
+m.addEventListener('click',e=>{if(e.target===m)m.remove()});app.append(m);const i=$('#nm2'),tg=()=>{$('#ntg').textContent=i.value.trim()||'？';$$('.nmf .chp button').forEach(x=>x.classList.toggle('on',x.dataset.v==i.value.trim()))};tg();i.addEventListener('input',tg);i.addEventListener('keydown',e=>{if(e.key=='Enter'){S.name=i.value.trim()||'小白';play()}else if(e.key=='Escape')m.remove()});setTimeout(()=>i.focus(),250);burst(innerWidth/2,innerHeight/2)}
+/* 取名用的名字庫：前 6 個當選項，骰子從全部裡面隨機挑 */
+const NMS=['小白','麻糬','黑糖','棉花','豆花','可樂','布丁','湯圓','奶茶','饅頭','芝麻','小虎','阿福','米果','小熊','餅乾'];
 function stopAll(){$$('.knm').forEach(x=>x.remove());clearInterval(S.iv);clearTimeout(S.at);clearInterval(S.rv);clearTimeout(S.pt);S.pop=0;S.pend=0}
 function init(){const p=S.pf,sm=({1:50,2:60,3:75,4:88}[p.athome]||60)-({low:0,high:12}[p.outing]||0),u={1:12,2:40,3:60,5:72}[p.members]||40;
 buildSeq();Object.assign(S,{pi:0,day:1,happy:70,health:90,trust:35,stress:10,time:sm,family:Math.max(5,u),money:30000,spent:0,bor:0,flags:[],hist:[],ab:{},sud:0,sudT:0,sp:1,sdDays:plan(),sdDone:[],pop:0,pend:0,ps:null,learn:{},qz:{}});clearInterval(S.iv);clearTimeout(S.at);clearTimeout(S.pt);clearInterval(S.rv);root.style.setProperty('--t',1)}
@@ -351,7 +367,7 @@ const t=$(`#ltb [data-l="${c}"]`);if(t){t.click();$('#ltb').scrollIntoView({beha
 /* 資料檢查：每一題都要有 D.k（缺少時在主控台提醒，畫面仍會顯示結果） */
 (D.q||[]).forEach(q=>{const k=(D.k||{})[q.id];if(!k||!k.why||!k.rule||!k.next||!(k.bad||[]).length)console.warn('[知識說明] 缺少或不完整：',q.id)});
 function knowHTML(e,oi,dv,hp){const k=(D.k||{})[e.id]||{},
-o=e.options[oi],best=e.options[0],V=[['做得好','v0'],['還可以更好','v1'],['需要調整','v2']][Math.min(oi,2)],
+o=e.options[oi],best=e.options[0],V=[['🌟 做得好！','v0'],['👍 還可以更好','v1'],['💪 一起想想看','v2']][Math.min(oi,2)],bk=B[S.b].k,dimg=A[bk+(oi==0?'_play':oi==2?'_sad':'_sit')]||A[bk],
 fx=['健康','心情','羈絆'].map((n,i)=>dv[i]?`<em class="${dv[i]>0?'up':'dn'}">${n} ${dv[i]>0?'+':'−'}${Math.abs(dv[i])}</em>`:'').join(''),
 pre=(PRE[e.id]||[]).map(id=>SEQ.find(x=>x.t=='q'&&x.id==id)).filter(s=>s&&s.d<S.day).sort((a,b)=>a.d-b.d).map(s=>`DAY ${String(s.d).padStart(2,'0')}「${EV(s.id).title}」`),
 row=(n,t,d)=>d?`<div><dt><i>${n}</i>${t}</dt><dd>${d}</dd></div>`:'',
@@ -359,13 +375,13 @@ row=(n,t,d)=>d?`<div><dt><i>${n}</i>${t}</dt><dd>${d}</dd></div>`:'',
 why=oi?((k.bad||[])[oi-1]||'')+`更好的做法是「${fill(best.label)}」。`:'你選對了！'+fill(k.why||''),
 /* 下次怎麼做：把要記住的重點用顏色標出來 */
 nx=k.next?(k.key&&k.next.includes(k.key)?fill(k.next).replace(fill(k.key),`<mark class="kn-k">${fill(k.key)}</mark>`):fill(k.next)):'',
-cs=k.c!=null&&D.cs?`<p class="kn-c"><b>想學更多？</b>最後的「必修課・${D.cs[k.c]}」：${k.ch||''}</p>`:'';
-return`<div class="kn" role="region" aria-label="知識說明"><div class="kn-h"><b class="kn-v ${V[1]}">${V[0]}</b><small>WHY · 照顧小知識</small>${k.c!=null&&D.cs?`<span class="kn-tp">必修主題・${D.cs[k.c]}</span>`:''}</div><h3 class="kn-t"><span>${e.icon||''}</span>DAY ${String(S.day).padStart(2,'0')}・${e.title}</h3><dl>
-${row(1,'結果怎麼樣？',fill(o.result)+(hp&&o.helper?`（${o.helper}）`:'')+(fx?`<span class="kn-fx">${fx}</span>`:''))}
-${row(2,'為什麼？',why)}
-${row(3,'正確的照顧方法',fill(k.rule||''))}
-${row(4,'下次可以怎麼做？',nx)}</dl>
-${pre.length?`<p class="kn-l">還記得 ${pre.join('、')}學到的事嗎？</p>`:''}${cs}<button class="tr2 kn-go" data-a="tear">我懂了，翻到下一天 →</button></div>`}
+cs=k.c!=null&&D.cs?`<p class="kn-c"><b>📚 想學更多？</b>最後的「必修課・${D.cs[k.c]}」：${k.ch||''}</p>`:'';
+/* 小朋友版：上方是狗狗和大大的評語，牠用對話泡泡說出結果；下面三張小卡（為什麼、照顧小秘訣、下次這樣做） */
+return`<div class="kn kid ${V[1]}" role="region" aria-label="照顧小知識"><div class="kn-hero"><img src="${dimg}" alt=""><div><b class="kn-v ${V[1]}">${V[0]}</b><h3 class="kn-t"><span>${e.icon||''}</span>DAY ${String(S.day).padStart(2,'0')}・${e.title}</h3>${fx?`<span class="kn-fx">${fx}</span>`:''}</div></div>
+<p class="kn-say"><small>發生了什麼事？</small>${fill(o.result)}${hp&&o.helper?`（${o.helper}）`:''}</p>
+<div class="kn-cards">${why?`<div class="kc1"><i>💡</i><b>為什麼？</b><p>${why}</p></div>`:''}${k.rule?`<div class="kc1"><i>❤️</i><b>照顧小秘訣</b><p>${fill(k.rule)}</p></div>`:''}</div>
+${nx?`<div class="kn-next"><i>🎯</i><div><b>下次這樣做</b><p>${nx}</p></div></div>`:''}
+${pre.length?`<p class="kn-l">🔁 還記得 ${pre.join('、')}學到的事嗎？</p>`:''}${cs}<button class="tr2 kn-go" data-a="tear">我懂了！翻到下一天 →</button></div>`}
 /* 隨機突發事件視窗 */
 function plan(){return[]}
 function dayStart(){clearTimeout(S.pt);S.pend=0;if(S.sdDays.includes(S.day)&&!S.sdDone.includes(S.day)){S.pend=1;S.pt=setTimeout(showPop,2500+Math.random()*5500)}}
@@ -400,7 +416,7 @@ else if(a=='go'){if(s.k=='name'){S.name=$('#nm').value.trim()||'小白';return p
 else if(a=='kflip')kflip(b.closest('.kc'),0)
 else if(a=='kpick')kpick(b)
 else if(a=='mdog'){S.b=b.dataset.v;$$('.mtl').forEach(x=>x.classList.toggle('on',x==b));mtop();$$('.kc').forEach(x=>{const on=x.dataset.v==S.b;x.classList.toggle('on',on);const s=$('.kst',x);if(s)s.textContent=kstT(on)});const r=$('.mdg').getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2)}
-else if(a=='mgo'){window.famStep?famStep(nameModal):nameModal()}else if(a=='nmx'){const m=$('.nmd');if(m)m.remove()}else if(a=='nmchip'){$('#nm2').value=b.dataset.v;$('#nm2').focus()}else if(a=='nmgo'){S.name=$('#nm2').value.trim()||'小白';play()}else if(a=='mback'){S.step=4;setup()}
+else if(a=='mgo'){window.famStep?famStep(nameModal):nameModal()}else if(a=='nmx'){const m=$('.nmd');if(m)m.remove()}else if(a=='nmchip'||a=='nmdice'){const i=$('#nm2');let v=b.dataset.v;if(a=='nmdice'){const L=NMS.filter(x=>x!=i.value.trim());v=L[Math.random()*L.length|0];b.classList.remove('spin');void b.offsetWidth;b.classList.add('spin')}i.value=v;i.dispatchEvent(new Event('input'));const t=$('.ntag');if(t){t.classList.remove('kpop');void t.offsetWidth;t.classList.add('kpop')}i.focus()}else if(a=='nmgo'){S.name=$('#nm2').value.trim()||'小白';play()}else if(a=='mback'){S.step=4;setup()}
 else if(a=='back'){if(S.step==5)match(1);else if(S.step==0)cover();else{S.step--;setup()}}
 else if(a=='home'){stopAll();cover()}else if(a=='nav'){stopAll();const i=+b.dataset.i,P=S.pf,ks=['home','athome','members','outing','budget'],u=ks.findIndex(k=>!P[k]);if(i==0){S.step=0;setup()}else if(u<0)match();else{S.step=u;setup()}}
 else if(a=='ppick')ppick(b);else if(a=='pclose')pclose();else if(a=='pick')pick(b);else if(a=='tear')tear(b);
@@ -432,23 +448,26 @@ const sk=(a,b)=>{f.classList.add('x');setTimeout(()=>{f.classList.remove('x');b(
 const st1=()=>`<div class="fwb"><small>DAY 30 · 最後一天</small><div class="fwd"><img src="${dk}" alt=""></div><h2>陪牠走完最後一段</h2><p>清晨的光灑進來，${nm}靜靜地靠在你身邊。<br>牠的呼吸很輕，像在說：「我很累了，但我很安心。」</p><button class="tr2" data-f="1">陪牠走完最後一段 →</button></div>`,
 PK=[0,1,2,3,4].sort(()=>Math.random()-.5).slice(0,4).map(c=>({c,k:Math.floor(Math.random()*SC[c][2].length)})),base=c=>SC.slice(0,c).reduce((n,x)=>n+x[2].length,0),
 st2=()=>`<div class="fwk"><div class="fwkt"><span class="fwke">FAREWELL · 離別儀式</span><span class="fwkp"><i class="now"></i><i></i></span></div>
-<div class="fwkn"><b>1</b><span>/ 2</span></div><h2>你想對${nm}說什麼？</h2><p class="fwks">選一句想對牠說的話，或是自己寫一句。</p>
-<div class="fwka">${PK.map((x,i)=>{const gi=base(x.c)+x.k;return `<button class="fwa${st.w===gi?' on':''}" data-f="w" data-i="${gi}" style="--i:${i}"><i>${'ABCD'[i]}</i><b>「${SC[x.c][2][x.k]}」</b></button>`}).join('')}</div>
-<label class="fwi" data-f="own"><span class="fwil"><i>★</i>或是，自己寫一句</span><input id="fwin" maxlength="40" placeholder="例如：下輩子，我還要當你的家人" autocomplete="off"></label>
-<div class="fwkf"><button class="tr2" data-f="2" disabled>請先選一句話</button></div></div>`,
+<div class="fwkn"><b>1</b><span>/ 2</span></div><h2>寫一張卡片給${nm}</h2><p class="fwks">點一句話放進卡片裡，也可以自己寫。</p>
+<div class="fwcard"><small>給 ${nm}：</small><p id="fwcp" class="ph">（點下面的話，放進卡片裡）</p><span>── 愛你的 ${(S.owner&&S.owner.n)||'我'}</span></div>
+<div class="fwka kid">${PK.map((x,i)=>{const gi=base(x.c)+x.k;return `<button class="fwa${st.w===gi?' on':''}" data-f="w" data-i="${gi}" style="--i:${i}"><i>💌</i><b>${SC[x.c][2][x.k]}</b></button>`}).join('')}</div>
+<label class="fwi" data-f="own"><span class="fwil"><i>✏️</i>我想自己寫</span><input id="fwin" maxlength="40" placeholder="例如：下輩子，我還要當你的家人" autocomplete="off"></label>
+<div class="fwkf"><button class="tr2" data-f="2" disabled>先放一句話進卡片吧</button></div></div>`,
 st3=()=>`<div class="fwk"><div class="fwkt"><span class="fwke">FAREWELL · 離別儀式</span><span class="fwkp"><i class="done"></i><i class="now"></i></span></div>
-<div class="fwkn"><b>2</b><span>/ 2</span></div><h2>為${nm}準備一份心意</h2><p class="fwks">選一個禮物，送給牠。</p>
+<div class="fwkn"><b>2</b><span>/ 2</span></div><h2>送${nm}一份禮物</h2><p class="fwks">挑一份禮物，陪牠一起去汪星。</p>
 <div class="fwga">${GF.map((g,i)=>`<button class="fwg${st.g===i?' on':''}" data-f="g" data-i="${i}" style="--i:${i}"><span class="gi im"><img src="${A['gf_'+g[0]]}" alt=""></span><b>${g[1]}</b><em>${g[2]}</em></button>`).join('')}</div>
-<div class="fwkf"><button class="tr2" data-f="3" disabled>請先選一份心意</button></div></div>`,
+<div class="fwkf"><button class="tr2" data-f="3" disabled>先挑一份禮物吧</button></div></div>`,
 st4=()=>`<div class="fwn"><div class="stars">${stars}</div><div class="fwb"><div class="moon"><img src="${dk}" alt=""></div><h2>${nm}回到汪星了</h2><p>你說：「${st.w<0?st.own.replace(/[<>&]/g,''):SAY[st.w]}」<br>${GF[st.g][3]}<br>夜空裡多了一顆星星，牠會一直看著你。</p><button class="tr2" data-f="4">翻開陪伴回憶錄 →</button></div></div>`;
 const put=h=>{f.innerHTML=h;f.classList.toggle('night',!!f.querySelector('.fwn'));f.scrollTop=0};
 put(st1());document.body.append(f);document.body.style.overflow='hidden';f.focus();
-f.addEventListener('input',e=>{if(e.target.id!='fwin')return;const v=e.target.value.trim(),lb=e.target.closest('.fwi'),nb=$('[data-f="2"]',f);st.own=v;lb.classList.toggle('on',!!v);if(v){st.w=-1;$$('[data-f=w]',f).forEach(b=>b.classList.remove('on'));nb.disabled=false;nb.textContent='下一步 →'}else{const any=$('[data-f=w].on',f);nb.disabled=!any;if(!any)nb.textContent='請先選一句話'}});
+/* 卡片預覽：點的那句話或自己寫的話，會出現在卡片上 */
+const cardSet=t=>{const p=$('#fwcp',f);if(!p)return;p.textContent=t||'（點下面的話，放進卡片裡）';p.classList.toggle('ph',!t);if(t){p.classList.remove('kpop');void p.offsetWidth;p.classList.add('kpop')}};
+f.addEventListener('input',e=>{if(e.target.id!='fwin')return;const v=e.target.value.trim(),lb=e.target.closest('.fwi'),nb=$('[data-f="2"]',f);st.own=v;lb.classList.toggle('on',!!v);if(v){st.w=-1;$$('[data-f=w]',f).forEach(b=>b.classList.remove('on'));nb.disabled=false;nb.textContent='下一步 →';const p=$('#fwcp',f);p.textContent=v;p.classList.remove('ph')}else{const any=$('[data-f=w].on',f);nb.disabled=!any;if(!any){nb.textContent='先放一句話進卡片吧';cardSet('')}}});
 f.addEventListener('keydown',e=>{e.stopPropagation()});
 f.addEventListener('click',e=>{const t=e.target.closest('[data-f]');if(!t||t.disabled)return;const a=t.dataset.f;
 if(a=='own'){return}
 if(a=='c'){st.cat=+t.dataset.i;$$('[data-f=c]',f).forEach(b=>b.classList.toggle('on',b==t));$('#fwsay',f).innerHTML=sayG();return}
-if(a=='w'||a=='g'){const k=a=='w'?'w':'g';st[k]=+t.dataset.i;if(a=='w'){st.own='';const oi=$('#fwin',f);if(oi)oi.value='';$('.fwi',f).classList.remove('on')}$$('[data-f='+a+']',f).forEach(b=>b.classList.toggle('on',b==t));const nb=$('[data-f="'+(a=='w'?2:3)+'"]',f);nb.disabled=false;nb.textContent=a=='w'?'下一步 →':'送出這份心意 →'}
+if(a=='w'||a=='g'){const k=a=='w'?'w':'g';st[k]=+t.dataset.i;if(a=='w'){st.own='';const oi=$('#fwin',f);if(oi)oi.value='';$('.fwi',f).classList.remove('on');cardSet(SAY[st.w])}$$('[data-f='+a+']',f).forEach(b=>b.classList.toggle('on',b==t));const nb=$('[data-f="'+(a=='w'?2:3)+'"]',f);nb.disabled=false;nb.textContent=a=='w'?'下一步 →':'送出這份禮物 →'}
 else if(a=='1')sk(0,()=>put(st2()));else if(a=='2')sk(0,()=>put(st3()));else if(a=='3')sk(0,()=>{S.fwMsg=st.w<0?st.own:SAY[st.w];put(st4());if(typeof burst=='function')burst(innerWidth/2,innerHeight*.25)});
 else if(a=='4'){f.remove();document.body.style.overflow='';memo()}});
 }

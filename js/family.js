@@ -13,8 +13,11 @@
   const run = { ps: 0 };
 
   /* ---------- 調查題目 ---------- */
-  const Q1 = [['A', '家人支持，也會一起照顧'], ['B', '家人支持，但主要我來照顧'], ['C', '還沒跟家人說過'], ['D', '家人現在不同意']];
-  const Q2 = [['pay', '幫忙出錢（飼料、看醫生）'], ['vet', '陪狗狗看醫生'], ['daily', '幫忙每天照顧'], ['away', '我上學或出門時幫忙'], ['buy', '幫忙買狗狗用品'], ['unsure', '還不知道']];
+  const Q1 = [['A', '家人支持，也願意一起照顧'], ['B', '家人支持，但主要由我負責'], ['C', '還沒有和家人討論過'], ['D', '家人目前不同意養狗']];
+  const Q2 = [['pay', '協助支付飼養及醫療費用'], ['vet', '陪同狗狗看醫生'], ['daily', '協助日常照顧'], ['away', '在我上學或外出時幫忙照顧'], ['buy', '協助購買狗狗用品'], ['unsure', '目前還不確定']];
+  /* 小朋友版的顯示文字（表情＋一句話） */
+  const Q1K = { A: ['😄', '「好啊！我們一起照顧牠！」'], B: ['🙂', '「可以，但要你自己照顧喔。」'], C: ['🤔', '「這件事我們還沒聊過耶。」'], D: ['😟', '「現在先不要養狗吧。」'] };
+  const Q2K = { pay: ['💰', '幫忙出錢'], vet: ['🏥', '陪牠看醫生'], daily: ['🍚', '幫忙餵飯散步'], away: ['🏠', '我不在家時照顧'], buy: ['🛒', '幫忙買用品'], unsure: ['❓', '還不知道'] };
   const q2n = k => (Q2.find(x => x[0] == k) || [, ''])[1];
   const has = k => F.q2.includes(k);
 
@@ -31,25 +34,25 @@
   /* ---------- 四個親子任務 ---------- */
   const PT = [
     { d: 7, id: 'care', tag: '家庭照顧分工', t: '家庭照顧分工',
-      sc: '養狗是全家的事！和家人一起決定：誰餵飯、誰散步、誰清理、誰帶牠看醫生？',
-      qs: ['誰每天餵牠吃飯？', '誰帶牠散步、陪牠玩？', '牠生病時，誰帶牠去看醫生？', '全家出門時，誰照顧牠？'],
-      ok: '我們聊完照顧分工了！',
-      tip: '把分工寫下來貼在冰箱上，大家就不會忘記！配對後排好的「家庭分工」也可以拿出來對照。' },
+      sc: '養狗不是一個人的事情，家人也需要一起討論照顧方式。請和家長討論，未來誰負責餵食、散步、清潔及就醫，讓每個人都清楚自己的責任。',
+      qs: ['平日誰負責餵食？', '誰負責散步與陪伴？', '狗狗生病時，由誰陪同就醫？', '全家外出時，由誰照顧狗狗？'],
+      ok: '我已經和家長討論過照顧分工',
+      tip: '把討論好的分工寫下來，貼在冰箱上。每個人都知道自己負責什麼，狗狗才不會今天吃兩餐、明天沒人餵。配對後排好的「家庭分工」可以拿出來一起對照。' },
     { d: 14, id: 'cost', tag: '飼養費用', t: '養狗需要多少錢？',
-      sc: '飼料、疫苗、美容、看醫生……養狗每樣都要花錢。和家人一起算算看吧！',
-      qs: ['每個月大概要花多少錢？', '我們家每個月可以準備多少？', '牠突然生病、要花很多錢時，怎麼辦？'],
-      ok: '我們聊完養狗的花費了！',
-      tip: '中型犬每個月大約要 3,000–5,000 元，生一次大病可能要好幾萬。可以存一個「狗狗看病基金」。必修課的「一生花費」可以算算看！' },
+      sc: '飼料吃完了、要打疫苗、毛長了要美容……每一樣都要花錢。請和家長一起看看養狗的花費，討論家裡每個月可以準備多少。',
+      qs: ['飼料、用品、美容、醫療，每個月大約要花多少？', '我們家每個月可以為牠準備多少預算？', '如果狗狗突然要看病或開刀，費用從哪裡來？'],
+      ok: '我已經和家長討論過飼養預算',
+      tip: '教育估算：中型犬每月日常花費約 NT$3,000–5,000；一次突發手術可能要好幾萬元。很多家庭會另外存一筆「毛孩醫療預備金」，需要時才不會手忙腳亂。必修課的「一生花費」可以算算看。' },
     { d: 21, id: 'vet', tag: '醫療安排', t: '如果狗狗生病了',
-      sc: '狗狗今天沒精神、不想吃飯，可能生病了。看醫生需要大人幫忙，先和家人說好吧！',
-      qs: ['牠生病時，誰帶牠去動物醫院？', '誰記下醫生說的話？', '看病的錢要怎麼準備？', '要決定怎麼治療時，家人會和我一起想嗎？'],
-      ok: '我們聊完生病時怎麼辦了！',
-      tip: '小朋友帶狗狗看醫生，要有大人陪；開刀、住院也要大人簽名。先把附近動物醫院和夜間急診的電話寫下來吧！' },
+      sc: '狗狗今天沒精神、不想吃飯，可能是生病了。看醫生、付醫藥費、決定要不要治療，都需要家長一起幫忙。請和家長討論生病時的安排。',
+      qs: ['狗狗生病時，誰帶牠去動物醫院？', '誰負責聯絡動物醫院、記下獸醫交代的事？', '緊急醫療費用要怎麼準備？', '需要做治療決定時，家長會怎麼和我一起決定？'],
+      ok: '我已經和家長討論過就醫安排',
+      tip: '小飼主帶狗狗看醫生，通常需要家長陪同；手術、住院這些醫療決定，也需要大人簽名同意。可以先把常去的動物醫院和夜間急診的電話記下來。' },
     { d: 28, id: 'future', tag: '未來生活', t: '未來生活的改變',
-      sc: '狗狗可能陪你 10 到 15 年。這段時間，家裡可能出遊、搬家，你也會升學變忙。那時牠要怎麼辦呢？',
-      qs: ['全家出去玩時，狗狗怎麼辦？', '搬家或生活改變時，怎麼照顧牠？', '我功課變多、變忙時，誰可以陪牠？'],
-      ok: '我們聊完以後的安排了！',
-      tip: '先想好「我不在家時」可以找誰幫忙，例如家人、可靠的寄宿或保母。這就是陪牠一輩子的承諾！' }
+      sc: '狗狗可能陪你 10 到 15 年。這段時間裡，家裡會出遊、可能搬家，你也會升學、變得更忙。請和家長想一想，生活改變時，牠要怎麼辦。',
+      qs: ['如果全家出遊，狗狗該怎麼安排？', '如果搬家或生活作息改變，該如何照顧牠？', '當我升學、課業變忙時，誰能繼續陪伴狗狗？'],
+      ok: '我已經和家長討論過未來的安排',
+      tip: '先想好「如果我不在家」的備案：可以請誰幫忙、附近有沒有可靠的寄宿或保母。替牠預先準備，就是對牠一輩子的承諾。' }
   ];
   const DAYS = PT.map(t => t.d);
   const done = id => !!F.t[id];
@@ -62,13 +65,13 @@
   /* 依調查回答給每個任務一句個別提醒 */
   const pnote = t => {
     if (!F.q1) return '';
-    if (F.q1 == 'D') return '家人現在還不同意，先聽聽他們擔心什麼，這次就當作好好聊天的機會！';
-    if (F.q1 == 'C') return '還沒跟家人說過想養狗嗎？這個任務就是最好的開始！';
+    if (F.q1 == 'D') return '你說家人目前不同意養狗。可以先聽聽家人擔心什麼，把這個任務當成一次溝通的機會。';
+    if (F.q1 == 'C') return '你還沒和家人討論過養狗。這個任務就是一個很好的開始！';
     const m = {
-      care: has('daily') || has('away') ? `家人願意${[has('daily') && '幫忙每天照顧', has('away') && '在你出門時幫忙'].filter(Boolean).join('、')}，一起把工作分清楚吧！` : F.q1 == 'B' ? '你說主要由你照顧，也想想你不在家時誰能幫忙。' : '',
-      cost: has('pay') || has('buy') ? `家人願意${[has('pay') && '幫忙出錢', has('buy') && '幫忙買用品'].filter(Boolean).join('、')}，一起決定每個月最多花多少吧！` : '還不知道家人能不能幫忙出錢，這次可以問問看！',
-      vet: has('vet') ? '家人願意陪狗狗看醫生，一起找好附近的動物醫院吧！' : '看醫生需要大人陪，問問家人能不能一起去。',
-      future: has('away') ? '家人願意在你出門時幫忙，也想想全家出門時怎麼辦。' : '想想你上學、全家出去玩時，牠可以交給誰。'
+      care: has('daily') || has('away') ? `家長願意${[has('daily') && '協助日常照顧', has('away') && '在你外出時幫忙'].filter(Boolean).join('、')}，可以一起把每一項排清楚。` : F.q1 == 'B' ? '你說主要由你負責，也想想你不在家的時候誰能幫忙。' : '',
+      cost: has('pay') || has('buy') ? `家長願意${[has('pay') && '協助支付費用', has('buy') && '協助購買用品'].filter(Boolean).join('、')}，可以一起確認每個月的預算上限。` : '你還不確定家長能不能協助費用，這次可以好好問問。',
+      vet: has('vet') ? '家長願意陪狗狗看醫生，可以先一起找好附近的動物醫院。' : '就醫通常需要家長陪同，問問家長生病時能不能一起去。',
+      future: has('away') ? '家長願意在你外出時幫忙，也想想全家一起出門時怎麼辦。' : '想想你上學、全家出遊時，牠可以交給誰。'
     };
     return m[t.id] || '';
   };
@@ -77,20 +80,23 @@
   window.famSurvey = next => {
     if (document.querySelector('.fsv')) return;
     const m = document.createElement('div'); m.className = 'rgm fsv'; m.setAttribute('role', 'dialog'); m.setAttribute('aria-modal', 'true'); m.setAttribute('aria-labelledby', 'fsvt');
-    m.innerHTML = `<form class="rgb fsb" novalidate><i class="fsi">${IC.fam}</i><small class="rge0">FAMILY · SUPPORT</small><h2 id="fsvt">家人怎麼想？</h2><p class="rgs">養狗是全家的事！回答 2 個小問題就好。</p>
-<fieldset class="fsq"><legend><b>1</b>家人知道你想養狗嗎？<em>（選 1 個）</em></legend><div class="fso">${Q1.map(([k, t]) => `<label class="fsc"><input type="radio" name="q1" value="${k}"${F.q1 == k ? ' checked' : ''}><i>${k}</i><span>${t}</span></label>`).join('')}</div></fieldset>
-<fieldset class="fsq"><legend><b>2</b>如果真的養狗，家人可以幫什麼忙？<em>（可以選很多個）</em></legend><div class="fso two">${Q2.map(([k, t]) => `<label class="fsc ck"><input type="checkbox" name="q2" value="${k}"${has(k) ? ' checked' : ''}><i></i><span>${t}</span></label>`).join('')}</div></fieldset>
-<p class="fsn">家人現在不同意也沒關係！這不代表你不適合養狗，只是還要多聊聊。</p><em class="rge" id="fse"></em>
-<button type="submit" class="rgo">完成！看看適合我的狗狗 →</button><button type="button" class="rgh">← 回上一題</button></form>`;
+    /* 給小朋友的版本：家人的回答做成「對話泡泡」，可以幫的忙做成「貼紙」；仍然存成 q1／q2，評估表照常使用 */
+    m.innerHTML = `<form class="rgb fsb kid" novalidate><i class="fsi">${IC.fam}</i><h2 id="fsvt">家人怎麼說？</h2><p class="rgs">養狗是全家人的事。想一想，家人聽到你想養狗會怎麼說？</p>
+<section class="kq"><h3><i>💬</i>家人最可能說哪一句？</h3><div class="ksay">${Q1.map(([k]) => `<label class="kbub${F.q1 == k ? ' on' : ''}"><input type="radio" name="q1" value="${k}"${F.q1 == k ? ' checked' : ''}><i>${Q1K[k][0]}</i><span>${Q1K[k][1]}</span></label>`).join('')}</div></section>
+<section class="kq"><h3><i>🤝</i>家人可以幫什麼忙？<small>點一下貼上貼紙，可以貼很多張</small></h3><div class="kstk">${Q2.map(([k]) => `<label class="kst2${has(k) ? ' on' : ''}"><input type="checkbox" name="q2" value="${k}"${has(k) ? ' checked' : ''}><i>${Q2K[k][0]}</i><span>${Q2K[k][1]}</span></label>`).join('')}</div></section>
+<p class="fsn">家人還沒答應也沒關係！這不代表你不適合養狗，只是幫你想想要怎麼和家人聊。</p><em class="rge" id="fse"></em>
+<button type="submit" class="rgo">好了！看看適合我的狗狗 →</button><button type="button" class="rgh">← 回上一題</button></form>`;
     const f = m.querySelector('form'), er = m.querySelector('#fse');
     f.addEventListener('change', e => {
       const x = e.target; er.textContent = '';
       if (x.name == 'q2') { const un = f.querySelector('[value=unsure]'); if (x.value == 'unsure' && x.checked) f.querySelectorAll('[name=q2]').forEach(c => { if (c != un) c.checked = false }); else if (x.checked) un.checked = false }
+      f.querySelectorAll('.kbub,.kst2').forEach(l => l.classList.toggle('on', l.querySelector('input').checked));
+      if (x.checked) { const l = x.closest('label'); l.classList.remove('kpop'); void l.offsetWidth; l.classList.add('kpop') }
     });
     f.addEventListener('submit', ev => {
       ev.preventDefault(); const a = f.querySelector('[name=q1]:checked'), b = [...f.querySelectorAll('[name=q2]:checked')].map(x => x.value);
-      if (!a) { er.textContent = '請先回答第 1 題'; f.querySelector('[name=q1]').focus(); return }
-      if (!b.length) { er.textContent = '第 2 題至少選 1 個（不知道就選「還不知道」）'; return }
+      if (!a) { er.textContent = '先點一個家人可能會說的話吧！'; f.querySelector('[name=q1]').focus(); return }
+      if (!b.length) { er.textContent = '貼上至少一張貼紙喔（不知道的話，就貼「還不知道」）'; return }
       F.q1 = a.value; F.q2 = b; F.sAt = Date.now(); save();
       m.classList.add('out'); setTimeout(() => m.remove(), 300);
       const r = f.querySelector('.rgo').getBoundingClientRect(); if (typeof burst == 'function') burst(r.left + r.width / 2, r.top + r.height / 2);
@@ -119,12 +125,12 @@
     m.innerHTML = `<div class="ptb${ok ? ' ok' : ''}"><button class="ach-x" data-pt="x" aria-label="關閉">✕</button>
 <div class="pth"><i class="pti">${IC[t.id]}</i><div><span class="ptg">${IC.talk}親子任務・DAY ${dd(t.d)}</span><h2>${t.t}</h2></div></div>
 <p class="pts">${t.sc}</p>
-<div class="ptq"><small>和家人聊聊看 <em>聊過的點一下 ✓</em></small><ol>${t.qs.map(q => `<li><button type="button" class="ptqb" data-pt="q">${q}</button></li>`).join('')}</ol></div>
+<div class="ptq"><small>和家長一起討論</small><ol>${t.qs.map(q => `<li>${q}</li>`).join('')}</ol></div>
 ${pn ? `<p class="ptn">${pn}</p>` : ''}
 <label class="rgk ptk"><input type="checkbox" data-pt="ck"${ok ? ' checked' : ''}><span><b>${t.ok}</b>${ok ? `<small>${new Date(F.t[t.id].at).toLocaleDateString('zh-TW')} 完成</small>` : ''}</span></label>
 <div class="ptt"${ok ? '' : ' hidden'}><small>小知識</small><p>${t.tip}</p></div>
 <div class="ptf"><button class="tr2 ol" data-pt="x">${ok ? '關閉' : auto ? '之後再討論' : '先保留，之後再完成'}</button>${inPlay() ? `<button class="tr2" data-pt="x">繼續 30 天 →</button>` : ''}</div>
-<p class="ptm0">不用一次聊完，找家人有空的時候聊就好！</p></div>`;
+<p class="ptm0">不用每天陪著操作，找一個大家都有空的時間聊聊就好。</p></div>`;
     document.body.append(m);
     const k = m.querySelector('.ptk input'); setTimeout(() => k && k.focus(), 50);
     m.addEventListener('keydown', e => { if (e.key == 'Escape') close(m) });
@@ -146,7 +152,7 @@ ${pn ? `<p class="ptn">${pn}</p>` : ''}
     document.querySelectorAll('.ptm').forEach(x => x.remove()); pause();
     const m = document.createElement('div'); m.className = 'ptm'; m.setAttribute('role', 'dialog'); m.setAttribute('aria-modal', 'true');
     m.innerHTML = `<div class="ptb"><button class="ach-x" data-pt="x" aria-label="關閉">✕</button><div class="pth"><i class="pti">${IC.fam}</i><div><span class="ptg">${IC.talk}FAMILY · TALK</span><h2>親子共同討論任務</h2></div></div>
-<p class="pts">第 7、14、21、28 天，各有一個要和家人一起聊的任務。還沒聊完，可以等一下再回來打勾！</p><p class="ptp">已完成 <b>${nDone()} / ${PT.length}</b></p>${listHTML()}</div>`;
+<p class="pts">每到第 7、14、21、28 天，會開放一個要和家長一起討論的任務。沒完成的可以先保留，之後再回來勾選。</p><p class="ptp">已完成 <b>${nDone()} / ${PT.length}</b></p>${listHTML()}</div>`;
     document.body.append(m);
     m.addEventListener('click', e => { if (e.target === m) close(m) });
     m.addEventListener('keydown', e => { if (e.key == 'Escape') close(m) });
@@ -166,7 +172,7 @@ ${pn ? `<p class="ptn">${pn}</p>` : ''}
   };
 
   /* 必修課「家庭分工」分頁裡的親子任務清單（快速瀏覽：四個都能看） */
-  window.ptLab = () => `<div class="ptlab"><div class="ftop"><h3>${IC.talk}親子共同討論任務</h3><span class="sc3">已完成 ${nDone()} / ${PT.length}</span></div><p class="lx">找家人一起聊一聊！點任務看看要聊什麼，聊完就打勾。</p>${listHTML()}</div>`;
+  window.ptLab = () => `<div class="ptlab"><div class="ftop"><h3>${IC.talk}親子共同討論任務</h3><span class="sc3">已完成 ${nDone()} / ${PT.length}</span></div><p class="lx">排好分工之後，和家長真的坐下來聊一聊。點任務看討論問題，聊完就打勾。</p>${listHTML()}</div>`;
 
   const refresh = () => {
     const p = document.querySelector('#ptp'); if (p) p.innerHTML = pillHTML();
@@ -183,8 +189,6 @@ ${pn ? `<p class="ptn">${pn}</p>` : ''}
     else if (a == 'open') { const t = PT.find(x => x.id == b.dataset.id); if (t) taskModal(t) }
     else if (a == 'lock') { const t = PT.find(x => x.id == b.dataset.id); const em = b.querySelector('em'); if (em && t) { em.textContent = `走到 DAY ${dd(t.d)} 就會開放`; b.classList.add('shk'); setTimeout(() => b.classList.remove('shk'), 400) } }
     else if (a == 'x') { const m = b.closest('.ptm'); if (m) close(m) }
-    /* 討論題目：聊過一題就點一下打勾；全部聊完，下面的「聊完了」會亮起來提醒 */
-    else if (a == 'q') { b.classList.toggle('on'); const m = b.closest('.ptm'), k = m && m.querySelector('.ptk'), all = m && [...m.querySelectorAll('.ptqb')].every(x => x.classList.contains('on')); if (k) k.classList.toggle('hint', all && !k.querySelector('input').checked); if (b.classList.contains('on') && typeof burst == 'function') { const r = b.getBoundingClientRect(); burst(r.left + 20, r.top + r.height / 2) } }
   });
   document.addEventListener('change', e => { const c = e.target.closest('[data-pt=ck]'); if (c) toggle(c.closest('.ptm'), c.checked) });
 
@@ -232,24 +236,26 @@ ${pn ? `<p class="ptn">${pn}</p>` : ''}
      分工內容在這次瀏覽中保留（回配對再進來還在），按「完成分工」時把已分配的任務數交給成就系統。 */
   const FTa = [['feed', '每日餵食'], ['water', '更換飲水'], ['walk', '每天散步'], ['play', '陪伴與遊戲'], ['groom', '梳毛與清潔'], ['env', '環境整理'], ['vet', '安排看醫生']], FCc = ['#EE8A34', '#6FA0C0', '#8FB59A', '#C99A3B', '#B58BC0', '#D9564A'];
   const FD = { mem: [{ id: 'm0', n: '我' }, { id: 'm1', n: '爸爸' }, { id: 'm2', n: '媽媽' }, { id: 'm3', n: '其他家人' }], nx: 4, as: {}, sel: null, warn: null, cp: 0 };
+  /* 小朋友版：每項工作配一個圖示、每位家人配一個頭像 */
+  const FTE = { feed: '🍚', water: '💧', walk: '🦮', play: '🎾', groom: '🛁', env: '🧹', vet: '🏥' }, FME = { m0: '🧒', m1: '👨', m2: '👩', m3: '👵' }, famE = id => FME[id] || '🙂';
   const FSL = 2, famMax = id => id == 'm0' ? Infinity : 2, famAt = t => FD.as[t] || [], famCnt = id => FTa.filter(t => famAt(t[0]).includes(id)).length,
     famN = id => (FD.mem.find(m => m.id == id) || { n: '?' }).n, famC = id => FCc[Math.max(0, FD.mem.findIndex(m => m.id == id)) % FCc.length],
     famDone = () => FTa.filter(t => famAt(t[0]).length).length;
   const famPut = (t, id) => {
     const a = famAt(t);
-    if (a.includes(id)) { FD.warn = famN(id) + ' 已經在這一格了。'; return false }
-    if (a.length >= FSL) { FD.warn = '這格已經滿了（最多 2 人），先拿掉一個再放。'; return false }
-    if (famCnt(id) >= famMax(id)) { FD.warn = famN(id) + ' 已經做 2 項了，換別的家人吧！'; return false }
+    if (a.includes(id)) { FD.warn = famN(id) + '已經在這一格囉！'; return false }
+    if (a.length >= FSL) { FD.warn = '這一格已經有 2 個人了，先拿掉一個再放。'; return false }
+    if (famCnt(id) >= famMax(id)) { FD.warn = famN(id) + '已經負責 2 項了，換別的家人試試看！'; return false }
     FD.as[t] = [...a, id]; FD.warn = null; return true;
   };
   const famBody = () => {
     const n = famDone(), cnt = {}; FTa.forEach(t => famAt(t[0]).forEach(a => { cnt[a] = (cnt[a] || 0) + 1 }));
     const mx = Object.entries(cnt).sort((a, b) => b[1] - a[1])[0];
-    const note = n == 0 ? '拖動卡片放進格子，或先點卡片、再點格子。每格最多 2 人；「我」可以做很多項，其他家人最多 2 項。' : n < 7 ? `還有 ${7 - n} 項沒人做，再分一分！` : (mx && mx[1] >= 4 ? `${famN(mx[0])}一個人做了 ${mx[1]} 項，好累喔！找人幫忙分擔吧。` : '7 項都有人做了，太棒了！記得和家人一起確認喔。');
-    return `<div class="ftop"><p class="lx">照顧狗狗是全家的事！把家人卡片拖到工作格子裡，分配誰做什麼。</p><span class="sc3">已分配 ${n} / 7</span></div>
-<div class="fadd"><input id="fadd" maxlength="4" placeholder="新增家庭成員，例如：姊姊"><button class="tr2 sm" data-fa="add">新增</button></div>
-<div class="ftray">${FD.mem.map(m => `<div class="fcd ${FD.sel == m.id ? 'sel' : ''} ${famCnt(m.id) >= famMax(m.id) ? 'full' : ''}" data-mid="${m.id}" style="--c:${famC(m.id)}"><i></i><b>${m.n}</b><em class="fct">${m.id == 'm0' ? famCnt(m.id) + ' 項' : famCnt(m.id) + '/2'}</em>${m.id == 'm0' ? '' : `<button class="fx" data-fa="rm" data-id="${m.id}" aria-label="移除${m.n}">×</button>`}</div>`).join('')}</div>
-<div class="fgrid">${FTa.map((t, i) => { const a = famAt(t[0]); return `<div class="fsl ${a.length ? 'ok' : ''}" data-t="${t[0]}"><small>0${i + 1}</small><b>${t[1]}</b><div class="fdp">${a.map(x => `<span class="fas" style="--c:${famC(x)}">${famN(x)}<button data-fa="clr" data-t="${t[0]}" data-id="${x}" aria-label="取消${famN(x)}">×</button></span>`).join('')}${a.length ? a.length < FSL ? '<em>還能放 1 張</em>' : '' : '<em>拖到這裡</em>'}</div></div>` }).join('')}</div>
+    const note = n == 0 ? '👉 把家人卡片拖到工作格子裡（也可以先點卡片，再點格子）。' : n < 7 ? `加油！還有 ${7 - n} 項工作沒有人負責。` : (mx && mx[1] >= 4 ? `${famN(mx[0])}負責了 ${mx[1]} 項，好辛苦！找家人分擔一下吧。` : '🎉 7 項工作都有人負責了！記得和家人一起確認喔。');
+    return `<div class="ftop"><p class="lx">照顧狗狗是全家人的事！把每項工作交給家人吧。</p><span class="sc3">完成 ${n} / 7</span></div><div class="kprog" aria-hidden="true"><i style="width:${n / 7 * 100}%"></i></div>
+<div class="fadd"><input id="fadd" maxlength="4" placeholder="還有誰？例如：姊姊"><button class="tr2 sm" data-fa="add">加入</button></div>
+<div class="ftray">${FD.mem.map(m => `<div class="fcd ${FD.sel == m.id ? 'sel' : ''} ${famCnt(m.id) >= famMax(m.id) ? 'full' : ''}" data-mid="${m.id}" style="--c:${famC(m.id)}"><i class="fce">${famE(m.id)}</i><b>${m.n}</b><em class="fct">${m.id == 'm0' ? famCnt(m.id) + ' 項' : famCnt(m.id) + '/2'}</em>${m.id == 'm0' ? '' : `<button class="fx" data-fa="rm" data-id="${m.id}" aria-label="移除${m.n}">×</button>`}</div>`).join('')}</div>
+<div class="fgrid">${FTa.map((t, i) => { const a = famAt(t[0]); return `<div class="fsl ${a.length ? 'ok' : ''}" data-t="${t[0]}"><i class="fte">${FTE[t[0]]}</i><b>${t[1]}</b><div class="fdp">${a.map(x => `<span class="fas" style="--c:${famC(x)}">${famE(x)} ${famN(x)}<button data-fa="clr" data-t="${t[0]}" data-id="${x}" aria-label="取消${famN(x)}">×</button></span>`).join('')}${a.length ? a.length < FSL ? '<em>還能再放 1 人</em>' : '' : '<em>誰來負責？</em>'}</div></div>` }).join('')}</div>
 <p class="fnote ${FD.warn ? 'w' : ''}">${FD.warn || note}</p><div class="fbt"><button class="lk" data-fa="reset">重新分配</button><button class="lk" data-fa="copy">${FD.cp ? '已複製 ✓' : '複製分工表'}</button></div>`;
   };
   window.famStep = next => {

@@ -43,29 +43,28 @@
 
   /* 成就清單：k 觸發方式（單次／累積／完成）、how 解鎖條件、test 判斷、why 解鎖原因 */
   const AC = [
-    /* how／hint／why 都寫給 9–12 歲看得懂：句子短、用日常的說法 */
-    { id: 'care', cat: '日常照護', n: '貼心照護小達人', k: '累積', how: '在餵飯、喝水、清潔的事件裡，選對 3 次。',
-      test: () => okAbility(['A', 'B']) >= 3, why: () => `你在照顧牠吃喝和清潔時選對了 ${okAbility(['A', 'B'])} 次，好細心！` },
-    { id: 'health', cat: '健康醫療', n: '醫療安全守護者', k: '累積', how: '牠身體不舒服時馬上處理，也帶牠做健康檢查或看醫生。',
-      test: () => (okOf('e_itch') || okOf('e_abnormal')) && (okOf('r_checkup') || okOf('e_medical')), why: () => '牠不舒服時你沒有拖延，還帶牠去檢查、好好治療。' },
-    { id: 'play', cat: '陪伴活動', n: '最佳陪伴夥伴', k: '累積', how: '在散步和陪伴的事件裡，選對 3 次。',
-      test: () => okCount(['r_activity', 'r_pace', 'r_social', 'r_overtime']) >= 3, why: () => '你常帶牠散步、陪牠玩，也注意到牠長大後的需要。' },
-    { id: 'train', cat: '行為訓練', n: '耐心訓練師', k: '累積', how: '在上廁所、家裡規矩、亂咬東西的事件裡，3 次用溫柔的方法教牠。',
-      test: () => okCount(['r_safezone', 'r_potty', 'e_pee', 'e_chew']) >= 3, why: () => '牠犯錯時你沒有罵牠，而是耐心教牠怎麼做才對。' },
-    { id: 'family', cat: '家庭責任', n: '家庭責任小隊長', k: '累積', how: '和家人分工照顧（開家庭會議，或把「家庭分工」7 項都分好），也想好錢要怎麼準備。',
-      test: () => (okOf('r_family') || run.fam >= 7) && (okOf('r_budget') || okOf('e_medical') || okOf('r_longplan')), why: () => '你找家人一起照顧，也替牠的花費做好準備。' },
-    { id: 'life', cat: '長期責任', n: '一生相伴守護者', k: '完成', how: '陪牠走完 30 天，而且小狗、青年、中年、老年每個時期都至少選對 1 次。',
-      test: () => run.done && [0, 1, 2, 3].every(s => H().some(h => ideal(h) && sg(h.d) == s)), why: () => '從小狗到老狗，每個時期你都用心照顧牠。' },
-    { id: 'observe', hid: 1, cat: '隱藏成就', n: '細心觀察家', k: '單次', how: '發現牠喝水變多、吃飯變少時，記下來給獸醫看。', hint: '牠老了以後，注意牠吃喝的小變化。',
-      test: () => okOf('r_appetite'), why: () => '你發現牠吃喝變了，還記下來給獸醫看。' },
-    { id: 'snack', hid: 1, cat: '隱藏成就', n: '零食控制高手', k: '累積', how: '「第一頓晚餐」和「聞一聞就走開」都沒有用零食解決。', hint: '牠小時候，忍住用零食哄牠。',
-      test: () => ['r_dinner', 'e_noeat'].every(id => { const h = pickOf(id); return h && !/零食/.test(h.o.label) }), why: () => '牠不吃飯時你沒有用零食哄牠，幫牠養成好習慣。' },
-    { id: 'safe', hid: 1, cat: '隱藏成就', n: '居家安全專家', k: '單次', how: '牠剛到家時，先收好電線和小東西，再給牠能咬的玩具。', hint: '牠剛到家時，想想家裡哪裡危險。',
-      test: () => okOf('r_safezone'), why: () => '你先把危險的東西收好，給牠一個安全的家。' },
-    { id: 'mind', hid: 1, cat: '隱藏成就', n: '情緒讀心師', k: '完成', how: '在必修課「身體語言」，6 題答對 5 題以上。', hint: '必修課有一堂在教你看懂牠的心情。',
-      test: () => run.bq.length >= 6 && run.bq.slice(-6).filter(Boolean).length >= 5, why: () => `你在「身體語言」答對 ${run.bq.slice(-6).filter(Boolean).length} / 6 題，看得懂牠的心情！` },
-    { id: 'witness', hid: 1, cat: '隱藏成就', n: '30天陪伴見證者', k: '完成', how: '陪牠走完 30 天。', hint: '陪牠走到最後一天。',
-      test: () => run.done, why: () => '你陪牠走完了 30 天，看見了牠的一生。' }
+    { id: 'care', cat: '日常照護', n: '貼心照護小達人', k: '累積', how: '在餵食、飲水、清潔等日常照護事件中，做出 3 次理想的選擇。',
+      test: () => okAbility(['A', 'B']) >= 3, why: () => `你在日常照護裡做了 ${okAbility(['A', 'B'])} 次理想的選擇，記得牠每天的需要。` },
+    { id: 'health', cat: '健康醫療', n: '醫療安全守護者', k: '累積', how: '發現身體異常時及時處理（皮膚紅點或特別安靜的一天），並且正確安排健康檢查或就醫。',
+      test: () => (okOf('e_itch') || okOf('e_abnormal')) && (okOf('r_checkup') || okOf('e_medical')), why: () => '牠身體不舒服時你沒有拖延，也願意帶牠做檢查、好好治療。' },
+    { id: 'play', cat: '陪伴活動', n: '最佳陪伴夥伴', k: '累積', how: '在散步、遊戲與陪伴時間的事件中，做出 3 次理想的選擇。',
+      test: () => okCount(['r_activity', 'r_pace', 'r_social', 'r_overtime']) >= 3, why: () => '你替牠安排散步和陪伴，也注意到牠不同時期的活動需求。' },
+    { id: 'train', cat: '行為訓練', n: '耐心訓練師', k: '累積', how: '在如廁、居家規矩與破壞行為的事件中，3 次用正確、溫和的方式引導。',
+      test: () => okCount(['r_safezone', 'r_potty', 'e_pee', 'e_chew']) >= 3, why: () => '牠犯錯時你沒有責罵，而是耐心引導，讓牠知道怎麼做才對。' },
+    { id: 'family', cat: '家庭責任', n: '家庭責任小隊長', k: '累積', how: '安排家庭照顧分工（開家庭會議，或在配對後的「家庭分工」把 7 項任務都分配好），並考慮飼養費用或突發支出。',
+      test: () => (okOf('r_family') || run.fam >= 7) && (okOf('r_budget') || okOf('e_medical') || okOf('r_longplan')), why: () => '你讓家人一起分擔照顧，也替牠的花費和突發狀況預先做好準備。' },
+    { id: 'life', cat: '長期責任', n: '一生相伴守護者', k: '完成', how: '陪牠走完 30 天，並且在幼年、青年、中年、老年四個生命階段，每個階段都至少做出 1 次理想的選擇。',
+      test: () => run.done && [0, 1, 2, 3].every(s => H().some(h => ideal(h) && sg(h.d) == s)), why: () => '從幼犬到老年，你在每個生命階段都用心照顧牠，也陪牠面對老去。' },
+    { id: 'observe', hid: 1, cat: '隱藏成就', n: '細心觀察家', k: '單次', how: '牠喝水變多、吃飯變少時，記下飲水與食量並帶給獸醫參考。', hint: '老年期留意牠吃喝的小變化。',
+      test: () => okOf('r_appetite'), why: () => '你注意到牠吃喝的小變化，還記錄下來給獸醫參考。' },
+    { id: 'snack', hid: 1, cat: '隱藏成就', n: '零食控制高手', k: '累積', how: '在「第一頓晚餐」和「聞一聞就走開」兩個事件中，都沒有用零食解決問題。', hint: '幼年期，忍住用零食哄牠的念頭。',
+      test: () => ['r_dinner', 'e_noeat'].every(id => { const h = pickOf(id); return h && !/零食/.test(h.o.label) }), why: () => '牠不吃飯的時候，你沒有拿零食哄牠，幫牠養成好的飲食習慣。' },
+    { id: 'safe', hid: 1, cat: '隱藏成就', n: '居家安全專家', k: '單次', how: '牠到處亂咬時，先收好電線與小物，再準備能咬的玩具。', hint: '牠剛到家時，先想想家裡哪裡危險。',
+      test: () => okOf('r_safezone'), why: () => '你先把家裡的電線和小東西收好，替牠準備了一個安全的家。' },
+    { id: 'mind', hid: 1, cat: '隱藏成就', n: '情緒讀心師', k: '完成', how: '在必修課「身體語言」中，一輪 6 題答對 5 題以上。', hint: '必修課裡，有一堂課在教你看懂牠的心情。',
+      test: () => run.bq.length >= 6 && run.bq.slice(-6).filter(Boolean).length >= 5, why: () => `你在「身體語言」答對 ${run.bq.slice(-6).filter(Boolean).length} / 6 題，看得懂牠的心情。` },
+    { id: 'witness', hid: 1, cat: '隱藏成就', n: '30天陪伴見證者', k: '完成', how: '完整走完 30 天的模擬飼養。', hint: '陪牠走到最後一天。',
+      test: () => run.done, why: () => '你陪牠走完了 30 天，見證了牠的一生。' }
   ];
   const TOTAL = AC.length;
 
@@ -74,7 +73,7 @@
   const toastNext = () => {
     if (busy || !Q.length) return; busy = true; const a = Q.shift();
     const t = document.createElement('div'); t.className = 'ach-toast'; t.setAttribute('role', 'status');
-    t.innerHTML = `<i class="ach-ic">${IC[a.id]}</i><div><small>解鎖成就！${a.hid ? '・隱藏成就' : ''}</small><b>${a.n}</b><p>${got[a.id].why}</p></div>`;
+    t.innerHTML = `<i class="ach-ic">${IC[a.id]}</i><div><small>🎉 拿到新徽章！${a.hid ? '・神秘徽章' : ''}</small><b>${a.n}</b><p>${got[a.id].why}</p></div>`;
     document.body.append(t);
     const done = () => { if (t._d) return; t._d = 1; t.classList.add('out'); setTimeout(() => { t.remove(); busy = false; toastNext() }, 350) };
     t.addEventListener('click', done); setTimeout(done, 4600);
@@ -96,21 +95,27 @@
 
   /* 成就收藏 */
   const n = () => AC.filter(a => got[a.id]).length;
+  /* 小朋友版：像貼紙簿，一格一枚徽章；點徽章才看說明（得到的原因，或怎麼拿到） */
   const tile = (a, mine) => {
     const g = got[a.id], hide = a.hid && !g;
-    return `<li class="ach-t${g ? ' on' : ''}${mine ? ' new' : ''}"><i class="ach-ic">${IC[a.id]}</i><div><small>${a.cat}</small><b>${hide ? '？？？' : a.n}</b><p>${g ? g.why : hide ? '提示：' + a.hint : a.how}</p>${g ? `<em>${new Date(g.at).toLocaleDateString('zh-TW')} 解鎖${mine ? '・本次新獲得' : ''}</em>` : ''}</div></li>`;
+    return `<li class="ach-t kid${g ? ' on' : ''}${mine ? ' new' : ''}"><button type="button" class="ach-tb" data-ai="${a.id}" aria-expanded="false"><i class="ach-ic">${IC[a.id]}</i>${g ? '' : '<s class="ach-lk">🔒</s>'}${mine ? '<s class="ach-nw">NEW</s>' : ''}<b>${hide ? '神秘徽章' : a.n}</b></button></li>`;
+  };
+  const detail = a => {
+    const g = got[a.id], hide = a.hid && !g;
+    return `<div class="ach-dt${g ? ' on' : ''}"><i class="ach-ic">${IC[a.id]}</i><div><b>${hide ? '神秘徽章' : a.n}</b><p>${g ? '🎉 ' + g.why : hide ? '🔍 小提示：' + a.hint : '🎯 怎麼拿到：' + a.how}</p>${g ? `<em>${new Date(g.at).toLocaleDateString('zh-TW')} 拿到的</em>` : ''}</div></div>`;
   };
   const listHTML = () => AC.map(a => tile(a, run.ids.includes(a.id))).join('');
   window.achOpen = () => {
     if (document.querySelector('.ach-m')) return;
     const m = document.createElement('div'); m.className = 'ach-m'; m.setAttribute('role', 'dialog'); m.setAttribute('aria-modal', 'true');
-    m.innerHTML = `<div class="ach-b"><button class="ach-x" aria-label="關閉">✕</button><small class="ach-e">ACHIEVEMENTS</small><h2>成就收藏</h2>
-<div class="ach-n"><b>已解鎖 ${n()} / ${TOTAL}</b><i><s style="width:${n() / TOTAL * 100}%"></s></i></div>
-<p class="ach-s">做出好的照顧選擇、走完 30 天或完成必修課，就能拿到徽章！徽章是你的學習紀錄，不代表適不適合養狗。</p>
-<ul class="ach-g">${listHTML()}</ul><button class="ach-r">清除這台裝置的成就紀錄</button></div>`;
+    m.innerHTML = `<div class="ach-b kid"><button class="ach-x" aria-label="關閉">✕</button><small class="ach-e">MY BADGES</small><h2>🏆 我的徽章收藏</h2>
+<div class="ach-n"><b>收集了 ${n()} / ${TOTAL} 枚徽章</b><i><s style="width:${n() / TOTAL * 100}%"></s></i></div>
+<p class="ach-s">把狗狗照顧好、走完 30 天、玩必修課，就能拿到徽章！點徽章看看怎麼拿到。</p>
+<ul class="ach-g kid">${listHTML()}</ul><div class="ach-dw" aria-live="polite">${detail(AC.find(a => got[a.id]) || AC[0])}</div><button class="ach-r">清除這台裝置的徽章紀錄</button></div>`;
     const close = () => m.remove();
+    m.addEventListener('click', e => { const t = e.target.closest('[data-ai]'); if (t) { const a = AC.find(x => x.id == t.dataset.ai); m.querySelectorAll('[data-ai]').forEach(x => { x.classList.toggle('sel', x == t); x.setAttribute('aria-expanded', x == t) }); m.querySelector('.ach-dw').innerHTML = detail(a); return } });
     m.addEventListener('click', e => { if (e.target === m || e.target.closest('.ach-x')) close() });
-    m.querySelector('.ach-r').addEventListener('click', () => { if (confirm('要清除這台裝置上的所有成就紀錄嗎？清除後無法復原。')) { got = {}; save(got); run.ids = []; badge(); close(); window.achOpen() } });
+    m.querySelector('.ach-r').addEventListener('click', () => { if (confirm('要清除這台裝置上的所有徽章嗎？清除後就找不回來了喔。')) { got = {}; save(got); run.ids = []; badge(); close(); window.achOpen() } });
     m.addEventListener('keydown', e => { if (e.key == 'Escape') close() });
     document.body.append(m); m.querySelector('.ach-x').focus();
   };
