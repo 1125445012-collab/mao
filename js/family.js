@@ -7,7 +7,7 @@
    紀錄存在這台裝置的瀏覽器（localStorage 'mpsFam'），重新整理或重新進入網站都會保留。                    */
 (() => {
   const KEY = 'mpsFam';
-  const load = () => { let v = {}; try { v = JSON.parse(localStorage.getItem(KEY) || '{}') || {} } catch (e) {} return { q1: v.q1 || '', q2: Array.isArray(v.q2) ? v.q2 : [], sAt: v.sAt || 0, t: v.t && typeof v.t == 'object' ? v.t : {} } };
+  const load = () => { let v = {}; try { v = JSON.parse(localStorage.getItem(KEY) || '{}') || {} } catch (e) {} return { q1: v.q1 || '', q2: Array.isArray(v.q2) ? v.q2 : [], sAt: v.sAt || 0, t: v.t && typeof v.t == 'object' ? v.t : {}, tq: v.tq && typeof v.tq == 'object' ? v.tq : {} } };
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(F)) } catch (e) {} };
   let F = load();
   const run = { ps: 0 };
@@ -34,28 +34,29 @@
   /* ---------- 四個親子任務 ---------- */
   const PT = [
     { d: 7, id: 'care', tag: '家庭照顧分工', t: '家庭照顧分工',
-      sc: '養狗不是一個人的事情，家人也需要一起討論照顧方式。請和家長討論，未來誰負責餵食、散步、清潔及就醫，讓每個人都清楚自己的責任。',
-      qs: ['平日誰負責餵食？', '誰負責散步與陪伴？', '狗狗生病時，由誰陪同就醫？', '全家外出時，由誰照顧狗狗？'],
-      ok: '我已經和家長討論過照顧分工',
-      tip: '把討論好的分工寫下來，貼在冰箱上。每個人都知道自己負責什麼，狗狗才不會今天吃兩餐、明天沒人餵。配對後排好的「家庭分工」可以拿出來一起對照。' },
+      sc: '養狗不是一個人的事。和家人一起想想：誰餵飯、誰散步、誰帶牠看醫生？',
+      qs: ['我們家平常誰來餵狗狗？', '誰可以每天帶牠去散步、陪牠玩？', '狗狗生病時，誰可以帶牠去看醫生？', '全家出門玩的時候，狗狗要交給誰？'],
+      ok: '我們聊完照顧分工了！',
+      tip: '把聊好的分工寫下來，貼在冰箱上。每個人都知道自己要做什麼，狗狗才不會今天吃兩餐、明天沒人餵。' },
     { d: 14, id: 'cost', tag: '飼養費用', t: '養狗需要多少錢？',
-      sc: '飼料吃完了、要打疫苗、毛長了要美容……每一樣都要花錢。請和家長一起看看養狗的花費，討論家裡每個月可以準備多少。',
-      qs: ['飼料、用品、美容、醫療，每個月大約要花多少？', '我們家每個月可以為牠準備多少預算？', '如果狗狗突然要看病或開刀，費用從哪裡來？'],
-      ok: '我已經和家長討論過飼養預算',
-      tip: '教育估算：中型犬每月日常花費約 NT$3,000–5,000；一次突發手術可能要好幾萬元。很多家庭會另外存一筆「毛孩醫療預備金」，需要時才不會手忙腳亂。必修課的「一生花費」可以算算看。' },
+      sc: '飼料、打預防針、美容、看醫生……每一樣都要花錢。和家人一起看看，養狗要準備多少錢。',
+      qs: ['養一隻狗，每個月大概要花多少錢？', '我們家每個月可以準備多少錢給狗狗？', '如果狗狗突然要開刀，錢要從哪裡來？'],
+      ok: '我們聊完養狗的花費了！',
+      tip: '舉例：中型犬每個月平常大約要 3,000–5,000 元；突然要開刀，可能要好幾萬元。很多家庭會另外存一筆「看醫生的錢」，需要時才不會手忙腳亂。必修課的「一生花費」可以算算看。' },
     { d: 21, id: 'vet', tag: '醫療安排', t: '如果狗狗生病了',
-      sc: '狗狗今天沒精神、不想吃飯，可能是生病了。看醫生、付醫藥費、決定要不要治療，都需要家長一起幫忙。請和家長討論生病時的安排。',
-      qs: ['狗狗生病時，誰帶牠去動物醫院？', '誰負責聯絡動物醫院、記下獸醫交代的事？', '緊急醫療費用要怎麼準備？', '需要做治療決定時，家長會怎麼和我一起決定？'],
-      ok: '我已經和家長討論過就醫安排',
-      tip: '小飼主帶狗狗看醫生，通常需要家長陪同；手術、住院這些醫療決定，也需要大人簽名同意。可以先把常去的動物醫院和夜間急診的電話記下來。' },
+      sc: '狗狗沒精神、不想吃飯，可能是生病了。看醫生、付錢、決定要不要治療，都需要大人一起幫忙。',
+      qs: ['狗狗生病時，誰可以帶牠去動物醫院？', '誰來記住獸醫交代的事，像是什麼時候要吃藥？', '如果要花很多錢看醫生，我們要怎麼準備？', '要決定怎麼治療時，你們會和我一起討論嗎？'],
+      ok: '我們聊完生病時怎麼辦了！',
+      tip: '小朋友帶狗狗看醫生，要有大人陪；開刀、住院這些決定，也要大人簽名同意。可以先把常去的動物醫院和晚上的急診電話記下來。' },
     { d: 28, id: 'future', tag: '未來生活', t: '未來生活的改變',
-      sc: '狗狗可能陪你 10 到 15 年。這段時間裡，家裡會出遊、可能搬家，你也會升學、變得更忙。請和家長想一想，生活改變時，牠要怎麼辦。',
-      qs: ['如果全家出遊，狗狗該怎麼安排？', '如果搬家或生活作息改變，該如何照顧牠？', '當我升學、課業變忙時，誰能繼續陪伴狗狗？'],
-      ok: '我已經和家長討論過未來的安排',
-      tip: '先想好「如果我不在家」的備案：可以請誰幫忙、附近有沒有可靠的寄宿或保母。替牠預先準備，就是對牠一輩子的承諾。' }
+      sc: '狗狗可能陪你 10 到 15 年。這段時間，家裡可能會出去玩、搬家，你也會長大、上國中，變得更忙。',
+      qs: ['全家出去玩的時候，狗狗怎麼辦？', '如果我們搬家，要怎麼照顧牠？', '我上國中、功課變多以後，誰可以一起陪狗狗？'],
+      ok: '我們聊完以後的生活了！',
+      tip: '先想好「如果我不在家」怎麼辦：可以請誰幫忙、附近有沒有可靠的寄宿地方。先替牠準備好，就是對牠一輩子的承諾。' }
   ];
   const DAYS = PT.map(t => t.d);
   const done = id => !!F.t[id];
+  const qOn = (id, i) => (F.tq[id] || []).includes(i);
   const nDone = () => PT.filter(t => done(t.id)).length;
   const inPlay = () => !!document.querySelector('.lf');
   const curDay = () => (typeof S != 'undefined' && S.day) || 0;
@@ -125,14 +126,15 @@
     m.innerHTML = `<div class="ptb${ok ? ' ok' : ''}"><button class="ach-x" data-pt="x" aria-label="關閉">✕</button>
 <div class="pth"><i class="pti">${IC[t.id]}</i><div><span class="ptg">${IC.talk}親子任務・DAY ${dd(t.d)}</span><h2>${t.t}</h2></div></div>
 <p class="pts">${t.sc}</p>
-<div class="ptq"><small>和家長一起討論</small><ol>${t.qs.map(q => `<li>${q}</li>`).join('')}</ol></div>
+<p class="ptw">⚠️ 真的要養狗，一定要全家一起討論、一起幫忙。不是你一個人答應就可以喔！</p>
+<div class="pqs"><small>💬 拿著這些問題，去問問家人</small>${t.qs.map((q, i) => { const on = qOn(t.id, i); return `<button type="button" class="pqb${on ? ' on' : ''}" data-pt="q" data-q="${i}" aria-pressed="${on}"><span>「${q}」</span><em>${on ? '✓ 聊過了' : '聊過就點一下'}</em></button>` }).join('')}</div>
 ${pn ? `<p class="ptn">${pn}</p>` : ''}
-<label class="rgk ptk"><input type="checkbox" data-pt="ck"${ok ? ' checked' : ''}><span><b>${t.ok}</b>${ok ? `<small>${new Date(F.t[t.id].at).toLocaleDateString('zh-TW')} 完成</small>` : ''}</span></label>
-<div class="ptt"${ok ? '' : ' hidden'}><small>小知識</small><p>${t.tip}</p></div>
-<div class="ptf"><button class="tr2 ol" data-pt="x">${ok ? '關閉' : auto ? '之後再討論' : '先保留，之後再完成'}</button>${inPlay() ? `<button class="tr2" data-pt="x">繼續 30 天 →</button>` : ''}</div>
-<p class="ptm0">不用每天陪著操作，找一個大家都有空的時間聊聊就好。</p></div>`;
+<button type="button" class="pdone${ok ? ' on' : ''}" data-pt="done">${ok ? `✓ ${t.ok}<small>${new Date(F.t[t.id].at).toLocaleDateString('zh-TW')} 完成・再點一下可以取消</small>` : `🎉 ${t.ok.replace('！', '')}，完成任務！`}</button>
+<div class="ptt"${ok ? '' : ' hidden'}><small>💡 小知識</small><p>${t.tip}</p></div>
+<div class="ptf"><button class="tr2 ol" data-pt="x">${ok ? '關閉' : auto ? '之後再和家人聊' : '先關掉，之後再聊'}</button>${inPlay() ? `<button class="tr2" data-pt="x">繼續 30 天 →</button>` : ''}</div>
+<p class="ptm0">不用馬上做完。找一個大家都有空的時間，坐下來聊聊就好。</p></div>`;
     document.body.append(m);
-    const k = m.querySelector('.ptk input'); setTimeout(() => k && k.focus(), 50);
+    const k = m.querySelector('.pqb'); setTimeout(() => k && k.focus(), 50);
     m.addEventListener('keydown', e => { if (e.key == 'Escape') close(m) });
     m.addEventListener('click', e => { if (e.target === m) close(m) });
   };
@@ -141,9 +143,9 @@ ${pn ? `<p class="ptn">${pn}</p>` : ''}
     const id = m.dataset.id, t = PT.find(x => x.id == id);
     if (on) F.t[id] = { at: Date.now() }; else delete F.t[id]; save();
     const b = m.querySelector('.ptb'); b.classList.toggle('ok', on); m.querySelector('.ptt').hidden = !on;
-    m.querySelector('.ptk span').innerHTML = `<b>${t.ok}</b>${on ? `<small>${new Date().toLocaleDateString('zh-TW')} 完成</small>` : ''}`;
-    const x = m.querySelector('.ptf .ol'); if (x) x.textContent = on ? '關閉' : '先保留，之後再完成';
-    if (on) { const r = m.querySelector('.ptk').getBoundingClientRect(); if (typeof burst == 'function') burst(r.left + 30, r.top + r.height / 2) }
+    const pd = m.querySelector('.pdone'); pd.classList.toggle('on', on); pd.innerHTML = on ? `✓ ${t.ok}<small>${new Date().toLocaleDateString('zh-TW')} 完成・再點一下可以取消</small>` : `🎉 ${t.ok.replace('！', '')}，完成任務！`;
+    const x = m.querySelector('.ptf .ol'); if (x) x.textContent = on ? '關閉' : '先關掉，之後再聊';
+    if (on) { const r = pd.getBoundingClientRect(); if (typeof burst == 'function') burst(r.left + r.width / 2, r.top + r.height / 2) }
     refresh();
   };
 
@@ -189,6 +191,12 @@ ${pn ? `<p class="ptn">${pn}</p>` : ''}
     else if (a == 'open') { const t = PT.find(x => x.id == b.dataset.id); if (t) taskModal(t) }
     else if (a == 'lock') { const t = PT.find(x => x.id == b.dataset.id); const em = b.querySelector('em'); if (em && t) { em.textContent = `走到 DAY ${dd(t.d)} 就會開放`; b.classList.add('shk'); setTimeout(() => b.classList.remove('shk'), 400) } }
     else if (a == 'x') { const m = b.closest('.ptm'); if (m) close(m) }
+    else if (a == 'done') { const m = b.closest('.ptm'); if (m) toggle(m, !done(m.dataset.id)) }
+    else if (a == 'q') { /* 每一個問題聊過就點一下（簡單紀錄，存在這台裝置） */
+      const m = b.closest('.ptm'), id = m.dataset.id, i = +b.dataset.q, L = F.tq[id] = F.tq[id] || [], on = !L.includes(i);
+      F.tq[id] = on ? [...L, i] : L.filter(x => x != i); save();
+      b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); b.querySelector('em').textContent = on ? '✓ 聊過了' : '聊過就點一下';
+    }
   });
   document.addEventListener('change', e => { const c = e.target.closest('[data-pt=ck]'); if (c) toggle(c.closest('.ptm'), c.checked) });
 
