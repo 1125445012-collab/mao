@@ -683,3 +683,18 @@ body:has(.rgm) #tskip{z-index:99999}
 /* ===== 小飼主登記表：姓名／年齡的預設選項 ===== */
 .rgf{align-content:start}.rgf .rgc{justify-content:flex-start;gap:6px;margin:0}.rgf .rgc button{padding:5px 10px;border:0;font:700 12.5px/1.2 var(--sans);color:#6b5846;cursor:pointer}
 .rgf .rgc button.on{background:var(--or);color:#fff}
+/* ===== 彈出視窗 v77：給 9–12 歲的版面（字大一點、題目可以點、完成時會提醒） ===== */
+.pts{font-size:15.5px;line-height:1.75}
+.ptq small em{margin-left:6px;font-style:normal;font-weight:600;letter-spacing:0;color:#9A8A72}
+.ptq ol{list-style:none;padding:0;gap:7px;counter-reset:q}
+.ptq li{counter-increment:q}
+.ptqb{display:flex;align-items:center;gap:10px;width:100%;padding:10px 12px;border:2px solid #F0E2CC;border-radius:14px;background:#FFFBF4;font:700 15px/1.45 var(--sans);color:var(--ink9);text-align:left;cursor:pointer;transition:background .2s,border-color .2s,transform .15s}
+.ptqb::before{content:counter(q);flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:#FBEAD3;color:#C2661E;font:800 13px/1 var(--num)}
+.ptqb:hover{border-color:#EBA53B;transform:translateX(2px)}
+.ptqb.on{background:#EEF6E6;border-color:#9FBF84;color:#3E5A35}.ptqb.on::before{content:"✓";background:#7C9A68;color:#fff}
+.ptk.hint{border-radius:16px;box-shadow:0 0 0 3px #F2C46D;animation:ptHint 1.2s ease-in-out infinite}.ptk.hint:has(input:checked){animation:none;box-shadow:none}
+@keyframes ptHint{50%{box-shadow:0 0 0 6px rgba(242,196,109,.45)}}
+.ptn{font-size:14px}.ptt p{font-size:14.5px}
+.rgk b{color:var(--or)}
+.ach-t p{font-size:13.5px;line-height:1.6}
+@media (prefers-reduced-motion:reduce){.ptk.hint{animation:none}}
