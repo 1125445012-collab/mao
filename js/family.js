@@ -7,7 +7,7 @@
    紀錄存在這台裝置的瀏覽器（localStorage 'mpsFam'），重新整理或重新進入網站都會保留。                    */
 (() => {
   const KEY = 'mpsFam';
-  const load = () => { let v = {}; try { v = JSON.parse(localStorage.getItem(KEY) || '{}') || {} } catch (e) {} return { q1: v.q1 || '', q2: Array.isArray(v.q2) ? v.q2 : [], sAt: v.sAt || 0, t: v.t && typeof v.t == 'object' ? v.t : {}, tq: v.tq && typeof v.tq == 'object' ? v.tq : {} } };
+  const load = () => { let v = {}; try { v = JSON.parse(localStorage.getItem(KEY) || '{}') || {} } catch (e) {} return { q1: v.q1 || '', q2: Array.isArray(v.q2) ? v.q2 : [], sAt: v.sAt || 0, t: v.t && typeof v.t == 'object' ? v.t : {}, tq: v.tq && typeof v.tq == 'object' ? v.tq : {}, ts: v.ts && typeof v.ts == 'object' ? v.ts : {}, tn: v.tn && typeof v.tn == 'object' ? v.tn : {} } };
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(F)) } catch (e) {} };
   let F = load();
   const run = { ps: 0 };
@@ -23,11 +23,11 @@
 
   /* ---------- 圖示（幾何色塊：房子、愛心、對話框、狗狗） ---------- */
   const IC = {
-    fam: '<svg viewBox="0 0 64 64" aria-hidden="true"><polygon points="32,6 58,28 6,28" fill="#D9822B"/><polygon points="32,6 58,28 32,28" fill="#C2661E"/><polygon points="12,28 52,28 52,56 12,56" fill="#F6E8CB"/><polygon points="32,28 52,28 52,56 32,56" fill="#EBD9B8"/><path d="M32 50C22 43 24 34 29 35C31 35.5 32 37 32 38C32 37 33 35.5 35 35C40 34 42 43 32 50Z" fill="#E58A7A"/></svg>',
-    care: '<svg viewBox="0 0 64 64" aria-hidden="true"><polygon points="32,4 60,18 60,46 32,60 4,46 4,18" fill="#E9A04A"/><circle cx="23" cy="25" r="7" fill="#FFF6E4"/><circle cx="41" cy="25" r="7" fill="#FFF6E4"/><polygon points="12,48 34,48 30,36 16,36" fill="#8A5A2E"/><polygon points="30,48 52,48 48,36 34,36" fill="#B57A44"/><circle cx="32" cy="40" r="5" fill="#F6E8CB"/></svg>',
+    fam: '<svg viewBox="0 0 64 64" aria-hidden="true"><polygon points="32,6 58,28 6,28" fill="#D9822B"/><polygon points="32,6 58,28 32,28" fill="#C2661E"/><polygon points="12,28 52,28 52,56 12,56" fill="#F6EADA"/><polygon points="32,28 52,28 52,56 32,56" fill="#EBD9B8"/><path d="M32 50C22 43 24 34 29 35C31 35.5 32 37 32 38C32 37 33 35.5 35 35C40 34 42 43 32 50Z" fill="#E58A7A"/></svg>',
+    care: '<svg viewBox="0 0 64 64" aria-hidden="true"><polygon points="32,4 60,18 60,46 32,60 4,46 4,18" fill="#E9A04A"/><circle cx="23" cy="25" r="7" fill="#FFF7EC"/><circle cx="41" cy="25" r="7" fill="#FFF7EC"/><polygon points="12,48 34,48 30,36 16,36" fill="#8A5A2E"/><polygon points="30,48 52,48 48,36 34,36" fill="#B57A44"/><circle cx="32" cy="40" r="5" fill="#F6EADA"/></svg>',
     cost: '<svg viewBox="0 0 64 64" aria-hidden="true"><polygon points="32,4 60,18 60,46 32,60 4,46 4,18" fill="#9FA34F"/><circle cx="32" cy="34" r="16" fill="#F2C46D"/><polygon points="32,18 48,34 32,34" fill="#D9A03B"/><text x="32" y="41" text-anchor="middle" font-family="Outfit,Arial,sans-serif" font-weight="800" font-size="18" fill="#7A5A2E">$</text></svg>',
-    vet: '<svg viewBox="0 0 64 64" aria-hidden="true"><polygon points="32,4 60,18 60,46 32,60 4,46 4,18" fill="#7FA7A0"/><polygon points="32,12 48,18 46,36 32,50 18,36 16,18" fill="#F6E8CB"/><polygon points="29,22 35,22 35,28 41,28 41,34 35,34 35,40 29,40 29,34 23,34 23,28 29,28" fill="#C2473B"/></svg>',
-    future: '<svg viewBox="0 0 64 64" aria-hidden="true"><polygon points="32,4 60,18 60,46 32,60 4,46 4,18" fill="#B58BC0"/><polygon points="14,46 28,24 42,46" fill="#F6E8CB"/><polygon points="30,46 42,30 54,46" fill="#E4D3B2"/><circle cx="44" cy="20" r="6" fill="#F2C46D"/><polygon points="10,46 54,46 54,50 10,50" fill="#7A5A2E"/></svg>',
+    vet: '<svg viewBox="0 0 64 64" aria-hidden="true"><polygon points="32,4 60,18 60,46 32,60 4,46 4,18" fill="#7FA7A0"/><polygon points="32,12 48,18 46,36 32,50 18,36 16,18" fill="#F6EADA"/><polygon points="29,22 35,22 35,28 41,28 41,34 35,34 35,40 29,40 29,34 23,34 23,28 29,28" fill="#C2473B"/></svg>',
+    future: '<svg viewBox="0 0 64 64" aria-hidden="true"><polygon points="32,4 60,18 60,46 32,60 4,46 4,18" fill="#B58BC0"/><polygon points="14,46 28,24 42,46" fill="#F6EADA"/><polygon points="30,46 42,30 54,46" fill="#E4D3B2"/><circle cx="44" cy="20" r="6" fill="#F2C46D"/><polygon points="10,46 54,46 54,50 10,50" fill="#7A5A2E"/></svg>',
     talk: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h12v8H8l-4 3v-3H3z" fill="currentColor"/><path d="M17 9h4v8h-1v3l-4-3h-5v-2h6z" fill="currentColor" opacity=".55"/></svg>'
   };
 
@@ -54,6 +54,12 @@
       ok: '我們聊完以後的生活了！',
       tip: '先想好「如果我不在家」怎麼辦：可以請誰幫忙、附近有沒有可靠的寄宿地方。先替牠準備好，就是對牠一輩子的承諾。' }
   ];
+  /* 討論結果：四種狀態＋一段文字紀錄（存在 F.ts／F.tn）。「已經討論」不等於家庭已經準備好，評估表會分開看 */
+  const TS = [['none', '還沒討論', '💤'], ['talk', '已經討論', '💬'], ['owner', '已經安排負責人', '🙋'], ['more', '還需要更多準備', '🧰']];
+  PT.forEach(t => { if (F.t[t.id] && !F.ts[t.id]) F.ts[t.id] = 'talk' });   /* 舊紀錄：以前按過「完成」的當作「已經討論」 */
+  const tst = id => F.ts[id] || 'none';
+  const tsl = id => TS.find(x => x[0] == tst(id));
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const DAYS = PT.map(t => t.d);
   const done = id => !!F.t[id];
   const qOn = (id, i) => (F.tq[id] || []).includes(i);
@@ -110,7 +116,7 @@
   /* ---------- 2. 親子任務 ---------- */
   const card = t => {
     const ok = done(t.id), op = open(t);
-    return `<li class="ptc${ok ? ' ok' : ''}${op ? '' : ' lock'}"><button type="button" data-pt="${op ? 'open' : 'lock'}" data-id="${t.id}"${op ? '' : ' aria-disabled="true"'}><i class="pti">${IC[t.id]}</i><span><small>親子任務・DAY ${dd(t.d)}</small><b>${t.t}</b><em>${ok ? '✓ 已完成' : op ? '還沒完成・點開來討論' : `DAY ${dd(t.d)} 開放`}</em></span></button></li>`;
+    return `<li class="ptc${ok ? ' ok' : ''}${op ? '' : ' lock'}"><button type="button" data-pt="${op ? 'open' : 'lock'}" data-id="${t.id}"${op ? '' : ' aria-disabled="true"'}><i class="pti">${IC[t.id]}</i><span><small>親子任務・DAY ${dd(t.d)}</small><b>${t.t}</b><em>${op ? `${tsl(t.id)[2]} ${tsl(t.id)[1]}${F.tn[t.id] ? '・有紀錄' : ''}` : `DAY ${dd(t.d)} 開放`}</em></span></button></li>`;
   };
   const listHTML = () => `<ul class="ptl">${PT.map(card).join('')}</ul>`;
 
@@ -126,13 +132,14 @@
     m.innerHTML = `<div class="ptb${ok ? ' ok' : ''}"><button class="ach-x" data-pt="x" aria-label="關閉">✕</button>
 <div class="pth"><i class="pti">${IC[t.id]}</i><div><span class="ptg">${IC.talk}親子任務・DAY ${dd(t.d)}</span><h2>${t.t}</h2></div></div>
 <p class="pts">${t.sc}</p>
-<p class="ptw">⚠️ 真的要養狗，一定要全家一起討論、一起幫忙。不是你一個人答應就可以喔！</p>
-<div class="pqs"><small>💬 拿著這些問題，去問問家人</small>${t.qs.map((q, i) => { const on = qOn(t.id, i); return `<button type="button" class="pqb${on ? ' on' : ''}" data-pt="q" data-q="${i}" aria-pressed="${on}"><span>「${q}」</span><em>${on ? '✓ 聊過了' : '聊過就點一下'}</em></button>` }).join('')}</div>
+<p class="ptw">⚠️ 養狗要全家一起決定、一起幫忙喔！</p>
+<div class="pqs"><small>💬 ① 拿這些問題問問家人</small>${t.qs.map((q, i) => { const on = qOn(t.id, i); return `<button type="button" class="pqb${on ? ' on' : ''}" data-pt="q" data-q="${i}" aria-pressed="${on}"><span>「${q}」</span><em>${on ? '✓ 聊過了' : '聊過就點一下'}</em></button>` }).join('')}</div>
 ${pn ? `<p class="ptn">${pn}</p>` : ''}
-<button type="button" class="pdone${ok ? ' on' : ''}" data-pt="done">${ok ? `✓ ${t.ok}<small>${new Date(F.t[t.id].at).toLocaleDateString('zh-TW')} 完成・再點一下可以取消</small>` : `🎉 ${t.ok.replace('！', '')}，完成任務！`}</button>
+<div class="pst"><small>📝 ② 聊得怎麼樣？點一個</small><div class="psc" role="radiogroup" aria-label="討論狀態">${TS.map(([k, n, ic]) => `<button type="button" class="psb ${k}${tst(t.id) == k ? ' on' : ''}" data-pt="st" data-v="${k}" role="radio" aria-checked="${tst(t.id) == k}"><i>${ic}</i>${n}</button>`).join('')}</div>
+<label class="pnt"><span>✏️ ③ 記下結果（可以不寫）</span><textarea data-pn="1" rows="3" maxlength="200" placeholder="例：媽媽負責早上餵飯，我負責傍晚散步">${esc(F.tn[t.id] || '')}</textarea></label></div>
 <div class="ptt"${ok ? '' : ' hidden'}><small>💡 小知識</small><p>${t.tip}</p></div>
 <div class="ptf"><button class="tr2 ol" data-pt="x">${ok ? '關閉' : auto ? '之後再和家人聊' : '先關掉，之後再聊'}</button>${inPlay() ? `<button class="tr2" data-pt="x">繼續 30 天 →</button>` : ''}</div>
-<p class="ptm0">不用馬上做完。找一個大家都有空的時間，坐下來聊聊就好。</p></div>`;
+</div>`;
     document.body.append(m);
     const k = m.querySelector('.pqb'); setTimeout(() => k && k.focus(), 50);
     m.addEventListener('keydown', e => { if (e.key == 'Escape') close(m) });
@@ -143,9 +150,11 @@ ${pn ? `<p class="ptn">${pn}</p>` : ''}
     const id = m.dataset.id, t = PT.find(x => x.id == id);
     if (on) F.t[id] = { at: Date.now() }; else delete F.t[id]; save();
     const b = m.querySelector('.ptb'); b.classList.toggle('ok', on); m.querySelector('.ptt').hidden = !on;
-    const pd = m.querySelector('.pdone'); pd.classList.toggle('on', on); pd.innerHTML = on ? `✓ ${t.ok}<small>${new Date().toLocaleDateString('zh-TW')} 完成・再點一下可以取消</small>` : `🎉 ${t.ok.replace('！', '')}，完成任務！`;
+    const pd = m.querySelector('.pdone'); if (pd) { pd.classList.toggle('on', on); pd.innerHTML = on ? `✓ ${t.ok}<small>${new Date().toLocaleDateString('zh-TW')} 完成・再點一下可以取消</small>` : `🎉 ${t.ok.replace('！', '')}，完成任務！` }
+    if (on && !F.ts[id]) F.ts[id] = 'talk'; if (!on) delete F.ts[id]; save();
+    if (on) { const s = m.querySelector('.psb.on'); if (s) { const r = s.getBoundingClientRect(); if (typeof burst == 'function') burst(r.left + r.width / 2, r.top + r.height / 2) } }
     const x = m.querySelector('.ptf .ol'); if (x) x.textContent = on ? '關閉' : '先關掉，之後再聊';
-    if (on) { const r = pd.getBoundingClientRect(); if (typeof burst == 'function') burst(r.left + r.width / 2, r.top + r.height / 2) }
+
     refresh();
   };
 
@@ -154,7 +163,7 @@ ${pn ? `<p class="ptn">${pn}</p>` : ''}
     document.querySelectorAll('.ptm').forEach(x => x.remove()); pause();
     const m = document.createElement('div'); m.className = 'ptm'; m.setAttribute('role', 'dialog'); m.setAttribute('aria-modal', 'true');
     m.innerHTML = `<div class="ptb"><button class="ach-x" data-pt="x" aria-label="關閉">✕</button><div class="pth"><i class="pti">${IC.fam}</i><div><span class="ptg">${IC.talk}FAMILY · TALK</span><h2>親子共同討論任務</h2></div></div>
-<p class="pts">每到第 7、14、21、28 天，會開放一個要和家長一起討論的任務。沒完成的可以先保留，之後再回來勾選。</p><p class="ptp">已完成 <b>${nDone()} / ${PT.length}</b></p>${listHTML()}</div>`;
+<p class="pts">每到第 7、14、21、28 天，會開放一個要和家長一起討論的任務。還沒聊的可以先保留，之後再回來記錄。</p><p class="ptp">已經聊過 <b>${nDone()} / ${PT.length}</b></p>${listHTML()}</div>`;
     document.body.append(m);
     m.addEventListener('click', e => { if (e.target === m) close(m) });
     m.addEventListener('keydown', e => { if (e.key == 'Escape') close(m) });
@@ -174,7 +183,7 @@ ${pn ? `<p class="ptn">${pn}</p>` : ''}
   };
 
   /* 必修課「家庭分工」分頁裡的親子任務清單（快速瀏覽：四個都能看） */
-  window.ptLab = () => `<div class="ptlab"><div class="ftop"><h3>${IC.talk}親子共同討論任務</h3><span class="sc3">已完成 ${nDone()} / ${PT.length}</span></div><p class="lx">排好分工之後，和家長真的坐下來聊一聊。點任務看討論問題，聊完就打勾。</p>${listHTML()}</div>`;
+  window.ptLab = () => `<div class="ptlab"><div class="ftop"><h3>${IC.talk}親子共同討論任務</h3><span class="sc3">已經聊過 ${nDone()} / ${PT.length}</span></div><p class="lx">排好分工之後，和家長真的坐下來聊一聊。點任務看討論問題，聊完記下結果。</p>${listHTML()}</div>`;
 
   const refresh = () => {
     const p = document.querySelector('#ptp'); if (p) p.innerHTML = pillHTML();
@@ -192,6 +201,12 @@ ${pn ? `<p class="ptn">${pn}</p>` : ''}
     else if (a == 'lock') { const t = PT.find(x => x.id == b.dataset.id); const em = b.querySelector('em'); if (em && t) { em.textContent = `走到 DAY ${dd(t.d)} 就會開放`; b.classList.add('shk'); setTimeout(() => b.classList.remove('shk'), 400) } }
     else if (a == 'x') { const m = b.closest('.ptm'); if (m) close(m) }
     else if (a == 'done') { const m = b.closest('.ptm'); if (m) toggle(m, !done(m.dataset.id)) }
+    else if (a == 'st') { /* 選討論狀態：選「還沒討論」以外的，就算這個任務聊過了 */
+      const m = b.closest('.ptm'), id = m.dataset.id, v = b.dataset.v, was = done(id);
+      if (v == 'none') delete F.ts[id]; else F.ts[id] = v;
+      m.querySelectorAll('.psb').forEach(x => { const on = x.dataset.v == v; x.classList.toggle('on', on); x.setAttribute('aria-checked', on) });
+      if ((v != 'none') != was) toggle(m, v != 'none'); else { save(); refresh() }
+    }
     else if (a == 'q') { /* 每一個問題聊過就點一下（簡單紀錄，存在這台裝置） */
       const m = b.closest('.ptm'), id = m.dataset.id, i = +b.dataset.q, L = F.tq[id] = F.tq[id] || [], on = !L.includes(i);
       F.tq[id] = on ? [...L, i] : L.filter(x => x != i); save();
@@ -199,15 +214,17 @@ ${pn ? `<p class="ptn">${pn}</p>` : ''}
     }
   });
   document.addEventListener('change', e => { const c = e.target.closest('[data-pt=ck]'); if (c) toggle(c.closest('.ptm'), c.checked) });
+  document.addEventListener('input', e => { const n = e.target.closest('[data-pn]'); if (!n) return; const id = n.closest('.ptm').dataset.id, v = n.value.trim(); if (v) F.tn[id] = n.value.slice(0, 200); else delete F.tn[id]; save() });
 
   /* ---------- 3. 模擬評估表：家庭支持度 ---------- */
   const STA = { good: ['已具備支持', 'good'], talk: ['已初步討論', 'talk'], todo: ['尚待討論', 'todo'], prep: ['需要更多準備', 'prep'] };
   const rows = () => {
     const unsure = has('unsure'), weak = F.q1 == 'C' || F.q1 == 'D' || !F.q1;
-    const st = (help, id) => { const t = done(id); return help && t ? 'good' : t ? 'talk' : help ? 'todo' : (weak || unsure) ? 'prep' : 'todo' };
+    /* 看討論狀態，不只看有沒有聊過：安排好負責人＋家長願意幫忙才算「已具備支持」；還需要更多準備就顯示需要準備 */
+    const st = (help, id) => { const s = tst(id); return s == 'owner' ? (help ? 'good' : 'talk') : s == 'talk' ? 'talk' : s == 'more' ? 'prep' : help ? 'todo' : (weak || unsure) ? 'prep' : 'todo' };
     const q1s = F.q1 == 'A' ? 'good' : F.q1 == 'B' ? 'talk' : F.q1 == 'C' ? (nDone() ? 'talk' : 'todo') : F.q1 == 'D' ? (nDone() >= 2 ? 'talk' : 'prep') : 'todo';
     const q1d = { A: '家人支持，也願意一起照顧。', B: '家人支持，不過主要由你負責。', C: nDone() ? '前測時還沒討論，30 天裡已經和家人聊過。' : '還沒有和家人討論過想養狗這件事。', D: '家人目前不同意養狗，還需要多一些溝通。' }[F.q1] || '還沒有填寫家長支持度調查。';
-    const tx = (help, id, h) => `${h ? '家長願意' + h + '。' : '家長的協助還不確定。'}${done(id) ? '已經完成親子討論。' : '親子討論還沒完成。'}`;
+    const tx = (help, id, h) => `${h ? '家長願意' + h + '。' : '家長的協助還不確定。'}親子討論：${tsl(id)[1]}。${F.tn[id] ? `討論結果：「${esc(F.tn[id])}」` : ''}`;
     const hs = ks => ks.filter(has).map(q2n).join('、');
     return [
       { n: '家長支持意願', s: q1s, d: q1d },
@@ -233,8 +250,8 @@ ${pn ? `<p class="ptn">${pn}</p>` : ''}
   window.famReport = () => {
     const R = rows();
     /* 評估表裡只放精簡版：五個項目＋狀態；個別提醒與說明收在「看提醒」裡 */
-    return `<section class="fam-rp mini"><div class="mrh"><small>FAMILY · SUPPORT · 家庭支持度</small><b>${nDone()}<em> / ${PT.length} 親子任務</em></b></div>
-<ul class="fmr">${R.map(r => `<li class="${STA[r.s][1]}" title="${r.d}"><b>${r.n}</b><span class="fms">${STA[r.s][0]}</span></li>`).join('')}</ul>
+    return `<section class="fam-rp mini"><div class="mrh"><small>FAMILY · SUPPORT · 家庭支持度</small><b>${nDone()}<em> / ${PT.length} 親子任務聊過</em></b></div>
+<ul class="fmr">${R.map(r => `<li class="${STA[r.s][1]}" title="${r.d.replace(/<[^>]+>/g, '')}"><b>${r.n}</b><span class="fms">${STA[r.s][0]}</span></li>`).join('')}</ul>
 <details class="fmd"><summary>看個別提醒</summary><p class="fma">${IC.talk}<span>${advice(R)}</span></p><ul class="fmx">${R.map(r => `<li><b>${r.n}</b>${r.d}</li>`).join('')}</ul></details>
 <p class="mrs">不會影響評估分數，也不代表你適不適合養狗</p>
 <button class="mrb" data-pt="list">親子任務 →</button></section>`;
@@ -242,7 +259,7 @@ ${pn ? `<p class="ptn">${pn}</p>` : ''}
   /* ---------- 4. 家庭分工（配對按「就是牠了！」之後、取名與一生之前） ----------
      原本在必修課第 06 堂，移到這裡。每格最多 2 張卡；「我」不限次數，其他家人最多 2 項。
      分工內容在這次瀏覽中保留（回配對再進來還在），按「完成分工」時把已分配的任務數交給成就系統。 */
-  const FTa = [['feed', '每日餵食'], ['water', '更換飲水'], ['walk', '每天散步'], ['play', '陪伴與遊戲'], ['groom', '梳毛與清潔'], ['env', '環境整理'], ['vet', '安排看醫生']], FCc = ['#EE8A34', '#6FA0C0', '#8FB59A', '#C99A3B', '#B58BC0', '#D9564A'];
+  const FTa = [['feed', '每日餵食'], ['water', '更換飲水'], ['walk', '每天散步'], ['play', '陪伴與遊戲'], ['groom', '梳毛與清潔'], ['env', '環境整理'], ['vet', '安排看醫生']], FCc = ['#F09A55', '#6FA0C0', '#8FB59A', '#C99A3B', '#B58BC0', '#D9564A'];
   const FD = { mem: [{ id: 'm0', n: '我' }, { id: 'm1', n: '爸爸' }, { id: 'm2', n: '媽媽' }, { id: 'm3', n: '其他家人' }], nx: 4, as: {}, sel: null, warn: null, cp: 0 };
   /* 小朋友版：每項工作配一個圖示、每位家人配一個頭像 */
   const FTE = { feed: '🍚', water: '💧', walk: '🦮', play: '🎾', groom: '🛁', env: '🧹', vet: '🏥' }, FME = { m0: '🧒', m1: '👨', m2: '👩', m3: '👵' }, famE = id => FME[id] || '🙂';

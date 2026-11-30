@@ -31,15 +31,15 @@ ${card('01', '為什麼要玩 30 天？',
 ${card('03', '每天怎麼玩？',
     `<div class="gd-leaf"><small>DAY 01 · 餵食</small><b>第一頓晚餐</b><i class="gd-op on"><em>A</em>把碗放在安靜的角落</i><i class="gd-op"><em>B</em>坐在旁邊陪牠吃</i><i class="gd-op"><em>C</em>先給一點零食</i></div><img class="gd-p2" src="${img('cvBowl')}" alt="">`,
     `<ul class="gd-list"><li><b>1</b><span>讀一讀，<strong>今天發生了什麼事</strong>。</span></li>
-<li><b>2</b><span>從 <strong>A、B、C</strong> 裡選一個做法。</span></li>
-<li><b>3</b><span>看完小知識，按<strong>「我懂了」</strong>翻到下一天。</span></li></ul>
+<li><b>2</b><span>看<strong>🎯 今天的任務</strong>，從 <strong>A、B、C</strong> 選一個。</span></li>
+<li><b>3</b><span>看完小知識，按<strong>「我懂了」</strong>完成今天。</span></li></ul>
 <p class="gd-note">沒有題目的日子會自己翻頁，可以用上方的 ⏸、1×、2×、4× 暫停或加快。</p>`, 1)}
 
 ${card('04', '選完會跳出「小知識」',
-    `<div class="gd-kn"><span class="gd-kv">做得好</span><ol><li>結果怎麼樣？</li><li>為什麼這樣做比較好？</li><li>正確的照顧方法</li><li>下次可以怎麼做？</li></ol><i>我懂了 →</i></div>`,
-    `<p>每次選完，都會跳出一個小視窗，告訴你<b>這樣做好不好、為什麼</b>。</p>
-<div class="gd-tags"><span class="v0">做得好</span><span class="v1">還可以更好</span><span class="v2">需要調整</span></div>
-<p class="gd-note">選錯也沒關係，看完就學會了！</p>`)}
+    `<div class="gd-kn"><span class="gd-kv">做得很好</span><ol><li>🐶 狗狗的反應</li><li>💡 為什麼？</li><li>✅ 正確做法</li><li>⭐ 今天記住</li></ol><i>我懂了 →</i></div>`,
+    `<p>每次選完，會跳出一個小視窗，告訴你<b>狗狗怎麼了、為什麼</b>。</p>
+<div class="gd-tags"><span class="v0">做得很好</span><span class="v1">還可以更好</span><span class="v2">需要調整</span></div>
+<p class="gd-note">選錯也沒關係！想多學一點，就點「📖 想知道更多」。</p>`)}
 
 <section class="gd-c gd-pg gd-st"><div class="gd-tx"><span class="gd-n">05</span><h3>健康、心情、羈絆是什麼？</h3></div>
 <div class="gd-stat">${STAT.map(([c, t, d, k]) => `<div style="--c:${c}"><i class="gd-si"><img src="${img(k)}" alt=""></i><b>${t}</b><span class="gd-bar"><i></i></span><p>${d}</p></div>`).join('')}</div>
@@ -50,14 +50,15 @@ ${card('06', '選擇會影響後面嗎？',
     `<p><b>會！</b>每次的選擇都會一直累積到最後。</p>
 <p>選項下面會寫要<b>「花時間」</b>、<b>「花基金」</b>，還是<b>「先放著」</b>。想一想，哪個對狗狗最好？</p>`, 1)}
 
-<section class="gd-c gd-pg gd-fm"><div class="gd-tx"><span class="gd-n">07</span><h3>和家人一起完成任務</h3><p>第 7、14、21、28 天，會出現<b>親子任務</b>。找家人一起聊一聊：</p></div>
-<ol class="gd-fam">${FAM.map(([d, t, k]) => `<li><i><img src="${img(k)}" alt=""></i><b>DAY ${d}</b><span>${t}</span></li>`).join('')}</ol></section>
+<section class="gd-c gd-pg gd-fm"><div class="gd-tx"><span class="gd-n">07</span><h3>和家人一起完成任務</h3><p>第 7、14、21、28 天，會出現<b>親子任務</b>：</p></div>
+<ol class="gd-fam">${FAM.map(([d, t, k]) => `<li><i><img src="${img(k)}" alt=""></i><b>DAY ${d}</b><span>${t}</span></li>`).join('')}</ol>
+<p class="gd-note">① 拿問題問家人　② 點選「聊得怎麼樣」　③ 記下結果（可以不寫）</p></section>
 
 ${card('08', '最後會得到什麼？',
     `<div class="gd-out"><div class="o1"><span><img src="${img('golden_sleep')}" alt=""></span><b>回憶錄</b></div><div class="o2"><i>78<small>%</small></i><b>模擬評估表</b><s></s><s></s></div><div class="o3"><i></i><b>成果小卡</b></div></div>`,
     `<p>第 30 天，你會和狗狗<b>好好說再見</b>。之後可以看到：</p>
-<ul class="gd-dots"><li><b>回憶錄</b>：你們一起經歷的事</li><li><b>模擬評估表</b>：你照顧得怎麼樣</li><li><b>成果小卡</b>：用手機掃 QR 碼帶回家</li></ul>
-<p class="gd-note">評估表不是考試，是幫你知道還可以學什麼。</p>`)}
+<ul class="gd-dots"><li><b>回憶錄</b>：你們一起經歷的事</li><li><b>模擬評估表</b>：點開「五個學習面向」，看學會了什麼</li><li><b>成果小卡</b>：用手機掃 QR 碼帶回家</li></ul>
+<p class="gd-note">評估表不是考試，是幫你知道還可以學什麼。學習紀錄會存在這台裝置。</p>`)}
 
 </div></div>
 <nav class="gd-nav" aria-label="翻頁"><button class="gd-pv" type="button" aria-label="上一頁">‹ 上一頁</button><span class="gd-dots2"></span><button class="gd-nx" type="button" aria-label="下一頁">下一頁 ›</button><button class="tr2 gd-go" type="button">我知道了，開始吧 →</button></nav></div>`;
