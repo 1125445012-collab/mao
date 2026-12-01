@@ -1163,3 +1163,19 @@ details.lr5c>*:not(summary){margin-top:10px}
 .rgd-in{width:min(640px,100%)}.rgd-in .ocard{text-align:left}
 .ocard .kc-stamp{right:auto;left:44px;bottom:12px;width:70px;height:70px}
 @media(max-width:380px){.ocard .kc-stamp{left:30px}}
+/* v92 遊玩說明：上一頁翻完才出現下一頁 */
+.gd-pg.out-pv{z-index:2;animation:gdFade .38s ease both}.gd-pg.in-fd{animation:gdFdIn .3s ease both}.gd-pg.in-pv{animation-duration:.5s}
+@keyframes gdFdIn{from{opacity:0}to{opacity:1}}
+/* ===== v93 評估表：做得好／可以再練習改成圖片卡片（那一天的場景＋狗狗＋DAY） ===== */
+.rkp2 .rkg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.rkc{margin:0;display:flex;flex-direction:column;border-radius:16px;overflow:hidden;background:#fff;box-shadow:0 8px 18px -14px rgba(30,52,64,.5)}
+.rki{position:relative;aspect-ratio:4/3;display:flex;align-items:flex-end;justify-content:center;background-size:cover;background-position:center}
+.rki img{display:block;width:auto;max-width:90%;object-fit:contain;filter:drop-shadow(0 4px 6px rgba(30,52,64,.25))}
+.rki em{position:absolute;left:8px;top:8px;padding:3px 9px;border-radius:99px;background:rgba(30,52,64,.85);color:#FFF7EC;font:800 12px/1.3 var(--num,"Outfit");font-style:normal;letter-spacing:.04em}
+.rk.ok .rki em{background:#3E8E63}.rk.up .rki em{background:#C77A2E}
+.rkc figcaption{display:grid;gap:2px;padding:8px 10px 10px}
+.rkc figcaption b{font:900 15px/1.35 var(--sans);color:var(--ink9)}
+.rkc figcaption span{font:600 13.5px/1.45 var(--sans);color:#4A5F69}
+@media(max-width:620px){.rkp2 .rkg{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* 五個學習面向和上方兩區靠近一點 */
+.lr5{margin-top:18px!important;padding-top:0!important}.lr5 .sh2{margin-top:0!important;padding-top:0!important}
