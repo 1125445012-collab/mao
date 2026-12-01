@@ -5,4 +5,4 @@
 const SITE_URL='';
 
 /* 左下角的測試用 SKIP 按鈕：true＝顯示，false＝整個拿掉（連線上版也一起） */
-const SHOW_SKIP=false;
+const SHOW_SKIP=true;

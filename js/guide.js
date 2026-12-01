@@ -32,14 +32,13 @@ ${card('03', '每天怎麼玩？',
     `<div class="gd-leaf"><small>DAY 01 · 餵食</small><b>第一頓晚餐</b><i class="gd-op on"><em>A</em>把碗放在安靜的角落</i><i class="gd-op"><em>B</em>坐在旁邊陪牠吃</i><i class="gd-op"><em>C</em>先給一點零食</i></div><img class="gd-p2" src="${img('cvBowl')}" alt="">`,
     `<ul class="gd-list"><li><b>1</b><span>讀一讀，<strong>今天發生了什麼事</strong>。</span></li>
 <li><b>2</b><span>看<strong>🎯 今天的任務</strong>，從 <strong>A、B、C</strong> 選一個。</span></li>
-<li><b>3</b><span>看完小知識，按<strong>「我懂了」</strong>完成今天。</span></li></ul>
+<li><b>3</b><span>看看狗狗的反應，過一下就會<strong>翻到下一天</strong>。</span></li></ul>
 <p class="gd-note">沒有題目的日子會自己翻頁，可以用上方的 ⏸、1×、2×、4× 暫停或加快。</p>`, 1)}
 
-${card('04', '選完會跳出「小知識」',
-    `<div class="gd-kn"><span class="gd-kv">做得很好</span><ol><li>🐶 狗狗的反應</li><li>💡 為什麼？</li><li>✅ 正確做法</li><li>⭐ 今天記住</li></ol><i>我懂了 →</i></div>`,
-    `<p>每次選完，會跳出一個小視窗，告訴你<b>狗狗怎麼了、為什麼</b>。</p>
-<div class="gd-tags"><span class="v0">做得很好</span><span class="v1">還可以更好</span><span class="v2">需要調整</span></div>
-<p class="gd-note">選錯也沒關係！想多學一點，就點「📖 想知道更多」。</p>`)}
+${card('04', '選完看看狗狗的變化',
+    `<div class="gd-kn"><span class="gd-kv">選好了！</span><ol><li>❤️ 健康 +3</li><li>😊 心情 +4</li><li>🤝 羈絆 +2</li></ol><i>自動翻到下一天 →</i></div>`,
+    `<p>選完後，<b>健康、心情、羈絆</b>的數字會跟著變，狗狗的表情也會不一樣。</p>
+<p class="gd-note">選錯也沒關係！最後的評估表會告訴你哪裡可以做得更好。</p>`)}
 
 <section class="gd-c gd-pg gd-st"><div class="gd-tx"><span class="gd-n">05</span><h3>健康、心情、羈絆是什麼？</h3></div>
 <div class="gd-stat">${STAT.map(([c, t, d, k]) => `<div style="--c:${c}"><i class="gd-si"><img src="${img(k)}" alt=""></i><b>${t}</b><span class="gd-bar"><i></i></span><p>${d}</p></div>`).join('')}</div>
@@ -50,7 +49,7 @@ ${card('06', '選擇會影響後面嗎？',
     `<p><b>會！</b>每次的選擇都會一直累積到最後。</p>
 <p>選項下面會寫要<b>「花時間」</b>、<b>「花基金」</b>，還是<b>「先放著」</b>。想一想，哪個對狗狗最好？</p>`, 1)}
 
-<section class="gd-c gd-pg gd-fm"><div class="gd-tx"><span class="gd-n">07</span><h3>和家人一起完成任務</h3><p>第 7、14、21、28 天，會出現<b>親子任務</b>：</p></div>
+<section class="gd-c gd-pg gd-fm"><div class="gd-tx"><span class="gd-n">07</span><h3>和家人一起完成任務</h3><p>點左邊的<b>「親子任務」</b>按鈕，和家人聊一聊：</p></div>
 <ol class="gd-fam">${FAM.map(([d, t, k]) => `<li><i><img src="${img(k)}" alt=""></i><b>DAY ${d}</b><span>${t}</span></li>`).join('')}</ol>
 <p class="gd-note">① 拿問題問家人　② 點選「聊得怎麼樣」　③ 記下結果（可以不寫）</p></section>
 
@@ -74,13 +73,16 @@ ${card('08', '最後會得到什麼？',
     const pgs = [...m.querySelectorAll('.gd-pg')], N = pgs.length, dots = m.querySelector('.gd-dots2');
     pgs.forEach((p, i) => p.insertAdjacentHTML('beforeend', `<span class="gd-folio">${i + 1} / ${N}</span>`));
     dots.innerHTML = pgs.map((_, i) => `<button type="button" aria-label="第 ${i + 1} 頁"></button>`).join('');
-    let cur = 0;
+    let cur = 0, busy = 0;
+    /* 翻頁：先讓目前這一頁完整翻過去（或淡出），翻完才顯示下一頁，不會先看到下一頁 */
+    const show = (i, dir) => { pgs[i].classList.add('on'); if (dir) pgs[i].classList.add(dir == 'nx' ? 'in-fd' : 'in-pv') };
     const go = (i, anim) => {
-      if (i < 0 || i >= N) return;
+      if (i < 0 || i >= N || busy) return;
       const dir = i > cur ? 'nx' : 'pv', old = pgs[cur];
-      pgs.forEach(p => p.classList.remove('on', 'in-nx', 'in-pv', 'out-nx', 'out-pv'));
-      if (anim && old !== pgs[i]) { old.classList.add('out-' + dir); pgs[i].classList.add('in-' + dir) }
-      pgs[i].classList.add('on'); cur = i;
+      pgs.forEach(p => p.classList.remove('on', 'in-nx', 'in-pv', 'in-fd', 'out-nx', 'out-pv'));
+      if (anim && old !== pgs[i] && !(typeof RM != 'undefined' && RM)) { busy = 1; old.classList.add('out-' + dir); setTimeout(() => { old.classList.remove('out-' + dir); show(i, dir); busy = 0 }, dir == 'nx' ? 620 : 380) }
+      else show(i);
+      cur = i;
       [...dots.children].forEach((d, k) => d.classList.toggle('on', k == i));
       m.querySelector('.gd-pv').disabled = i == 0;
       m.querySelector('.gd-nx').hidden = i == N - 1; m.querySelector('.gd-go').hidden = i != N - 1;

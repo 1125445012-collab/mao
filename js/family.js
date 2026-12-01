@@ -179,7 +179,7 @@ ${pn ? `<p class="ptn">${pn}</p>` : ''}
   window.ptDay = d => {
     refresh();
     const t = PT.find(x => x.d == d);
-    if (t && !done(t.id)) setTimeout(() => { if (inPlay() && curDay() == d && !document.querySelector('.ptm,.pop,.fw')) taskModal(t, 1) }, 700);
+    /* v92：30 天裡不再自動跳出親子任務視窗；任務仍可從左側「親子任務」按鈕和必修課打開 */
   };
 
   /* 必修課「家庭分工」分頁裡的親子任務清單（快速瀏覽：四個都能看） */
