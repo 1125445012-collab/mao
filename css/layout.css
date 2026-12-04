@@ -1219,3 +1219,12 @@ details.lr5c>*:not(summary){margin-top:10px}
 .ktip.out{opacity:0;transform:translateY(-6px);transition:opacity .4s,transform .4s}
 @keyframes ktIn{from{opacity:0;transform:translateY(-8px) scale(.96)}to{opacity:1;transform:none}}
 @media(max-width:820px){.ktip{top:102px;left:8px;right:8px;width:auto;display:block;padding:5px 10px;border-radius:12px;border-width:1.5px}.ktip b{display:inline;font-size:13px;margin-right:4px}.ktip span{font-size:13px;line-height:1.45}#scn:has(.ktip) .bub{opacity:0}}
+
+/* v100 小飼主證：幾何向量圖示 */
+.rgv .ktile i.rgic{display:block;width:36px;height:36px;font-size:0}
+.rgic svg,.rgeye svg,.oc-wi svg,.kpaw i svg,.kc-stamp span svg{display:block;width:100%;height:100%}
+.rgv .rgtip .rgeye{display:inline-block;width:24px;height:15px;margin-right:6px;vertical-align:-2px}
+.oc-wi{display:inline-block;width:22px;height:22px;margin-right:5px;vertical-align:-5px;font-style:normal}
+.rgv .kpaw i{display:block;width:28px;height:28px;font-size:0;color:var(--oc-or,#D9772B)}
+.rgv .kpaw.on i{color:#fff}
+.ocard .kc-stamp span{display:block;width:30px;height:30px;font-size:0}
