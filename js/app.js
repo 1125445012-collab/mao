@@ -276,7 +276,8 @@ const rank=()=>Object.keys(B).sort((a,b)=>fit(b).pct-fit(a).pct),best=()=>rank()
 function ready(pf=S.pf){const v=[['空間',{small:3,elevator:5,house:8,yard:10}[pf.home]||5],['家庭',{1:3,2:5,3:8,5:9}[pf.members]||5],['時間',{1:2,2:4,3:7,4:9}[pf.athome]||5],['假日',{low:8,high:4}[pf.outing]||5],['預算',{1:3,2:5,3:8,4:10}[pf.budget]||5]];return {v,pct:Math.round(v.reduce((a,x)=>a+x[1],0)/(v.length*10)*100)}}
 const mp=()=>`<span class="mp">目前最合拍<b>${S.b} ${fit(S.b).pct}%</b></span>`;
 /* 配對：主卡公園邀玩／客廳站立；小卡站立；背面與取名坐下 */
-const mdog=(b,p,cls,w)=>{const v=SVP[b.k];if(v){const s=v[w];return `src="${A[s]}" class="${cls} ${SVF.includes(s)?'np':''} sv"`}return `src="${A[b.k+'_'+p]}" class="${cls} np ${p}"`};
+/* v98 配對階段的狗狗都用側面插圖（assets/dogs/*-side.svg；馬爾濟斯沒有 SVG，用原本的 webp） */
+const mdog=(b,p,cls,w)=>`src="${A[b.k]}" class="${cls} sdg sdg-${w}"`;
 function mtop(){const k=S.b,b=B[k],f=fit(k),r=ready(),no=Object.keys(B).indexOf(k)+1,park=b.e>=4,C=2*Math.PI*42,
 chips=[['小型','中型','大型'][SZ(b)-1],'運動 '+['低','低','中','高','高'][b.e-1],'陪伴 '+(b.a<=2?'高':b.a==3?'中':'低'),'掉毛 '+(b.s<=2?'低':b.s==3?'中':'高'),'壽命 '+LS[k]+' 歲'],
 chk=[[f.sp,f.sp>=.85?'家裡空間剛剛好':f.sp>=.6?'家裡有點小，要常帶牠出門':'家裡空間太小了'],[f.ex,f.ex>=.85?'你能陪牠運動夠':f.ex>=.6?'要多安排散步時間':'牠需要的運動可能不夠'],[f.co,f.co>=.85?'陪牠的時間夠':f.co>=.6?'陪牠的時間有點少':'牠一個人在家的時間可能太長'],[f.cr,f.cr>=.85?'家人可以一起照顧':f.cr>=.6?'你要多花心思照顧':'照顧工作可能太重'],[f.bu,f.bu>=.85?'錢夠用':f.bu>=.6?'錢要省著用':'每個月的花費可能不夠']];if(f.tr)chk.push([f.wf>=.8?1:.5,RGM[f.tr][f.wf>=.8?0:1]]);const ow=S.owner||{},wp=ow.p&&B[ow.p]?ow.p:'',want=!wp?'':wp==k?`<p class="mwant ok">這正是你登記時心中想養的狗狗（心意加分 +3%）</p>`:`<p class="mwant">你登記時想養的是 <b>${wp}</b>，契合度 ${fit(wp).pct}%。<button data-a="mdog" data-v="${wp}">看看牠 →</button></p>`;
@@ -360,9 +361,10 @@ say(o.result+(hp&&o.helper?'（'+o.helper+'）':''));hud();burstDog(S.health+S.h
 clearTimeout(S.at);const dv=[S.health,S.happy,S.trust].map((v,i)=>Math.round(v-v0[i]));
 /* 學習紀錄：哪一天學了哪一題、當天有沒有選對；「已閱讀」要等看完小知識按「我懂了」才算 */
 (S.learn=S.learn||{})[e.id]={d:S.day,ok:oi==0?1:0,read:1};lsave();
-/* v96：選完在日曆頁上直接顯示一句小知識（不跳視窗），按「下一天」或過一會兒自動翻頁；暫停時等玩家按 */
-{const k=(D.k||{})[e.id]||{},best=e.options[0];if(k.why){lf.classList.add('lkd');ops.insertAdjacentHTML('afterend',`<div class="lkn ${oi==0?'ok':'up'}"><b>${oi==0?'🌟 做得很好！':'💪 更好的做法：'+fill(best.label)}</b><p><i>💡</i>${fill(k.why)}</p><button class="lkn-go" data-a="tear">下一天 →</button></div>`)}}
-if(S.sp)setTimeout(()=>{if(!lf.isConnected||lf.classList.contains('tear'))return;tear(lf)},RM?1200:Math.round(6500/S.sp))}
+/* v98：選完在場景右上角的空白處跳出小知識小視窗，約 2.5 秒自動消失；翻頁照原本：停一下就自動翻到下一天 */
+{const k=(D.k||{})[e.id]||{};if(k.why)kTip(oi==0,fill(k.why))}
+setTimeout(()=>{if(!lf.isConnected||lf.classList.contains('tear'))return;tear(lf)},RM?400:Math.round(1800/Math.max(1,S.sp||1)))}
+function kTip(ok,t){const sc=$('#scn');if(!sc)return;$$('.ktip').forEach(x=>x.remove());const d=document.createElement('div');d.className='ktip'+(ok?' ok':'');d.setAttribute('role','status');d.innerHTML=`<b>${ok?'🌟 做得很好！':'💡 小知識'}</b><span>${t}</span>`;sc.append(d);setTimeout(()=>d.classList.add('out'),RM?2000:2500);setTimeout(()=>d.remove(),RM?2100:2900)}
 /* 知識說明彈跳視窗：放在 body 底下；關閉（我懂了／Esc）就翻到下一天 */
 function knowPop(lf,html,id){const m=document.createElement('div');m.className='knm';m.setAttribute('role','dialog');m.setAttribute('aria-modal','true');m.setAttribute('aria-label','知識說明');m.innerHTML=html;
 const d0=S.day,fin=()=>{m.remove();tear(lf);dayDone(d0)};
