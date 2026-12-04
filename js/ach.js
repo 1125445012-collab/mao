@@ -21,6 +21,9 @@
   const okOf = id => { const h = pickOf(id); return !!h && ideal(h) };
   const okCount = ids => ids.filter(okOf).length;
   const okAbility = ls => H().filter(h => ideal(h) && ls.includes(h.o.ability)).length;
+  /* v96 四種日曆：用學習面向（D.k[id].a）和指定日子判斷 */
+  const okArea = a => H().filter(h => ideal(h) && ((D.k || {})[h.e.id] || {}).a == a).length;
+  const okAny = ids => ids.some(okOf);
 
   /* 圖示（低飽和幾何色塊，64×64） */
   const P = (pts, c) => `<polygon points="${pts}" fill="${c}"/>`;
@@ -46,21 +49,21 @@
     { id: 'care', cat: '日常照護', n: '貼心照護小達人', k: '累積', how: '在餵飯、喝水、洗澡這些每天的照顧裡，選對 3 次。',
       test: () => okAbility(['A', 'B']) >= 3, why: () => `你在日常照護裡做了 ${okAbility(['A', 'B'])} 次理想的選擇，記得牠每天的需要。` },
     { id: 'health', cat: '健康醫療', n: '醫療安全守護者', k: '累積', how: '狗狗身體不舒服時馬上處理（像皮膚紅點、特別沒精神），也有帶牠做健康檢查或看醫生。',
-      test: () => (okOf('e_itch') || okOf('e_abnormal')) && (okOf('r_checkup') || okOf('e_medical')), why: () => '牠身體不舒服時你沒有拖延，也願意帶牠做檢查、好好治療。' },
+      test: () => ((okOf('e_itch') || okOf('e_abnormal')) && (okOf('r_checkup') || okOf('e_medical'))) || okAbility(['F']) >= 3, why: () => '牠身體不舒服時你沒有拖延，也願意帶牠做檢查、好好治療。' },
     { id: 'play', cat: '陪伴活動', n: '最佳陪伴夥伴', k: '累積', how: '在散步、玩耍和陪伴的任務裡，選對 3 次。',
-      test: () => okCount(['r_activity', 'r_pace', 'r_social', 'r_overtime']) >= 3, why: () => '你替牠安排散步和陪伴，也注意到牠不同時期的活動需求。' },
+      test: () => okCount(['r_activity', 'r_pace', 'r_social', 'r_overtime']) >= 3 || okAbility(['C']) >= 3, why: () => '你替牠安排散步和陪伴，也注意到牠不同時期的活動需求。' },
     { id: 'train', cat: '行為訓練', n: '耐心訓練師', k: '累積', how: '狗狗亂上廁所、亂咬東西時，有 3 次用溫和的方法教牠。',
-      test: () => okCount(['r_safezone', 'r_potty', 'e_pee', 'e_chew']) >= 3, why: () => '牠犯錯時你沒有責罵，而是耐心引導，讓牠知道怎麼做才對。' },
+      test: () => okCount(['r_safezone', 'r_potty', 'e_pee', 'e_chew']) >= 3 || okAbility(['E']) >= 3, why: () => '牠犯錯時你沒有責罵，而是耐心引導，讓牠知道怎麼做才對。' },
     { id: 'family', cat: '家庭責任', n: '家庭責任小隊長', k: '累積', how: '和家人一起分工照顧（開家庭會議，或在「家庭分工」把 7 項工作都分好），也有想到要準備養狗的錢。',
-      test: () => (okOf('r_family') || run.fam >= 7) && (okOf('r_budget') || okOf('e_medical') || okOf('r_longplan')), why: () => '你讓家人一起分擔照顧，也替牠的花費和突發狀況預先做好準備。' },
+      test: () => ((okOf('r_family') || run.fam >= 7) && (okOf('r_budget') || okOf('e_medical') || okOf('r_longplan'))) || okArea(4) >= 2, why: () => '你讓家人一起分擔照顧，也替牠的花費和突發狀況預先做好準備。' },
     { id: 'life', cat: '長期責任', n: '一生相伴守護者', k: '完成', how: '陪牠走完 30 天，而且在小時候、年輕、中年、老年，每個時期都至少選對 1 次。',
       test: () => run.done && [0, 1, 2, 3].every(s => H().some(h => ideal(h) && sg(h.d) == s)), why: () => '從幼犬到老年，你在每個生命階段都用心照顧牠，也陪牠面對老去。' },
     { id: 'observe', hid: 1, cat: '隱藏成就', n: '細心觀察家', k: '單次', how: '狗狗喝水變多、吃得變少時，記下來帶給獸醫看。', hint: '牠老了以後，留意牠吃喝的小變化。',
-      test: () => okOf('r_appetite'), why: () => '你注意到牠吃喝的小變化，還記錄下來給獸醫參考。' },
+      test: () => okOf('r_appetite') || okAny(['o10', 'o23', 'o24', 'g14', 'a20']), why: () => '你注意到牠吃喝的小變化，還記錄下來給獸醫參考。' },
     { id: 'snack', hid: 1, cat: '隱藏成就', n: '零食控制高手', k: '累積', how: '在「第一頓晚餐」和「聞一聞就走開」，都沒有用零食解決問題。', hint: '牠小時候，忍住用零食哄牠。',
-      test: () => ['r_dinner', 'e_noeat'].every(id => { const h = pickOf(id); return h && !/零食/.test(h.o.label) }), why: () => '牠不吃飯的時候，你沒有拿零食哄牠，幫牠養成好的飲食習慣。' },
+      test: () => ['r_dinner', 'e_noeat'].every(id => { const h = pickOf(id); return h && !/零食/.test(h.o.label) }) || (['o02', 'o19'].some(pickOf) && ['o02', 'o19'].every(id => { const h = pickOf(id); return !h || !/零食|炸雞/.test(h.o.label) })), why: () => '牠不吃飯的時候，你沒有拿零食哄牠，幫牠養成好的飲食習慣。' },
     { id: 'safe', hid: 1, cat: '隱藏成就', n: '居家安全專家', k: '單次', how: '狗狗到處亂咬時，先收好電線和小東西，再給牠能咬的玩具。', hint: '牠剛到家時，想想家裡哪裡危險。',
-      test: () => okOf('r_safezone'), why: () => '你先把家裡的電線和小東西收好，替牠準備了一個安全的家。' },
+      test: () => okOf('r_safezone') || okAny(['a02', 'g07', 't01', 'o05']), why: () => '你先把家裡的危險東西收好，替牠準備了一個安全的家。' },
     { id: 'mind', hid: 1, cat: '隱藏成就', n: '情緒讀心師', k: '完成', how: '在必修課「身體語言」裡，6 題答對 5 題以上。', hint: '必修課裡有一堂課，教你看懂狗狗的心情。',
       test: () => run.bq.length >= 6 && run.bq.slice(-6).filter(Boolean).length >= 5, why: () => `你在「身體語言」答對 ${run.bq.slice(-6).filter(Boolean).length} / 6 題，看得懂牠的心情。` },
     { id: 'witness', hid: 1, cat: '隱藏成就', n: '30天陪伴見證者', k: '完成', how: '完整陪牠走完 30 天。', hint: '陪牠走到最後一天。',

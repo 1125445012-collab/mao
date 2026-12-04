@@ -19,7 +19,7 @@ const ST=[
 {k:'outing',t:'你家的假日比較常…',s:'假日的時間',o:[['low','待在家裡','在家休息、看電視'],['high','出門玩','去郊遊、爬山、逛街']]},
 {k:'budget',t:'家裡每個月可以花多少錢養狗？',s:'每個月的錢',o:[[1,'3,000 元以下','🍪 大約 100 包餅乾'],[2,'3,000–5,000 元','🧸 大約 10～16 個玩具'],[3,'5,000–8,000 元','🍬 大約 500～800 顆糖果'],[4,'8,000 元以上','🧱 超過 8 盒積木']]},
 {k:'name',t:'替牠取個名字',s:'配對完成，替牠取個名字吧。'}];
-const SG=[['幼年期・0–1 歲','一切都是第一次：牠在學你，你也在學牠。',7],['青年期・1–3 歲','精力旺盛的日子，規矩與耐心要一起長出來。',14],['中年期・3–8 歲','新鮮感退去，剩下的是每天都要做的事。',21],['老年期・8 歲以後','腳步慢下來了，陪伴成了最重要的事。',30]];
+const SG=[['幼犬期・0–1 歲','一切都是第一次：牠在學你，你也在學牠。',8],['青年期・1–3 歲','精力旺盛的日子，規矩與耐心要一起長出來。',15],['成熟成犬期・3–8 歲','新鮮感退去，剩下的是每天都要做的事。',22],['高齡期・8 歲以後','腳步慢下來了，陪伴成了最重要的事。',30]];
 const sg=d=>SG.findIndex(x=>d<=x[2]);
 const TG={r_activity:'act',r_social:'act',e_chew:'act',r_pace:'act',r_alone:'alone',r_overtime:'alone',e_outing:'alone',r_longplan:'alone',r_family:'alone',e_itch:'care',r_appetite:'care',r_checkup:'care',e_medical:'cost',r_budget:'cost',e_supply:'cost',r_dinner:'train',r_safezone:'train',e_pee:'train',r_potty2:'train',e_noeat:'care',e_abnormal:'care',r_potty:'train',r_sit:'train',r_groom:'care',r_foodcheck:'care',r_shop:'cost',r_shed:'care',r_floor:'act'};
 const f=x=>S.flags.includes(x);
@@ -67,6 +67,10 @@ npLow=np=>{const k=B[S.b].k,v=SVP[k];return v?(np==v.z?np:v.low):np.endsWith('_s
 nph=(key,base)=>{if(SVH[key])return (base*SVH[key]/46).toFixed(1)+'%';const [k,p]=key.split('_');return (base*NPH[k][p]/NPH[k].stand).toFixed(1)+'%'};
 const SCN={r_dinner:'dine',e_noeat:'dine',r_appetite:'dine',r_shop:'dine',r_groom:'bath',r_activity:'play',r_social:'park',r_pace:'park',r_overtime:'park',r_final:'park',e_itch:'clinic',r_checkup:'clinic',e_abnormal:'clinic',e_medical:'clinic'};
 const EV=id=>D.q.find(x=>x.id==id);
+/* v96 四種照顧類型：每種狗對應一套 30 天日曆（js/data.js 的 D.C4）。場景、狗狗動作跟著每一天的內容 */
+const C4K=b=>{const C=D.C4||{};return Object.keys(C).find(k=>C[k].dogs.includes(b))};
+if(D.C4){const PM={s:'stand',i:'sit',p:'play',z:'sleep',w:'stand'},SV={shiba:{s:'shA',i:'shS',p:'shP',z:'shZ',w:'shL'},corgi:{s:'cgA',i:'cgS',p:'cgW',z:'cgL',w:'cgW'}};
+Object.assign(SCN,D.C4S);Object.entries(D.C4P).forEach(([id,p])=>{NPQ[id]=PM[p];if(p=='w')NPX.husky.q[id]='walk';Object.keys(SV).forEach(k=>{if(SVP[k])SVP[k].q[id]=SV[k][p]})})}
 let SEQ=[];
 function shuf(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a}
 /* 學習脈絡：PRE 列出「要先學過哪幾件事，才會遇到這件事」。同一階段內仍隨機排序，但一定先教觀念、再出現問題。
@@ -74,6 +78,7 @@ function shuf(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()
 const PRE={e_noeat:['r_dinner'],e_pee:['r_potty'],e_chew:['r_activity'],r_social:['r_activity'],r_groom:['r_activity'],e_itch:['r_checkup'],r_longplan:['r_overtime'],e_abnormal:['r_appetite'],e_medical:['e_abnormal','r_budget']};
 function tsort(a){const out=[],left=a.slice();while(left.length){const ok=left.filter(id=>!(PRE[id]||[]).some(p=>left.includes(p))),c=ok[Math.random()*ok.length|0];out.push(c);left.splice(left.indexOf(c),1)}return out}
 function buildSeq(){const q=id=>({t:'q',id}),x=i=>({t:'t',i});
+{const ck=C4K(S.b);if(ck){const c=D.C4[ck];S.c4=ck;SEQ=c.ids.map((id,i)=>({t:'q',id,d:i+1}));SEQ.push({t:'f',d:30});c.st.forEach((s,i)=>{SG[i][1]=s[1]});return}}
 const ST=[{first:'r_dinner',q:['r_safezone','e_noeat','r_potty','r_alone','e_pee'],t:[0]},{q:['r_family','r_activity','r_social','e_chew','r_groom'],t:[1,3]},{q:['r_overtime','r_longplan','r_shop','e_itch','r_checkup'],t:[2,4]},{q:['r_appetite','r_pace','e_abnormal','r_budget','e_medical'],t:[5],last:'r_final'}];
 const out=[];
 ST.forEach(s=>{const cs=tsort(s.q).map(q);if(s.first)cs.unshift(q(s.first));if(s.last)cs.push(q(s.last));const n=cs.length,max=s.last?n-1:n,gaps=shuf(Array.from({length:max},(_,i)=>i+1)).slice(0,s.t.length).sort((a,b)=>a-b),ts=shuf(s.t);
@@ -155,7 +160,6 @@ document.body.append(o);burst(x,y);const sn=$$('.sn',o);let k=-1,done=0;
 const end=()=>{if(done)return;done=1;ITM.forEach(clearTimeout);setup();o.classList.add('out');setTimeout(()=>o.remove(),900)},
 go=()=>{if(done)return;k++;if(k>=sn.length)return end();sn.forEach((s,i)=>s.classList.toggle('on',i==k));$('.ib i',o).style.width=(k+1)/sn.length*100+'%';burst(innerWidth/2,innerHeight/2);ITM.push(setTimeout(go,T[k]))};
 o.onclick=e=>{if(e.target.closest('.sk'))return end();ITM.forEach(clearTimeout);go()};ITM.push(setTimeout(go,650))}
-
 const EB=['🏠 住的地方','⏰ 陪伴時間','👨‍👩‍👧 家人','🌳 假日','💰 每個月的錢','🐶 取名字'],SUBT=['狗狗需要能轉身、跑一跑的地方。','有人陪，是狗狗最在意的事。','誰可以和你一起照顧牠？','假日的生活，會影響狗狗每天過得怎麼樣。','可以問問爸爸媽媽喔！（一包餅乾約 30 元、一個玩具約 300 元、一顆糖果約 10 元、一盒積木約 1,000 元）','配對完成，替牠取個名字吧。'];
 const ws=(x,y0,n,c=2)=>Array.from({length:n*c},(_,i)=>`<rect x="${x+(i%c)*13}" y="${y0+(i/c|0)*13}" width="8" height="7" fill="#fff"/>`).join('');
 const clk=f=>{const a=f*6.2832;return `<svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="42" fill="#E8DCC4" stroke="#16262F" stroke-width="3"/>${f>=1?'<circle cx="60" cy="60" r="42" fill="#E8A058"/>':`<path d="M60 60 L60 18 A42 42 0 ${f>.5?1:0} 1 ${60+42*Math.sin(a)} ${60-42*Math.cos(a)} Z" fill="#E8A058"/>`}<circle cx="60" cy="60" r="42" fill="none" stroke="#16262F" stroke-width="3"/><rect x="58" y="10" width="4" height="8" fill="#16262F"/></svg>`};
@@ -252,7 +256,7 @@ app.innerHTML=nav(i==5?1:0)+`<main class="qz"><div class="qz-bg" style="backgrou
 root.style.setProperty('--ac',B[S.b].ac);scrollTo(0,0)}
 function showDog(){root.style.setProperty('--ac',B[S.b].ac);$('.stage').innerHTML=dogH();$('#trt').innerHTML=trt();const r=$('.stage').getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2)}
 const HOME=`<svg viewBox="0 0 860 604" preserveAspectRatio="xMidYMid slice"><rect width="860" height="604" fill="#F0CFAA"/><polygon points="0,0 520,0 300,430 0,430" fill="#F6DDBE"/><polygon points="520,0 860,0 860,430 300,430" fill="#EDC096"/><polygon points="610,0 860,0 860,230 700,430 560,430" fill="#E9B58A" opacity=".55"/><rect x="520" y="70" width="250" height="270" fill="#E6D3B4"/><polygon points="534,84 756,84 756,326 534,326" fill="#CFE0DC"/><polygon points="534,250 600,200 680,262 756,215 756,326 534,326" fill="#A9B77C"/><polygon points="600,326 680,262 756,326" fill="#7F9A66"/><circle cx="700" cy="170" r="22" fill="#F6C46E"/><rect x="640" y="84" width="10" height="242" fill="#E6D3B4"/><polygon points="0,430 860,430 860,604 0,604" fill="#DDB48C"/><polygon points="0,500 860,470 860,604 0,604" fill="#E7C6A0"/><polygon points="0,330 60,300 210,330 270,440 0,450" fill="#E48D72"/><polygon points="40,360 170,350 260,450 0,456" fill="#F1BE9E"/><polygon points="60,350 130,300 190,360" fill="#F3B15E"/><polygon points="150,340 230,310 250,376" fill="#9BAA7C"/><polygon points="0,440 290,440 300,462 0,470" fill="#9BA36A"/><polygon points="740,540 800,420 830,430 790,540" fill="#D4806A"/><polygon points="770,430 700,360 740,330 790,420" fill="#8FA66A"/><polygon points="790,425 830,330 860,350 840,430" fill="#6C8A55"/><polygon points="780,430 760,320 800,350" fill="#A5B87C"/></svg>`;
-const NAVS=['評估','配對','一生','回憶錄','模擬評估表','成為飼主的必修課'],SH=['幼年期','青年期','中年期','老年期'],FS=[1,8,15,22],AGE=[0,0,0,0,0,0,1,1,1,2,2,2,2,3,3,4,4,5,6,6,7,8,9,10,11,12,13,14,15,15],MD=['早晨','午後','黃昏','夜晚'];
+const NAVS=['評估','配對','一生','回憶錄','模擬評估表','成為飼主的必修課'],SH=['幼犬期','青年期','成熟成犬期','高齡期'],FS=[1,9,16,23],AGE=[0,0,0,0,0,0,1,1,1,2,2,2,2,3,3,4,4,5,6,6,7,8,9,10,11,12,13,14,15,15],MD=['早晨','午後','黃昏','夜晚'];
 const nav=a=>`<header class="top"><button class="top-logo" data-a="home" aria-label="回首頁"><img src="${A.logo}" alt="毛²評估所"></button><nav class="dock" aria-label="體驗步驟"><span class="dk ${a<0?'on':''}" data-a="home" role="button" tabindex="0" aria-label="首頁"><i class="paw"></i><span>首頁</span></span>${NAVS.map((n,i)=>`<span class="dk st ${i==a?'on':i<a?'done':i>1?'locked':''}" ${i<2?`data-a="nav" data-i="${i}" role="button" tabindex="0"`:''} aria-label="${n}"><b>0${i+1}</b><span>${n}</span></span>`).join('')}</nav></header>`;
 /* 評估 → 配對 */
 const SZ=b=>b.z<1?1:b.z>1?3:2,cl1=v=>Math.max(0,Math.min(1,v));
@@ -334,7 +338,7 @@ el.innerHTML=`${hdr('★','回顧')}<h2>${S.name} 的一生</h2><p class="sc">${
 if(it.t=='t'){const x=D.t[it.i],tp=(D.tip||[])[it.i];el.dataset.k='t';el.dataset.du=it.i>=6?9000:tp?7000:3600;el.innerHTML=`${hdr(x.ic,x.tp)}<div class="tw"><h2 class="tt2">${x.t}</h2><p class="tb">${fill(x.b)}</p>${tp?`<p class="ttip"><b>小知識</b>${fill(tp)}</p>`:''}</div>${ORN}<div class="pz"></div>`;return el}
 const tag=TG[q.id],ec=E[q.id]&&E[q.id](),ex=(D.b4[q.id]||[]).filter(x=>S.ex.includes(x[0])).map(x=>x[1]),notes=[ec,...ex,tag&&bn[tag]].filter(Boolean),U={money:'花基金',time:'花時間',delay:'先放著'};
 el.dataset.id=q.id;if(sd)el.dataset.sd=1;
-el.innerHTML=`${hdr(q.icon,q.topic)}${sd?'<div class="tmr"><span>突發事件・15 秒內決定</span><em><i></i></em><b>15</b></div>':''}<h2>${q.title}</h2><p class="sc">${fill(SC[q.id]?SC[q.id]():q.scene)}</p>${notes.length?`<p class="nt">${notes.join('<br>')}</p>`:''}<p class="tdo"><i>🎯</i>今天的任務：選出你覺得最好的照顧方式</p><div class="ops">${shuf(q.options.map((o,i)=>[o,i])).map(([o,oi],k)=>`<button class="opt" data-a="pick" data-i="${oi}"><i>${'ABC'[k]}</i><span><b>${fill(o.label)}</b><em>${o.uses.map(u=>U[u]).filter(Boolean).join(' · ')}</em></span></button>`).join('')}</div>`;return el}
+el.innerHTML=`${hdr(q.icon,q.topic)}${sd?'<div class="tmr"><span>突發事件・15 秒內決定</span><em><i></i></em><b>15</b></div>':''}<h2>${q.title}</h2><p class="sc">${fill(SC[q.id]?SC[q.id]():q.scene)}</p>${notes.length?`<p class="nt">${notes.join('<br>')}</p>`:''}<p class="tdo"><i>🎯</i>今天的任務：${q.task||'選出你覺得最好的照顧方式'}</p><div class="ops">${shuf(q.options.map((o,i)=>[o,i])).map(([o,oi],k)=>`<button class="opt" data-a="pick" data-i="${oi}"><i>${'ABC'[k]}</i><span><b>${fill(o.label)}</b><em>${o.uses.map(u=>U[u]).filter(Boolean).join(' · ')}</em></span></button>`).join('')}</div>`;return el}
 function arm(l){clearInterval(S.iv);if(!l.dataset.sd)return;const st=Date.now();S.iv=setInterval(()=>{const r=Math.max(0,15-(Date.now()-st)/1000);$('.tmr i',l).style.width=r/15*100+'%';$('.tmr b',l).textContent=Math.ceil(r);if(r<=0){clearInterval(S.iv);const e=D.q.find(q=>q.id==l.dataset.id),i=e.options.findIndex(o=>o.uses.includes('delay'));pick($$('.opt',l)[i<0?2:i],1)}},100)}
 function apply(e,o,late){const b=B[S.b],tag=TG[e.id],De={act:b.e,alone:6-b.a,care:b.g}[tag],fx={...o.fx};
 if(De!=null){if(o.uses.includes('delay')){fx.happy=(fx.happy||0)-(De-2)*2;fx.health=(fx.health||0)-Math.max(0,De-3)*2;fx.stress=(fx.stress||0)+Math.max(0,De-3)}else if(o.uses.includes('time'))fx.happy=(fx.happy||0)+Math.max(0,De-3)}
@@ -356,8 +360,9 @@ say(o.result+(hp&&o.helper?'（'+o.helper+'）':''));hud();burstDog(S.health+S.h
 clearTimeout(S.at);const dv=[S.health,S.happy,S.trust].map((v,i)=>Math.round(v-v0[i]));
 /* 學習紀錄：哪一天學了哪一題、當天有沒有選對；「已閱讀」要等看完小知識按「我懂了」才算 */
 (S.learn=S.learn||{})[e.id]={d:S.day,ok:oi==0?1:0,read:1};lsave();
-/* v92：選完不再跳出小知識／小挑戰／完成提示，停一下讓玩家看到數值和狗狗表情，再自動翻到下一天 */
-setTimeout(()=>{if(!lf.isConnected||lf.classList.contains('tear'))return;tear(lf)},RM?400:Math.round(1800/Math.max(1,S.sp||1)))}
+/* v96：選完在日曆頁上直接顯示一句小知識（不跳視窗），按「下一天」或過一會兒自動翻頁；暫停時等玩家按 */
+{const k=(D.k||{})[e.id]||{},best=e.options[0];if(k.why){lf.classList.add('lkd');ops.insertAdjacentHTML('afterend',`<div class="lkn ${oi==0?'ok':'up'}"><b>${oi==0?'🌟 做得很好！':'💪 更好的做法：'+fill(best.label)}</b><p><i>💡</i>${fill(k.why)}</p><button class="lkn-go" data-a="tear">下一天 →</button></div>`)}}
+if(S.sp)setTimeout(()=>{if(!lf.isConnected||lf.classList.contains('tear'))return;tear(lf)},RM?1200:Math.round(6500/S.sp))}
 /* 知識說明彈跳視窗：放在 body 底下；關閉（我懂了／Esc）就翻到下一天 */
 function knowPop(lf,html,id){const m=document.createElement('div');m.className='knm';m.setAttribute('role','dialog');m.setAttribute('aria-modal','true');m.setAttribute('aria-label','知識說明');m.innerHTML=html;
 const d0=S.day,fin=()=>{m.remove();tear(lf);dayDone(d0)};
@@ -413,8 +418,8 @@ function lmapRefresh(){const el=$('#lmap');if(el)el.outerHTML=lmapHTML()}
 const LR5=[['🍚','日常照顧',['r_dinner','e_noeat','r_groom','r_shop']],['🎾','陪伴與活動',['r_alone','r_activity','r_social','r_overtime','r_pace','r_final']],['🎓','行為與訓練',['r_safezone','r_potty','e_pee','e_chew']],['🏥','健康與花費',['e_itch','r_checkup','r_appetite','e_abnormal','r_budget','e_medical']],['🏠','家庭與長期責任',['r_family','r_longplan']]];
 function lr5HTML(){const H=S.hist||[],d2=d=>String(d).padStart(2,'0'),F=window.famData?famData():{t:{},ts:{}},ts=Object.values(F.ts||{}),
 fam=`親子任務：聊過 ${ts.filter(v=>v&&v!='none').length} / 4 個，安排好負責人 ${ts.filter(v=>v=='owner').length} 個${ts.includes('more')?'，有的還需要更多準備':''}。`;
-return `<section class="lr5"><div class="sh2"><small>WHAT I LEARNED</small><h3>五個學習面向</h3></div><p class="lr5p">👆 點開每一張，看看你學會了什麼！</p><div class="lr5g">${LR5.map(([ic,nm,ids])=>{
-const rows=H.filter(h=>ids.includes(h.e.id)),ok=rows.filter(h=>h.o===h.e.options[0]),no=rows.filter(h=>h.o!==h.e.options[0]),kk=id=>(D.k||{})[id]||{},
+return `<section class="lr5"><div class="sh2"><small>WHAT I LEARNED</small><h3>五個學習面向</h3></div><p class="lr5p">👆 點開每一張，看看你學會了什麼！</p><div class="lr5g">${LR5.map(([ic,nm,ids],ai)=>{
+const rows=H.filter(h=>{const k=(D.k||{})[h.e.id];return k&&k.a!=null?k.a==ai:ids.includes(h.e.id)}),ok=rows.filter(h=>h.o===h.e.options[0]),no=rows.filter(h=>h.o!==h.e.options[0]),kk=id=>(D.k||{})[id]||{},
 cs=[...new Set(rows.map(h=>kk(h.e.id).c).filter(c=>c!=null))];
 return `<details class="lr5c"><summary><h4><i>${ic}</i>${nm}<span class="lr5d" aria-label="${ok.length} / ${rows.length} 次選到建議做法">${rows.map(h=>`<b class="${h.o===h.e.options[0]?'on':''}"></b>`).join('')}</span></h4><span class="lr5s">${rows.length?`🌟 學會 ${ok.length} 件${no.length?`・💪 再練習 ${no.length} 件`:''}`:'這次沒有遇到'}<i>看看 ▾</i></span></summary>
 ${rows.length?`${ok.length?`<div class="lr5ok"><small>🌟 已經學會</small><ul>${ok.map(h=>`<li>${fill(kk(h.e.id).key||h.e.options[0].label)}</li>`).join('')}</ul></div>`:''}
@@ -615,7 +620,6 @@ if(a=='prev'||a=='next'){const wd=$('.pl',m).offsetWidth+22;w.scrollBy({left:(a=
 else if(a=='q'){const q=t.closest('.qq'),i=+q.dataset.q;if(q.dataset.d)return;q.dataset.d=1;const c=QZ[i][2];$$('button',q).forEach(b=>{b.classList.add(+b.dataset.j==c?'ok':b==t?'no':'dim')});$('.qe',q).hidden=false;ans.push(+t.dataset.j==c);if(ans.length==5){const r=ans.filter(Boolean).length;$('#qr',m).textContent=`養狗須知答對 ${r} / 5。${r==5?'你已經準備好認真考慮了。':'沒有答對也沒關係，這就是領養前要先搞清楚的功課。'}`}}
 else if(a=='swap'){close();const x=document.createElement('button');x.dataset.a='swap';x.hidden=true;app.append(x);x.click();x.remove()}
 else if(a=='again'){close();const x=document.createElement('button');x.dataset.a='again';x.hidden=true;app.append(x);x.click();x.remove()}});
-
 const LP=(seed,pal,w,h,cx,cy)=>{let z=seed*9301+49297;const rn=()=>(z=(z*9301+49297)%233280)/233280,sx=w/cx,sy=h/cy,V=[];for(let j=0;j<=cy;j++){V[j]=[];for(let i=0;i<=cx;i++)V[j][i]=[i*sx+(i&&i<cx?(rn()-.5)*sx*.7:0),j*sy+(j&&j<cy?(rn()-.5)*sy*.7:0)]}
 const sh=(c,f)=>'#'+[1,3,5].map(k=>Math.max(0,Math.min(255,Math.round(parseInt(c.substr(k,2),16)*f))).toString(16).padStart(2,'0')).join(''),pk=(t)=>pal[Math.min(pal.length-1,Math.max(0,Math.floor((t+(rn()-.5)*.35)*pal.length)))];let o='';
 for(let j=0;j<cy;j++)for(let i=0;i<cx;i++){const a=V[j][i],b=V[j][i+1],c=V[j+1][i+1],d=V[j+1][i],t=(i/cx*.4+j/cy*.6);[[a,b,c],[a,c,d]].forEach(tr=>{o+=`<polygon points="${tr.map(q=>q.map(n=>n.toFixed(1)).join(',')).join(' ')}" fill="${sh(pk(t),.9+rn()*.2)}"/>`})}
@@ -717,7 +721,6 @@ const SZB={1:['博美犬','馬爾濟斯'],2:['米克斯','柴犬','柯基犬'],3
 const R={br:S.b,sz:szOf(S.b),age:3,cs:2,cy:14,g:0,i:0,b:0,fs:0,fn:0,bi:0,bs:0,my:0,mn:0};
 const human=(y,s)=>{const f=s==3?[12,22,7]:s==1?[15,24,4]:[15,24,5];return y==1?f[0]:y==2?f[1]:f[1]+(y-2)*f[2]};
 const seg=(id,v,L)=>`<div class="sg" id="${id}">${L.map(([k,n])=>`<button data-v="${k}" class="${k==v?'on':''}">${n}</button>`).join('')}</div>`;
-
 const draw=[()=>{const h=human(R.age,R.sz);return `<div class="lart nb">${LP(11,['#F6D3A0','#F0B57A','#E59A62','#D98262'],600,450,8,6)}<img src="${A[B[R.br].k]}" alt=""><span class="lbub">我現在相當於人類 ${h} 歲</span></div><div class="lbody"><h3>狗狗的 1 歲，不等於人的 1 歲。</h3><p class="lx">牠的時間走得比你快。拉動看看，牠現在相當於人類幾歲。</p>${seg('szA',R.sz,[[1,'小型'],[2,'中型'],[3,'大型']])}<label class="slx"><span>狗狗 <b>${R.age}</b> 歲</span><input type="range" id="agR" min="1" max="16" value="${R.age}"></label><div class="aout"><span>相當於人類</span><b>${h}</b><span>歲</span></div><p class="lnote">${ageNote(R.age)}</p></div>`},
 ()=>`<div class="lbody wide"><div class="ftop"><h3>這個，能給牠吃嗎？</h3><span class="sc3">答對 ${R.fs} / ${R.fn}</span></div><p class="lx">點「可以」或「不行」，翻開看理由。有些人類的日常食物，對牠是毒。</p><div class="fgd">${FD.map((f,i)=>`<div class="fc ${R.fd&&R.fd[i]!=null?'fl '+(R.fd[i]==f[1]?'ok':'no'):''}" data-i="${i}"><div class="ff"><img class="fim" src="${A[FD[i][3]]}" alt=""><b>${f[0]}</b><div><button data-ans="1">可以</button><button data-ans="0">不行</button></div></div><div class="fb"><b>${f[1]?'可以':'不行'}</b><span>${f[2]}</span></div></div>`).join('')}</div><button class="lk" data-lr="f">重新玩一次</button></div>`,
 ()=>{const q=BQ[R.bi],o=R.bo||(R.bo=sh(q[1].map((t,j)=>[t,j])));return `<div class="lart">${LP(23+R.bi,['#CFE0C0','#A9CBA4','#8FBC9A','#7DA8A8'],600,450,8,6)}<img class="${S.b=='柴犬'?'shf':''}" src="${S.b=='柴犬'?A.shF:img}" alt=""><span class="lbub cue">${q[0]}</span></div><div class="lbody"><div class="ftop"><h3>牠在說什麼？</h3><span class="sc3">${R.bi+1} / ${BQ.length}</span></div><p class="lx">看看牠的身體語言，猜猜牠現在的感受。</p><div class="bo">${o.map(([t,j])=>`<button data-bj="${j}" class="${R.bd!=null?(j==q[2]?'ok':j==R.bd?'no':'dim'):''}">${t}</button>`).join('')}</div>${R.bd!=null?`<p class="why">${q[3]}</p><button class="tr2 sm" data-lr="bn">${R.bi<BQ.length-1?'下一題 →':'再玩一次'}</button>`:''}</div>`},
@@ -736,5 +739,4 @@ else if(t.dataset.ma!=null){const c=t.closest('.mc'),i=+c.dataset.i;R.md=R.md||{
 else if(t.dataset.lr=='f'){FD=pg(FDa,8,{1:4,0:4});R.fd={};R.fs=0;R.fn=0;show(1)}else if(t.dataset.lr=='m'){MY=pg(MYa,6,{1:3,0:2});R.md={};R.my=0;R.mn=0;show(4)}});
 show(0)};
 labInit();m.focus();}
-
 cover();
