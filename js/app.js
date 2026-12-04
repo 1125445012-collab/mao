@@ -192,7 +192,15 @@ const RGW=['散步、逛公園','在家陪伴、一起放鬆','一起出遊、�
 /* 小飼主證：上方是會跟著填寫即時更新的證件卡；下面一步一步填（名字、年齡、想一起做的事、想養的狗）。
    承諾不用打勾，改成「按一下蓋上爪印」。欄位 id 不變（rgn、rga、rgw、rgp、rgok），測試用 SKIP 也照常能用。 */
 const RGE={'散步、逛公園':'🌳','在家陪伴、一起放鬆':'🛋️','一起出遊、旅行':'🚗','教牠新把戲':'🎾','拍照、留下紀錄':'📸'};
-const RGL={'散步、逛公園':'散步逛公園','在家陪伴、一起放鬆':'在家放鬆','一起出遊、旅行':'出去旅行','教牠新把戲':'教新把戲','拍照、留下紀錄':'拍照紀錄'};
+/* v100 小飼主證的圖示改成幾何向量插圖（不用 emoji），配色跟網站一致 */
+const RGS=(b,v='0 0 40 40')=>`<svg viewBox="${v}" aria-hidden="true" focusable="false">${b}</svg>`;
+const RGI={'散步、逛公園':RGS('<rect x="6" y="33" width="28" height="3" rx="1.5" fill="#E5CFAF"/><rect x="18" y="21" width="4" height="13" rx="1" fill="#A86B3C"/><circle cx="13" cy="19" r="6.5" fill="#6FA866"/><circle cx="27" cy="19" r="6.5" fill="#6FA866"/><circle cx="20" cy="13.5" r="9" fill="#8DBF7A"/><circle cx="16.5" cy="10.5" r="2.4" fill="#B7DA9F"/>'),
+'在家陪伴、一起放鬆':RGS('<rect x="8" y="11" width="24" height="13" rx="4" fill="#7FB0C8"/><rect x="5" y="20" width="30" height="9" rx="3" fill="#5B93AE"/><rect x="3" y="17" width="7" height="12" rx="3.5" fill="#7FB0C8"/><rect x="30" y="17" width="7" height="12" rx="3.5" fill="#7FB0C8"/><rect x="13" y="14" width="7" height="7" rx="2" fill="#F2C46D" transform="rotate(-12 16.5 17.5)"/><rect x="7" y="29" width="3" height="4" rx="1" fill="#1E3440"/><rect x="30" y="29" width="3" height="4" rx="1" fill="#1E3440"/>'),
+'一起出遊、旅行':RGS('<path d="M10 19.5l4.2-8.5h11.6l4.2 8.5z" fill="#F09A55"/><path d="M13.4 18.5l2.6-5.5h3.2v5.5zM20.8 18.5v-5.5h3.2l2.6 5.5z" fill="#CFE6F0"/><rect x="4" y="18" width="32" height="11" rx="4" fill="#F09A55"/><rect x="32" y="21" width="3" height="2.6" rx="1" fill="#F2C46D"/><rect x="4" y="24" width="32" height="2" fill="#D9772B"/><circle cx="12" cy="29.5" r="4" fill="#1E3440"/><circle cx="12" cy="29.5" r="1.6" fill="#FBE3C8"/><circle cx="28" cy="29.5" r="4" fill="#1E3440"/><circle cx="28" cy="29.5" r="1.6" fill="#FBE3C8"/>'),
+'教牠新把戲':RGS('<circle cx="19" cy="22" r="12" fill="#C9DB5A"/><path d="M10.5 13.5q8 8.5 0 17M27.5 13.5q-8 8.5 0 17" stroke="#FFF9EF" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M33 3.5l1.3 3 3 1.3-3 1.3-1.3 3-1.3-3-3-1.3 3-1.3z" fill="#F09A55"/><circle cx="35.5" cy="15" r="1.4" fill="#F2C46D"/>'),
+'拍照、留下紀錄':RGS('<path d="M13 13l2.6-4.5h8.8L27 13z" fill="#1E3440"/><rect x="4" y="12" width="32" height="21" rx="4" fill="#1E3440"/><rect x="4" y="17" width="32" height="5" fill="#F09A55"/><rect x="28.5" y="13.8" width="4.5" height="2" rx="1" fill="#F2C46D"/><circle cx="20" cy="22.5" r="7.5" fill="#FBE3C8"/><circle cx="20" cy="22.5" r="5" fill="#7FB0C8"/><circle cx="18.2" cy="20.7" r="1.5" fill="#fff"/>')};
+const RGPAW=RGS('<g fill="currentColor"><path d="M20 19.5c5.4 0 10 4.6 10 9.2 0 3.6-3.2 5.3-6 4.7-1.6-.3-2.6-1-4-1s-2.4.7-4 1c-2.8.6-6-1.1-6-4.7 0-4.6 4.6-9.2 10-9.2z"/><ellipse cx="8.5" cy="18" rx="3.6" ry="4.6" transform="rotate(-22 8.5 18)"/><ellipse cx="15.5" cy="10.5" rx="3.8" ry="5"/><ellipse cx="24.5" cy="10.5" rx="3.8" ry="5"/><ellipse cx="31.5" cy="18" rx="3.6" ry="4.6" transform="rotate(22 31.5 18)"/></g>'),
+RGEYE=RGS('<ellipse cx="10" cy="12" rx="7.5" ry="9.5" fill="#fff" stroke="#1E3440" stroke-width="2"/><ellipse cx="28" cy="12" rx="7.5" ry="9.5" fill="#fff" stroke="#1E3440" stroke-width="2"/><circle cx="12" cy="14" r="3.8" fill="#1E3440"/><circle cx="30" cy="14" r="3.8" fill="#1E3440"/><circle cx="13.2" cy="12.6" r="1.1" fill="#fff"/><circle cx="31.2" cy="12.6" r="1.1" fill="#fff"/>','0 0 38 24');const RGL={'散步、逛公園':'散步逛公園','在家陪伴、一起放鬆':'在家放鬆','一起出遊、旅行':'出去旅行','教牠新把戲':'教新把戲','拍照、留下紀錄':'拍照紀錄'};
 function regModal(){if($('.rgm'))return;const o=S.owner||{},m=document.createElement('div');m.className='rgm kid';m.setAttribute('role','dialog');m.setAttribute('aria-modal','true');m.setAttribute('aria-labelledby','rgt');
 const w0=o.w||RGW[0],p0=o.p||'';
 /* 版型（v91「我的第一張小飼主證」）：左 55% 依序填四件事；右 45% 是即時更新的證件（主要視覺）＋約定爪印＋領取按鈕。手機改成直向：標題 → 證件 → 名字、年齡 → 心願 → 犬種 → 約定 → 領取 */
@@ -200,22 +208,22 @@ m.innerHTML=`<form class="rgb kid rgv" novalidate><div class="rgL">
 <header class="rg-hd"><small>OWNER CARD</small><h2 id="rgt">我的第一張小飼主證</h2><p>填好 4 件事，就能領取專屬證件！</p></header>
 <section class="kq rgq q-n"><h3><i>1</i>你叫什麼名字？</h3><input id="rgn" maxlength="10" placeholder="寫下你的名字" autocomplete="off" value="${o.n||RGD.n[0]}"><span class="chp rgc" data-for="rgn"><small>快速選：</small>${RGD.n.map(v=>`<button type="button" data-v="${v}">${v}</button>`).join('')}</span><em></em></section>
 <section class="kq rgq q-a"><h3><i>2</i>你今年幾歲？</h3><span class="chp rgc rga4" data-for="rga">${RGD.a.map(v=>`<button type="button" data-v="${v}">${v} 歲</button>`).join('')}</span><div class="kstep"><small>其他年齡</small><button type="button" data-ag="-1" aria-label="少一歲">−</button><input id="rga" type="number" inputmode="numeric" min="1" max="120" value="${o.a||RGD.a[1]}" aria-label="年齡"><span>歲</span><button type="button" data-ag="1" aria-label="多一歲">＋</button></div><em></em></section>
-<section class="kq rgq q-w"><h3><i>3</i>你最想和狗狗一起做什麼？</h3><div class="ktiles">${RGW.map(x=>`<button type="button" class="ktile${x==w0?' on':''}" data-w="${x}"><i>${RGE[x]}</i><span>${RGL[x]||x}</span></button>`).join('')}</div><input type="hidden" id="rgw" value="${w0}"></section>
+<section class="kq rgq q-w"><h3><i>3</i>你最想和狗狗一起做什麼？</h3><div class="ktiles">${RGW.map(x=>`<button type="button" class="ktile${x==w0?' on':''}" data-w="${x}"><i class="rgic">${RGI[x]}</i><span>${RGL[x]||x}</span></button>`).join('')}</div><input type="hidden" id="rgw" value="${w0}"></section>
 <section class="kq rgq q-p"><h3><i>4</i>心裡想養哪種狗狗？</h3><p class="rgnote">現在還不確定也沒關係，等等還可以認識不同的狗狗。</p><div class="kdogs"><button type="button" class="kdog kq-un${p0?'':' on'}" data-p=""><i class="kq0">？</i><span>還不確定</span></button>${Object.keys(B).map(k=>`<button type="button" class="kdog${p0==k?' on':''}" data-p="${k}"><img src="${A['ic_'+B[k].k]}" alt=""><span>${k}</span></button>`).join('')}</div><input type="hidden" id="rgp" value="${p0}"></section>
 <button type="button" class="rgh">← 回首頁</button></div>
 <aside class="rgR">
-<p class="rgtip">👀 證件預覽・會跟著你填的內容改變</p>
+<p class="rgtip"><i class="rgeye">${RGEYE}</i>證件預覽・會跟著你填的內容改變</p>
 <div class="ocard" aria-hidden="true"><i class="oc-geo g1"></i><i class="oc-geo g2"></i>
 <div class="oc-hd"><img src="${A.logo}" alt=""><span><small>OWNER CARD</small><b>小飼主證</b></span></div>
 <div class="oc-bd"><div class="oc-ph"><i class="kc-av">${OWI}</i></div>
 <dl class="oc-dl"><div class="oc-nm"><dt>姓名</dt><dd id="kcN"></dd></div><div><dt>年齡</dt><dd id="kcA"></dd></div><div><dt>心願</dt><dd id="kcW"></dd></div><div><dt>想養</dt><dd class="oc-dog"><i id="kcP"></i><span id="kcPn"></span></dd></div></dl></div>
 <div class="oc-ft"><span>毛²評估所・見習小飼主</span><span>NO. 30-DAY</span></div>
-<div class="kc-stamp${o.ok?' on':''}" id="kcS"><span>🐾</span><small>約定完成</small></div></div>
-<section class="kpl"><h3>成為小飼主的約定</h3><p>我願意先學習如何照顧狗狗，遇到不懂的事情會請家人幫忙，也會努力成為負責任的小飼主！</p><input type="checkbox" id="rgok" hidden${o.ok?' checked':''}><button type="button" class="kpaw${o.ok?' on':''}" aria-pressed="${!!o.ok}"><i>🐾</i><span>${o.ok?'約定完成！':'按一下，蓋上我的爪印'}</span></button><em class="rge" id="rge"></em></section>
+<div class="kc-stamp${o.ok?' on':''}" id="kcS"><span>${RGPAW}</span><small>約定完成</small></div></div>
+<section class="kpl"><h3>成為小飼主的約定</h3><p>我願意先學習如何照顧狗狗，遇到不懂的事情會請家人幫忙，也會努力成為負責任的小飼主！</p><input type="checkbox" id="rgok" hidden${o.ok?' checked':''}><button type="button" class="kpaw${o.ok?' on':''}" aria-pressed="${!!o.ok}"><i>${RGPAW}</i><span>${o.ok?'約定完成！':'按一下，蓋上我的爪印'}</span></button><em class="rge" id="rge"></em></section>
 <button type="submit" class="rgo">領取我的小飼主證 →</button></aside></form>`;
 const f=$('form',m),err=(id,t)=>{const el=id=='rgok'?$('#rge',m):$('#'+id,m).closest('.kq').querySelector('em');el.textContent=t||'';if(id!='rgok')$('#'+id,m).classList.toggle('bad',!!t)};
 /* 證件卡即時更新 */
-const card=()=>{const n=$('#rgn',m).value.trim(),a=$('#rga',m).value.trim(),w=$('#rgw',m).value,p=$('#rgp',m).value;$('#kcN',m).textContent=n||'你的名字';$('#kcA',m).textContent=a?a+' 歲':'？ 歲';$('#kcW',m).textContent=(RGE[w]||'')+' '+(RGL[w]||w);$('#kcP',m).innerHTML=p?`<img src="${A['ic_'+B[p].k]}" alt="">`:'<b>？</b>';$('#kcPn',m).textContent=p||'還不確定'};
+const card=()=>{const n=$('#rgn',m).value.trim(),a=$('#rga',m).value.trim(),w=$('#rgw',m).value,p=$('#rgp',m).value;$('#kcN',m).textContent=n||'你的名字';$('#kcA',m).textContent=a?a+' 歲':'？ 歲';$('#kcW',m).innerHTML=`<i class="oc-wi">${RGI[w]||''}</i>${RGL[w]||w}`;$('#kcP',m).innerHTML=p?`<img src="${A['ic_'+B[p].k]}" alt="">`:'<b>？</b>';$('#kcPn',m).textContent=p||'還不確定'};
 const pledge=on=>{$('#rgok',m).checked=on;const b=$('.kpaw',m);b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);$('span',b).textContent=on?'約定完成！':'按一下，蓋上我的爪印';$('#kcS',m).classList.toggle('on',on);if(on){err('rgok','');const r=b.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2)}};
 /* 領取後：先顯示完成畫面（完整證件＋恭喜），按「開始」才照原本流程：第一次打開遊玩說明、進入評估 setup() */
 const go=first=>{if(m._d){m._d.remove();m._d=null}if(first&&window.guideOpen)setTimeout(()=>{if(!$('.gd-m'))guideOpen()},RM?0:450);if(S.step<4){S.b=best();setup()}m.classList.add('out');setTimeout(()=>m.remove(),RM?0:300)};
@@ -276,7 +284,7 @@ const rank=()=>Object.keys(B).sort((a,b)=>fit(b).pct-fit(a).pct),best=()=>rank()
 function ready(pf=S.pf){const v=[['空間',{small:3,elevator:5,house:8,yard:10}[pf.home]||5],['家庭',{1:3,2:5,3:8,5:9}[pf.members]||5],['時間',{1:2,2:4,3:7,4:9}[pf.athome]||5],['假日',{low:8,high:4}[pf.outing]||5],['預算',{1:3,2:5,3:8,4:10}[pf.budget]||5]];return {v,pct:Math.round(v.reduce((a,x)=>a+x[1],0)/(v.length*10)*100)}}
 const mp=()=>`<span class="mp">目前最合拍<b>${S.b} ${fit(S.b).pct}%</b></span>`;
 /* 配對：主卡公園邀玩／客廳站立；小卡站立；背面與取名坐下 */
-/* v98 配對階段的狗狗都用側面插圖（assets/dogs/*-side.svg；馬爾濟斯沒有 SVG，用原本的 webp） */
+/* v98 配對階段的狗狗都用側面插圖（assets/dogs/*-side.svg） */
 const mdog=(b,p,cls,w)=>`src="${A[b.k]}" class="${cls} sdg sdg-${w}"`;
 function mtop(){const k=S.b,b=B[k],f=fit(k),r=ready(),no=Object.keys(B).indexOf(k)+1,park=b.e>=4,C=2*Math.PI*42,
 chips=[['小型','中型','大型'][SZ(b)-1],'運動 '+['低','低','中','高','高'][b.e-1],'陪伴 '+(b.a<=2?'高':b.a==3?'中':'低'),'掉毛 '+(b.s<=2?'低':b.s==3?'中':'高'),'壽命 '+LS[k]+' 歲'],
