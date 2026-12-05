@@ -327,7 +327,14 @@ function nameModal(){if($('.nmd'))return;const k=S.b,b=B[k],m=document.createEle
 m.innerHTML=`<div class="nmb n2"><button class="nx" data-a="nmx" aria-label="關閉">×</button><div class="nmp${SVP[b.k]&&SVB.includes(SVP[b.k].face)?' bust':''}" style="--c:${b.ac};background-image:url(${A.home})"><img ${mdog(b,'sit','','face')} alt="${k}"><span class="ntag" aria-hidden="true"><i>🐾</i><b id="ntg">${S.name||'？'}</b></span></div><div class="nmf"><small>NAME · IT</small><h2>幫牠取個名字吧！</h2><p>${k}・和你的契合度 ${fit(k).pct}%</p><div class="nmrow"><input class="nm2" id="nm2" maxlength="8" placeholder="寫下名字" value="${S.name}" autocomplete="off"><button class="ndice" type="button" data-a="nmdice" aria-label="隨機想一個名字">🎲</button></div><p class="nmn">💛 牠會陪你 ${LS[k]||'10–15'} 年，要好好照顧牠喔！</p><button class="go" data-a="nmgo">帶牠回家，開始 30 天 →</button></div></div>`;
 m.addEventListener('click',e=>{if(e.target===m)m.remove()});app.append(m);const i=$('#nm2'),tg=()=>{$('#ntg').textContent=i.value.trim()||'？';$$('.nmf .chp button').forEach(x=>x.classList.toggle('on',x.dataset.v==i.value.trim()))};tg();i.addEventListener('input',tg);i.addEventListener('keydown',e=>{if(e.key=='Enter'){S.name=i.value.trim()||'小白';play()}else if(e.key=='Escape')m.remove()});setTimeout(()=>i.focus(),250);burst(innerWidth/2,innerHeight/2)}
 /* 取名用的名字庫：前 6 個當選項，骰子從全部裡面隨機挑 */
-const NMS=['小白','麻糬','黑糖','棉花','豆花','可樂','布丁','湯圓','奶茶','饅頭','芝麻','小虎','阿福','米果','小熊','餅乾'];
+/* v105 名字庫擴充：自然天氣、個性聲音、可愛疊字、英文名、物品、少量食物，骰子從全部裡面隨機挑 */
+const NMS=[
+/* 自然與天氣 */'小雲','星星','月亮','彩虹','晴天','小雨','微風','雪球','小樹','森林','海浪','石頭','小葉','花花','露露','極光',
+/* 個性與聲音 */'樂樂','皮皮','跳跳','歡歡','乖乖','嘟嘟','咚咚','噗噗','阿勇','小勇','阿樂','小旺','旺財','福氣','元氣','小乖',
+/* 可愛疊字 */'毛毛','球球','妞妞','寶寶','圓圓','點點','QQ','朵朵','多多','米米','可可','豆豆',
+/* 英文名 */'Lucky','Coco','Max','Lucy','Bella','Teddy','Happy','Sunny','Momo','Kiki','Leo','Toby','Milo','Luna',
+/* 物品與想像 */'鈕扣','鈴鐺','小書','毛球','小船','風箏','口哨','小星','燈塔','阿波羅',
+/* 食物（少量） */'麻糬','布丁','豆花','湯圓','黑糖','芝麻'];
 function stopAll(){$$('.knm').forEach(x=>x.remove());clearInterval(S.iv);clearTimeout(S.at);clearInterval(S.rv);clearTimeout(S.pt);S.pop=0;S.pend=0}
 function init(){const p=S.pf,sm=({1:50,2:60,3:75,4:88}[p.athome]||60)-({low:0,high:12}[p.outing]||0),u={1:12,2:40,3:60,5:72}[p.members]||40;
 buildSeq();Object.assign(S,{pi:0,day:1,happy:70,health:90,trust:35,stress:10,time:sm,family:Math.max(5,u),money:30000,spent:0,bor:0,flags:[],hist:[],ab:{},sud:0,sudT:0,sp:1,sdDays:plan(),sdDone:[],pop:0,pend:0,ps:null,learn:{},qz:{}});lsave();clearInterval(S.iv);clearTimeout(S.at);clearTimeout(S.pt);clearInterval(S.rv);root.style.setProperty('--t',1)}

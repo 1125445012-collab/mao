@@ -8,10 +8,12 @@
     q: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9.4 9.3a2.7 2.7 0 1 1 3.8 2.5c-.8.4-1.2.9-1.2 1.8v.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="17" r="1.25" fill="currentColor"/></svg>'
   };
   /* 流程六站，跟上方導覽列一致；每站配一張小插圖 */
-  const FLOW = [['01', '評估', '回答 5 個問題', 'cgB'], ['02', '配對', '找到適合的狗狗，幫牠取名', 'ic_shiba'], ['03', '一生', '陪牠過 30 天', 'cvCal'], ['04', '回憶錄', '看看你們的回憶', 'golden_play'], ['05', '模擬評估表', '看看你照顧得怎麼樣', 'cvDog'], ['06', '必修課', '學會養狗要知道的事', 'cvBag']];
+  const FLOW = [['01', '評估', '領小飼主證，回答 5 個問題', 'cgB'], ['02', '配對', '認識最合拍的狗狗，幫牠取名', 'ic_shiba'], ['03', '一生', '陪牠過 30 天', 'cvCal'], ['04', '回憶錄', '看看你們的回憶', 'golden_play'], ['05', '模擬評估表', '看看你照顧得怎麼樣', 'cvDog'], ['06', '必修課', '學會養狗要知道的事', 'cvBag']];
   const STAT = [['#7C9A68', '健康', '身體好不好。吃飯、運動、看醫生都會影響。', 'cvBowl'], ['#DE7228', '心情', '開不開心。常陪牠玩，牠就會很開心。', 'golden_play'], ['#E49BB9', '羈絆', '有多信任你。用心照顧，羈絆會越來越多。', 'cgH']];
   /* 第 7、14、21、28 天的親子任務（同 js/family.js） */
-  const FAM = [['07', '誰來照顧牠？', 'cvHouse'], ['14', '養狗要花多少錢？', 'cvBag'], ['21', '狗狗生病怎麼辦？', 'cgA'], ['28', '以後的生活會怎麼變？', 'cvCal']];
+  const FAM = [['07', '家庭照顧分工', 'cvHouse'], ['14', '養狗需要多少錢？', 'cvBag'], ['21', '如果狗狗生病了', 'cgA'], ['28', '未來生活的改變', 'cvCal']];
+  /* v105 四種狗狗類型（同 js/data.js 的 D.C4）：每種類型的 30 天任務和場景都不一樣 */
+  const TYPE = [['活動與運動需求型', '散步、聞一聞、動腦遊戲', ['ic_husky', 'ic_golden'], '哈士奇・黃金獵犬'], ['行為訓練與生活規律型', '練習規矩、規律的生活', ['ic_shiba', 'ic_corgi'], '柴犬・柯基犬'], ['毛髮與日常清潔型', '梳毛、洗澡、照顧皮膚', ['ic_poodle', 'ic_maltese'], '貴賓犬・馬爾濟斯'], ['個別觀察與日常照護型', '吃飯、健康、每天記錄', ['ic_pom', 'ic_mutt'], '博美犬・米克斯']];
   /* 一張插圖＋文字的卡片；rev 讓插圖換到右邊，版面有變化 */
   const card = (n, title, pic, body, rev) => `<section class="gd-c gd-pg${rev ? ' rev' : ''}"><div class="gd-pic" aria-hidden="true">${pic}</div><div class="gd-tx"><span class="gd-n">${n}</span><h3>${title}</h3>${body}</div></section>`;
 
@@ -20,44 +22,49 @@
 <p class="gd-lead">一頁一件事，按「下一頁」看完就能開始玩！</p>
 <div class="gd-book"><div class="gd-pages">
 ${card('01', '為什麼要玩 30 天？',
-    `<div class="gd-p1"><img class="a" src="${img('cvCal')}" alt=""><img class="b" src="${img('golden_sit')}" alt=""></div><ol class="gd-age"><li>幼年</li><li>青年</li><li>中年</li><li>老年</li></ol>`,
+    `<div class="gd-p1"><img class="a" src="${img('cvCal')}" alt=""><img class="b" src="${img('golden_sit')}" alt=""></div><ol class="gd-age"><li>幼犬</li><li>青年</li><li>成犬</li><li>高齡</li></ol>`,
     `<p>養一隻狗，要照顧牠<b>十幾年</b>。</p>
 <p>這裡把狗狗的一生變成 <b>30 天</b>，你會陪牠從小狗長成老狗。</p>
 <p>先玩一次，看看自己準備好了沒有！</p>`)}
 
 <section class="gd-c gd-pg gd-fl"><div class="gd-tx"><span class="gd-n">02</span><h3>一共有 6 個步驟</h3></div>
-<ol class="gd-flow">${FLOW.map(([n, t, d, k]) => `<li><i class="gd-fi"><img src="${img(k)}" alt=""></i><b>${n}</b><strong>${t}</strong><span>${d}</span></li>`).join('')}</ol></section>
+<ol class="gd-flow">${FLOW.map(([n, t, d, k]) => `<li><i class="gd-fi"><img src="${img(k)}" alt=""></i><b>${n}</b><strong>${t}</strong><span>${d}</span></li>`).join('')}</ol>
+<p class="gd-note">開始評估前，先填好<b>「我的第一張小飼主證」</b>：名字、年齡、想一起做的事、想養的狗。</p></section>
 
-${card('03', '每天怎麼玩？',
-    `<div class="gd-leaf"><small>DAY 01 · 餵食</small><b>第一頓晚餐</b><i class="gd-op on"><em>A</em>把碗放在安靜的角落</i><i class="gd-op"><em>B</em>坐在旁邊陪牠吃</i><i class="gd-op"><em>C</em>先給一點零食</i></div><img class="gd-p2" src="${img('cvBowl')}" alt="">`,
+<section class="gd-c gd-pg gd-fm gd-ty"><div class="gd-tx"><span class="gd-n">03</span><h3>四種狗狗，四種 30 天</h3><p>每隻狗狗都屬於一種類型，<b>每天的任務和場景</b>會跟著不一樣：</p></div>
+<ol class="gd-fam">${TYPE.map(([t, d, ks, dogs]) => `<li><i>${ks.map(k => `<img src="${img(k)}" alt="">`).join('')}</i><span>${t}</span><em>${dogs}</em><b>${d}</b></li>`).join('')}</ol>
+<p class="gd-note">換一隻狗狗再玩一次，就會遇到不一樣的事喔！</p></section>
+
+${card('04', '每天怎麼玩？',
+    `<div class="gd-leaf"><small>DAY 01 · 幼犬期</small><b>新家第一天</b><i class="gd-op on"><em>A</em>在安靜角落放好睡墊</i><i class="gd-op"><em>B</em>每天換地方給牠睡</i><i class="gd-op"><em>C</em>一直抱著牠不放</i></div><img class="gd-p2" src="${img('cvBed')}" alt="">`,
     `<ul class="gd-list"><li><b>1</b><span>讀一讀，<strong>今天發生了什麼事</strong>。</span></li>
 <li><b>2</b><span>看<strong>🎯 今天的任務</strong>，從 <strong>A、B、C</strong> 選一個。</span></li>
-<li><b>3</b><span>看看狗狗的反應，過一下就會<strong>翻到下一天</strong>。</span></li></ul>
-<p class="gd-note">沒有題目的日子會自己翻頁，可以用上方的 ⏸、1×、2×、4× 暫停或加快。</p>`, 1)}
+<li><b>3</b><span>畫面角落會跳出<strong>💡 小知識</strong>，看完就會<strong>翻到下一天</strong>。</span></li></ul>
+<p class="gd-note">可以用上方的 ⏸、1×、2×、4× 暫停或加快翻頁。</p>`, 1)}
 
-${card('04', '選完看看狗狗的變化',
-    `<div class="gd-kn"><span class="gd-kv">選好了！</span><ol><li>❤️ 健康 +3</li><li>😊 心情 +4</li><li>🤝 羈絆 +2</li></ol><i>自動翻到下一天 →</i></div>`,
-    `<p>選完後，<b>健康、心情、羈絆</b>的數字會跟著變，狗狗的表情也會不一樣。</p>
-<p class="gd-note">選錯也沒關係！最後的評估表會告訴你哪裡可以做得更好。</p>`)}
+${card('05', '選完看看狗狗的變化',
+    `<div class="gd-kn"><span class="gd-kv">🌟 做得很好！</span><ol><li>❤️ 健康 +4</li><li>😊 心情 +4</li><li>🤝 羈絆 +2</li></ol><i>自動翻到下一天 →</i></div>`,
+    `<p>選完後，<b>健康、心情、羈絆</b>的數字會跟著變，狗狗的樣子也會不一樣。</p>
+<p class="gd-note">選錯也沒關係！小知識會告訴你為什麼，最後的評估表也會告訴你哪裡可以做得更好。</p>`)}
 
-<section class="gd-c gd-pg gd-st"><div class="gd-tx"><span class="gd-n">05</span><h3>健康、心情、羈絆是什麼？</h3></div>
+<section class="gd-c gd-pg gd-st"><div class="gd-tx"><span class="gd-n">06</span><h3>健康、心情、羈絆是什麼？</h3></div>
 <div class="gd-stat">${STAT.map(([c, t, d, k]) => `<div style="--c:${c}"><i class="gd-si"><img src="${img(k)}" alt=""></i><b>${t}</b><span class="gd-bar"><i></i></span><p>${d}</p></div>`).join('')}</div>
-<p class="gd-note">數字掉到 40 以下，狗狗會沒精神喔。</p></section>
+<p class="gd-note">數字掉到 40 以下，狗狗會沒精神喔。左邊的<b>「累計花費」</b>會記下你一共花了多少錢。</p></section>
 
-${card('06', '選擇會影響後面嗎？',
+${card('07', '選擇會影響後面嗎？',
     `<div class="gd-vs"><figure><img src="${img('golden_play')}" alt=""><figcaption class="up">用心照顧<em>數字一起變高 ↑</em></figcaption></figure><figure><img src="${img('golden_sad')}" alt=""><figcaption class="dn">一直「先放著」<em>牠會越來越不開心 ↓</em></figcaption></figure></div>`,
     `<p><b>會！</b>每次的選擇都會一直累積到最後。</p>
 <p>選項下面會寫要<b>「花時間」</b>、<b>「花基金」</b>，還是<b>「先放著」</b>。想一想，哪個對狗狗最好？</p>`, 1)}
 
-<section class="gd-c gd-pg gd-fm"><div class="gd-tx"><span class="gd-n">07</span><h3>和家人一起完成任務</h3><p>點左邊的<b>「親子任務」</b>按鈕，和家人聊一聊：</p></div>
+<section class="gd-c gd-pg gd-fm"><div class="gd-tx"><span class="gd-n">08</span><h3>和家人一起完成任務</h3><p>每到這幾天，點左邊的<b>「親子任務」</b>按鈕，和家人聊一聊：</p></div>
 <ol class="gd-fam">${FAM.map(([d, t, k]) => `<li><i><img src="${img(k)}" alt=""></i><b>DAY ${d}</b><span>${t}</span></li>`).join('')}</ol>
-<p class="gd-note">① 拿問題問家人　② 點選「聊得怎麼樣」　③ 記下結果（可以不寫）</p></section>
+<p class="gd-note">① 拿問題問家人　② 點選「聊得怎麼樣」　③ 記下結果（可以不寫）。還沒聊的可以先保留，之後再回來。</p></section>
 
-${card('08', '最後會得到什麼？',
+${card('09', '最後會得到什麼？',
     `<div class="gd-out"><div class="o1"><span><img src="${img('golden_sleep')}" alt=""></span><b>回憶錄</b></div><div class="o2"><i>78<small>%</small></i><b>模擬評估表</b><s></s><s></s></div><div class="o3"><i></i><b>成果小卡</b></div></div>`,
     `<p>第 30 天，你會和狗狗<b>好好說再見</b>。之後可以看到：</p>
 <ul class="gd-dots"><li><b>回憶錄</b>：你們一起經歷的事</li><li><b>模擬評估表</b>：點開「五個學習面向」，看學會了什麼</li><li><b>成果小卡</b>：用手機掃 QR 碼帶回家</li></ul>
-<p class="gd-note">評估表不是考試，是幫你知道還可以學什麼。學習紀錄會存在這台裝置。</p>`)}
+<p class="gd-note">評估表不是考試，是幫你知道還可以學什麼。右上角的<b>「成就收藏」</b>可以看看你解鎖了哪些成就。</p>`)}
 
 </div></div>
 <nav class="gd-nav" aria-label="翻頁"><button class="gd-pv" type="button" aria-label="上一頁">‹ 上一頁</button><span class="gd-dots2"></span><button class="gd-nx" type="button" aria-label="下一頁">下一頁 ›</button><button class="tr2 gd-go" type="button">我知道了，開始吧 →</button></nav></div>`;
