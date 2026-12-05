@@ -53,9 +53,11 @@ const TX={3:['第一個夜晚','陪伴','alone','半夜，{n}在窗邊的墊子�
    柴犬：shZ 趴睡、shP 趴著抬頭、shL 牽繩、shE 抓臉、shA 警覺、shS 低落　柯基：cgL 趴睡、cgS 坐著、cgW 奔跑、cgA 警覺、cgB 想一想（燈泡）、cgH 開心 */
 const SVP={
 shiba:{q:{r_dinner:'shS',r_safezone:'shA',e_noeat:'shS',r_potty:'shA',r_alone:'shS',e_pee:'shP',r_family:'shP',r_activity:'shP',r_social:'shL',e_chew:'shP',r_groom:'shE',r_overtime:'shL',r_longplan:'shS',r_shop:'shP',e_itch:'shE',r_checkup:'shA',r_appetite:'shS',r_pace:'shL',e_abnormal:'shZ',r_budget:'shP',e_medical:'shS',r_final:'shP',e_outing:'shS',e_supply:'shA'},t:{0:'shZ',4:'shL',5:'shZ',6:'shZ',7:'shZ'},d:'shP',z:'shZ',low:'shS',quiz:['shP','shE','shP','shL','shA','shP'],main:'shP',card:'shP',face:'shE'},
-corgi:{q:{r_alone:'cgL',e_outing:'cgL',r_longplan:'cgB',e_abnormal:'cgL',r_appetite:'cgL',e_medical:'cgL',r_safezone:'cgA',r_potty:'cgA',r_checkup:'cgA',e_supply:'cgA',r_activity:'cgW',r_social:'cgW',r_pace:'cgW',e_chew:'cgW',r_budget:'cgB',r_shop:'cgB',r_final:'cgB',r_family:'cgH',r_groom:'cgH'},t:{0:'cgL',4:'cgW',5:'cgL',6:'cgL',7:'cgL'},d:'cgS',z:'cgL',low:'cgL',quiz:['cgS','cgB','cgS','cgW','cgA','cgB'],main:'cgS',card:'cgS',face:'cgH'}},
+corgi:{q:{r_alone:'cgL',e_outing:'cgL',r_longplan:'cgB',e_abnormal:'cgL',r_appetite:'cgL',e_medical:'cgL',r_safezone:'cgA',r_potty:'cgA',r_checkup:'cgA',e_supply:'cgA',r_activity:'cgW',r_social:'cgW',r_pace:'cgW',e_chew:'cgW',r_budget:'cgB',r_shop:'cgB',r_final:'cgB',r_family:'cgH',r_groom:'cgH'},t:{0:'cgL',4:'cgW',5:'cgL',6:'cgL',7:'cgL'},d:'cgS',z:'cgL',low:'cgL',quiz:['cgS','cgB','cgS','cgW','cgA','cgB'],main:'cgS',card:'cgS',face:'cgH'},
+/* v102 博美：pmW 側面站、pmS 坐、pmP 玩球、pmZ 睡床、pmH 握手（和家人互動）、pmA 生氣（心情或健康太低） */
+pom:{q:{r_dinner:'pmA',r_safezone:'pmW',e_noeat:'pmA',r_potty:'pmW',r_alone:'pmA',e_pee:'pmS',r_family:'pmH',r_activity:'pmP',r_social:'pmA',e_chew:'pmP',r_groom:'pmS',r_overtime:'pmS',r_longplan:'pmA',r_shop:'pmW',e_itch:'pmA',r_checkup:'pmS',r_appetite:'pmA',r_pace:'pmS',e_abnormal:'pmZ',r_budget:'pmS',e_medical:'pmA',r_final:'pmS',e_outing:'pmA',e_supply:'pmS'},t:{0:'pmZ',4:'pmW',5:'pmZ',6:'pmZ',7:'pmZ'},d:'pmS',z:'pmZ',low:'pmA',quiz:['pmW','pmS','pmW','pmP','pmS','pmH'],main:'pmW',card:'pmW',face:'pmS'}},
 /* SVG 在「一生」的高度（%）、半身圖（底邊貼齊畫面下緣）、原圖朝左要翻成朝右的 */
-SVH={shZ:22,shP:38,shL:57,shE:54,shA:54,shS:54,cgL:25,cgS:48,cgW:34,cgA:52,cgB:50,cgH:52},SVB=['shL','shE','shA','shS','cgA','cgB','cgH'],SVF=['shZ','shA','shS','cgL','cgS','cgW','cgA','cgB'];
+SVH={shZ:22,shP:38,shL:57,shE:54,shA:54,shS:54,cgL:25,cgS:48,cgW:34,cgA:52,cgB:50,cgH:52,pmW:46,pmS:50,pmP:42,pmZ:28,pmH:44,pmA:54},SVB=['shL','shE','shA','shS','cgA','cgB','cgH','pmA'],SVF=['shZ','shA','shS','cgL','cgS','cgW','cgA','cgB','pmW','pmS','pmP','pmZ','pmH','pmA'];
 /* 其他六種狗：NPH 各姿態原圖高度（決定大小比例）、NPQ 題目→姿態、NPT 純文字頁→姿態 */
 const NPH={mutt:{sleep:182,play:414,sad:396,stand:459,sit:463},golden:{sleep:194,play:394,sad:389,stand:444,sit:458},maltese:{sleep:202,play:393,sad:377,stand:407,sit:395},poodle:{sleep:216,play:374,sad:372,stand:449,sit:454},pom:{sleep:267,play:398,sad:394,stand:436,sit:445},husky:{sleep:231,play:391,sad:345,stand:420,sit:422,walk:345}},
 /* 個別犬種多出來的姿態：哈士奇的 walk 散步（跟柴犬牽繩圖用在同樣的題目） */
@@ -69,8 +71,10 @@ const SCN={r_dinner:'dine',e_noeat:'dine',r_appetite:'dine',r_shop:'dine',r_groo
 const EV=id=>D.q.find(x=>x.id==id);
 /* v96 四種照顧類型：每種狗對應一套 30 天日曆（js/data.js 的 D.C4）。場景、狗狗動作跟著每一天的內容 */
 const C4K=b=>{const C=D.C4||{};return Object.keys(C).find(k=>C[k].dogs.includes(b))};
-if(D.C4){const PM={s:'stand',i:'sit',p:'play',z:'sleep',w:'stand'},SV={shiba:{s:'shA',i:'shS',p:'shP',z:'shZ',w:'shL'},corgi:{s:'cgA',i:'cgS',p:'cgW',z:'cgL',w:'cgW'}};
-Object.assign(SCN,D.C4S);Object.entries(D.C4P).forEach(([id,p])=>{NPQ[id]=PM[p];if(p=='w')NPX.husky.q[id]='walk';Object.keys(SV).forEach(k=>{if(SVP[k])SVP[k].q[id]=SV[k][p]})})}
+if(D.C4){const PM={s:'stand',i:'sit',p:'play',z:'sleep',w:'stand'},SV={shiba:{s:'shA',i:'shS',p:'shP',z:'shZ',w:'shL'},corgi:{s:'cgA',i:'cgS',p:'cgW',z:'cgL',w:'cgW'},pom:{s:'pmW',i:'pmS',p:'pmP',z:'pmZ',w:'pmW'}};
+Object.assign(SCN,D.C4S);Object.entries(D.C4P).forEach(([id,p])=>{NPQ[id]=PM[p];if(p=='w')NPX.husky.q[id]='walk';Object.keys(SV).forEach(k=>{if(SVP[k])SVP[k].q[id]=SV[k][p]})});
+/* 博美：新家第一天、家人分工、身體觀察、最後的約定這幾天用握手圖 */
+['o01','o07','o18','o30'].forEach(id=>{if(SVP.pom.q[id])SVP.pom.q[id]='pmH'})}
 let SEQ=[];
 function shuf(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a}
 /* 學習脈絡：PRE 列出「要先學過哪幾件事，才會遇到這件事」。同一階段內仍隨機排序，但一定先教觀念、再出現問題。
