@@ -352,11 +352,12 @@ days:[
 ['我會一直關心你','{n}安靜地待在家人身邊，家人知道照顧牠需要持續觀察和陪伴。','寫下一份未來的日常照護約定。','居家休息區','z','寫下照護約定，繼續陪伴觀察','{n}安心地靠著你。','心裡記得就好','約定有時會忘記。','覺得已經照顧夠了','{n}的需要慢慢被忽略。','照顧狗狗要一直觀察、一直陪伴。','D',4,0]]}};
 /* 把四種日曆變成一般的事件（加在 D.q 後面，原本 22 題的編號不變，成果小卡的 QR 碼照常能用） */
 (function(){/* v101 行為訓練型的「訓練互動區」用日常訓練區；活動運動型的「居家遊戲區」用室內活動遊戲區 */
-const SN=(b,k)=>k=='TRAINING'&&/訓練/.test(b)?'train':k=='ACTIVE'&&b=='居家遊戲區'?'iplay':/醫院/.test(b)?'clinic':/浴室|美容|梳毛|清潔區|清潔用品/.test(b)?'bath':/遊戲/.test(b)?'play':/飲食/.test(b)?'dine':/公園|步道|戶外/.test(b)?'park':'home';
+/* v104 行為訓練型在門口發生的任務（第 5 天門鈴、第 17 天出門前等待、第 19 天客人來訪）用居家玄關 */
+const SN=(b,k,d)=>k=='TRAINING'&&(b=='居家玄關'||d==5||d==19)?'entry':k=='TRAINING'&&/訓練/.test(b)?'train':k=='ACTIVE'&&b=='居家遊戲區'?'iplay':/醫院/.test(b)?'clinic':/浴室|美容|梳毛|清潔區|清潔用品/.test(b)?'bath':/遊戲/.test(b)?'play':/飲食/.test(b)?'dine':/公園|步道|戶外/.test(b)?'park':'home';
 D.k=D.k||{};D.C4S={};D.C4P={};
 Object.entries(D.C4).forEach(([key,c])=>{c.ids=[];c.days.forEach((x,i)=>{const d=i+1,id=key.slice(0,1).toLowerCase()+String(d).padStart(2,'0'),[t,s,task,bg,po,b,br,m,mr,w,wr,tip,ab,ar,ls]=x,si=d<=8?0:d<=15?1:d<=22?2:3;
-D.q.push({id,title:t,icon:({clinic:'🏥',bath:'🛁',play:'🎾',dine:'🍚',park:'🌳',home:'🏠',train:'🎯',iplay:'🎾'})[SN(bg,key)],topic:c.st[si][0]+'・'+bg,scene:s,task,bg,kind:'routine',options:[
+D.q.push({id,title:t,icon:({clinic:'🏥',bath:'🛁',play:'🎾',dine:'🍚',park:'🌳',home:'🏠',train:'🎯',iplay:'🎾',entry:'🚪'})[SN(bg,key,d)],topic:c.st[si][0]+'・'+bg,scene:s,task,bg,kind:'routine',options:[
 {label:b,result:br,uses:['time'],fx:{health:4,happy:4,stress:-2},ability:ab},
 {label:m,result:mr,uses:[],fx:{health:1,happy:1}},
 {label:w,result:wr,uses:['delay'],fx:{health:-3,happy:-4,stress:3}}]});
-D.k[id]={why:tip,key:tip,rule:tip,next:b,bad:[mr,wr],c:ls,a:ar,ch:''};D.C4S[id]=SN(bg,key);D.C4P[id]=po;c.ids.push(id)})})})();
+D.k[id]={why:tip,key:tip,rule:tip,next:b,bad:[mr,wr],c:ls,a:ar,ch:''};D.C4S[id]=SN(bg,key,d);D.C4P[id]=po;c.ids.push(id)})})})();
