@@ -64,7 +64,7 @@ const NPH={mutt:{sleep:182,play:414,sad:396,stand:459,sit:463},golden:{sleep:194
 NPX={husky:{q:{r_social:'walk',r_overtime:'walk',r_pace:'walk'},t:{4:'walk'}}},
 NPQ={r_dinner:'sad',r_safezone:'stand',e_noeat:'sad',r_potty:'stand',r_alone:'sad',e_pee:'sit',r_family:'sit',r_activity:'play',r_social:'sad',e_chew:'play',r_groom:'sit',r_overtime:'sit',r_longplan:'sad',r_shop:'stand',e_itch:'sad',r_checkup:'sit',r_appetite:'sad',r_pace:'sit',e_abnormal:'sleep',r_budget:'sit',e_medical:'sad',r_final:'sit',e_outing:'sad',e_supply:'sit'},
 NPT={0:'sleep',1:'sit',2:'stand',3:'sit',4:'stand',5:'sleep',6:'sleep',7:'sleep'},
-npose=(it,sn)=>{const k=B[S.b].k,v=SVP[k];if(v)return it.t=='f'?v.z:it.t=='t'?v.t[it.i]||v.d:v.q[it.id]||v.d;const x=NPX[k]||{q:{},t:{}};return k+'_'+(it.t=='f'?'sleep':it.t=='t'?x.t[it.i]||NPT[it.i]||'stand':x.q[it.id]||NPQ[it.id]||(sn=='park'||sn=='play'?'play':'stand'))},
+npose=(it,sn)=>{const k=B[S.b].k,v=SVP[k],T=it.t=='t'&&!it.id;if(v)return it.t=='f'?v.z:T?v.t[it.i]||v.d:v.q[it.id]||v.d;const x=NPX[k]||{q:{},t:{}};return k+'_'+(it.t=='f'?'sleep':T?x.t[it.i]||NPT[it.i]||'stand':x.q[it.id]||NPQ[it.id]||(sn=='park'||sn=='play'?'play':'stand'))},
 npLow=np=>{const k=B[S.b].k,v=SVP[k];return v?(np==v.z?np:v.low):np.endsWith('_sleep')?np:k+'_sad'},
 nph=(key,base)=>{if(SVH[key])return (base*SVH[key]/46).toFixed(1)+'%';const [k,p]=key.split('_');return (base*NPH[k][p]/NPH[k].stand).toFixed(1)+'%'};
 const SCN={r_dinner:'dine',e_noeat:'dine',r_appetite:'dine',r_shop:'dine',r_groom:'bath',r_activity:'play',r_social:'park',r_pace:'park',r_overtime:'park',r_final:'park',e_itch:'clinic',r_checkup:'clinic',e_abnormal:'clinic',e_medical:'clinic'};
@@ -82,14 +82,14 @@ function shuf(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()
 const PRE={e_noeat:['r_dinner'],e_pee:['r_potty'],e_chew:['r_activity'],r_social:['r_activity'],r_groom:['r_activity'],e_itch:['r_checkup'],r_longplan:['r_overtime'],e_abnormal:['r_appetite'],e_medical:['e_abnormal','r_budget']};
 function tsort(a){const out=[],left=a.slice();while(left.length){const ok=left.filter(id=>!(PRE[id]||[]).some(p=>left.includes(p))),c=ok[Math.random()*ok.length|0];out.push(c);left.splice(left.indexOf(c),1)}return out}
 function buildSeq(){const q=id=>({t:'q',id}),x=i=>({t:'t',i});
-{const ck=C4K(S.b);if(ck){const c=D.C4[ck];S.c4=ck;SEQ=c.ids.map((id,i)=>({t:'q',id,d:i+1}));SEQ.push({t:'f',d:30});c.st.forEach((s,i)=>{SG[i][1]=s[1]});return}}
+{const ck=C4K(S.b);if(ck){const c=D.C4[ck];S.c4=ck;SEQ=c.ids.map((id,i)=>D.C4T&&D.C4T[id]?{t:'t',id,x:D.C4T[id],d:i+1}:{t:'q',id,d:i+1});SEQ.push({t:'f',d:30});c.st.forEach((s,i)=>{SG[i][1]=s[1]});return}}
 const ST=[{first:'r_dinner',q:['r_safezone','e_noeat','r_potty','r_alone','e_pee'],t:[0]},{q:['r_family','r_activity','r_social','e_chew','r_groom'],t:[1,3]},{q:['r_overtime','r_longplan','r_shop','e_itch','r_checkup'],t:[2,4]},{q:['r_appetite','r_pace','e_abnormal','r_budget','e_medical'],t:[5],last:'r_final'}];
 const out=[];
 ST.forEach(s=>{const cs=tsort(s.q).map(q);if(s.first)cs.unshift(q(s.first));if(s.last)cs.push(q(s.last));const n=cs.length,max=s.last?n-1:n,gaps=shuf(Array.from({length:max},(_,i)=>i+1)).slice(0,s.t.length).sort((a,b)=>a-b),ts=shuf(s.t);
  cs.forEach((c,i)=>{out.push(c);const g=gaps.indexOf(i+1);if(g>=0)out.push(x(ts[g]))})});
 out.push(x(6));out.push(x(7));
 SEQ=out.map((o,i)=>({...o,d:i+1}));SEQ.push({t:'f',d:30})}
-const scene=d=>{const it=SEQ[S.pi]||{};if(it.t=='t')return D.t[it.i].sn||'home';const q=it.t=='q'?EV(it.id):null;return q?SCN[q.id]||'home':'home'};
+const scene=d=>{const it=SEQ[S.pi]||{};if(it.t=='t')return (it.x||D.t[it.i]).sn||'home';const q=it.t=='q'?EV(it.id):null;return q?SCN[q.id]||'home':'home'};
 const isSd=d=>{const it=SEQ[d-1],q=it&&it.t=='q'?EV(it.id):null;return !!q&&q.kind=='sudden'};
 const AB={A:'飲食照護',B:'清潔護理',C:'運動陪伴',D:'情感陪伴',E:'環境與訓練',F:'醫療健康'};
 const S={step:0,b:'柴犬',name:'',pf:{},ex:[]};
@@ -340,10 +340,30 @@ function init(){const p=S.pf,sm=({1:50,2:60,3:75,4:88}[p.athome]||60)-({low:0,hi
 buildSeq();Object.assign(S,{pi:0,day:1,happy:70,health:90,trust:35,stress:10,time:sm,family:Math.max(5,u),money:30000,spent:0,bor:0,flags:[],hist:[],ab:{},sud:0,sudT:0,sp:1,sdDays:plan(),sdDone:[],pop:0,pend:0,ps:null,learn:{},qz:{}});lsave();clearInterval(S.iv);clearTimeout(S.at);clearTimeout(S.pt);clearInterval(S.rv);root.style.setProperty('--t',1)}
 function play(){init();window.achCheck&&achCheck('start');{const k=B[S.b].k;if(NPH[k])Object.keys(NPH[k]).forEach(p=>{new Image().src=A[k+'_'+p]})}app.innerHTML=nav(2)+`<main class="lf"><section class="lf-scene"><div class="scn" id="scn">${['home','park','play','clinic','bath','dine','train','iplay','entry'].map(k=>`<div class="sl" data-s="${k}" style="background-image:url(${A[k]})"></div>`).join('')}<div class="dogw" id="dw"><img class="dog" src="${A[npose(SEQ[0]||{},scene(1))||B[S.b].k]}" alt="${S.b}"></div></div><div class="hud9"><div class="who"><b>${S.name}</b><small>${B[S.b].en}・${S.b}</small></div><div class="age"><b id="sn"></b><u id="su"></u></div><div class="spd" id="spd">${[[0,"⏸"],[1,"1×"],[2,"2×"],[4,"4×"]].map(([v,l])=>`<button class="${v==1?"on":""}" data-a="spd" data-v="${v}" aria-label="${v?"自動翻頁 "+v+" 倍速":"手動翻頁"}">${l}</button>`).join("")}</div></div><div class="sts" id="hud"></div><div class="tkb9"><span>DAY <b id="tkd">01</b>/ 30</span><div class="tkb" id="tk"></div></div></section><aside class="pad9"><div class="cal"><div class="pile"></div><div class="rg"><i></i><i></i><i></i><i></i></div></div></aside></main>`;
 hud(1);const l=leaf(0);l.classList.add('drop');$('.cal').append(l);nar(1);sched();window.ptStart&&ptStart();scrollTo(0,0)}
+/* v106 「一生」狗狗的站位：每個場景在圖上挑一塊空地（u、v＝腳底在原圖的橫、直位置比例，k＝大小倍率），
+   盡量不遮到家具和道具，並配合任務（診所站在診療台上、吃飯在碗旁邊、在家睡覺就睡在狗窩）。
+   依實際畫面大小換算（背景是 cover、垂直對齊 84%），再夾在畫面內：不切出左右邊、不被上方資訊列和下方數值列、日期列擋住。 */
+const DPOS={home:[.62,.93,.9],park:[.36,.93,.95],play:[.42,.76,.85],clinic:[.8,.68,.8],bath:[.66,.97,.85],dine:[.33,.84,.85],train:[.36,.97,.9],iplay:[.56,.98,.85],entry:[.6,.97,.9]},
+DPOSZ={home:[.17,.84,1]},SIMG={train:[2000,1761],iplay:[2000,1761],entry:[2000,1761]};
+function placeDog(sn,np){const sc=$('#scn'),dw=$('#dw'),im=dw&&$('img',dw);if(!sc||!im)return;
+const k0=B[S.b].k,z=np==(SVP[k0]&&SVP[k0].z)||/_sleep$/.test(np),[u,v,k]=(z&&DPOSZ[sn])||DPOS[sn]||DPOS.home,bust=dw.dataset.bust=='1';
+dw.style.height=(parseFloat(nph(np,46))*k*(bust?.82:1)).toFixed(1)+'%';
+const go=()=>{const W=sc.clientWidth,H=sc.clientHeight;if(!W||!H)return;const [iw,ih]=SIMG[sn]||[2079,1831],s=Math.max(W/iw,H/ih),ox=(W-iw*s)/2,oy=(H-ih*s)*.84,
+sr=sc.getBoundingClientRect(),hb=$('.hud9'),tb=$('.tkb9'),st=$('#hud');
+let top=8,bot=H-8;if(hb){const r=hb.getBoundingClientRect();top=Math.max(top,r.bottom-sr.top+6)}
+[tb,st].forEach(e=>{if(!e)return;const r=e.getBoundingClientRect();if(r.width&&r.top-sr.top>H*.5)bot=Math.min(bot,r.top-sr.top-6)});
+const ih2=im.offsetHeight||dw.offsetHeight,iw2=im.naturalWidth&&im.naturalHeight?ih2*im.naturalWidth/im.naturalHeight:im.offsetWidth;
+let x=ox+u*iw*s-iw2/2,y=oy+v*ih*s;x=Math.max(8,Math.min(W-iw2-8,x));y=Math.min(bot,Math.max(top+ih2,y));
+/* 桌機的健康／心情數值卡在左上：狗狗頭太高、又太靠左時往右挪，不被數值卡蓋住 */
+if(st){const r=st.getBoundingClientRect(),sb=r.bottom-sr.top,sx=r.right-sr.left;if(r.width&&r.top-sr.top<H*.5&&(bust?H-bot-ih2:y-ih2)<sb&&x<sx+6)x=Math.min(W-iw2-8,sx+6)}
+dw.style.right='auto';dw.style.width=Math.ceil(iw2)+'px';dw.style.left=Math.round(x)+'px';/* 半身圖（SVB）：切口靠在下方日期列／數值列的上緣、稍微藏在列的後面，看起來像從列後面探出來，不會被列整個蓋住 */
+dw.style.bottom=Math.round(bust?H-bot-2:H-y)+'px'};
+go();if(!im.complete)im.addEventListener('load',go,{once:true});clearTimeout(placeDog.t);placeDog.t=setTimeout(go,350)}
+addEventListener('resize',()=>{if($('#dw')&&$('#scn')&&$('.lf')){const it=SEQ[S.pi]||{},sn=S.ps||scene(S.day),dw=$('#dw');placeDog(sn,dw.dataset.p||npose(it,sn))}});
 function hud(first){const si=sg(S.day),sn=S.ps||scene(S.day);$('#sn').textContent=AGE[Math.min(S.day,30)-1];$('#su').textContent=SH[si];
 $('#tk').innerHTML=Array.from({length:30},(_,i)=>`<i class="${i+1<S.day?'d':i+1==S.day?'c':''} ${FS.includes(i+1)?'s':''}">${i+1}</i>`).join('');$('#tkd').textContent=String(Math.min(S.day,30)).padStart(2,'0');
 $$('.sl').forEach(x=>x.classList.toggle('on',x.dataset.s==sn));
-{const dw=$('#dw'),im=dw&&$('img',dw);if(im){let np=npose(SEQ[S.pi]||{},sn);if(S.happy<40||S.health<40)np=npLow(np);const src=A[np];if(im.getAttribute('src')!==src){im.setAttribute('src',src)}dw.style.height=nph(np,46);dw.dataset.bust=SVB.includes(np)?1:'';dw.dataset.p=np}}$('#scn').classList.toggle('sd',S.pop==1);{const cur=S.pi==SEQ.length-1?3:2;$$('#app .dk.st').forEach((x,i)=>{x.classList.toggle('on',i==cur);x.classList.toggle('done',i<cur);x.classList.toggle('locked',i>cur)})}
+{const dw=$('#dw'),im=dw&&$('img',dw);if(im){let np=npose(SEQ[S.pi]||{},sn);if(S.happy<40||S.health<40)np=npLow(np);const src=A[np];if(im.getAttribute('src')!==src){im.setAttribute('src',src)}dw.style.height=nph(np,46);dw.dataset.bust=SVB.includes(np)?1:'';dw.dataset.p=np;placeDog(sn,np)}}$('#scn').classList.toggle('sd',S.pop==1);{const cur=S.pi==SEQ.length-1?3:2;$$('#app .dk.st').forEach((x,i)=>{x.classList.toggle('on',i==cur);x.classList.toggle('done',i<cur);x.classList.toggle('locked',i>cur)})}
 if(first)$('#hud').innerHTML=[['健康','#7C9A68'],['心情','#DE7228'],['羈絆','#E49BB9']].map(([k,c])=>`<div><small>${k}</small><em><i style="background:${c}"></i></em><b></b></div>`).join('')+'<div><small>累計花費</small><b class="mn"></b></div>';
 const c=$$('#hud>div'),vals=[S.health,S.happy,S.trust,S.spent],old=S.dv||vals;S.dv=vals.slice();
 vals.forEach((n,i)=>{const cell=c[i],b=$('b',cell),o=old[i],fm=v=>i<3?Math.round(v):'NT$ '+Math.round(v).toLocaleString();if(i<3)$('i',cell).style.width=n+'%';if(first||o===n){b.textContent=fm(n);return}
@@ -355,7 +375,7 @@ function leaf(pi){const it=SEQ[pi],d=it.d,el=document.createElement('article');e
 hdr=(ic,tp)=>`<div class="lh"><div><div class="ic">${ic}</div><div class="mt">${SG[si][0]} · DAY ${FS[si]}–${SG[si][2]}</div><div class="tm ${sd?'sd':''}">${sd?'● 突發事件':'◐ '+MD[d%4]} · ${tp}</div></div><div class="dy${it.t=='t'?' gh':''}"><small>DAY</small><b>${String(d).padStart(2,'0')}</b></div></div>`;
 if(it.t=='f'){const sc=(S.health+S.happy)/2,ln=sc>=75?'牠的一生沒有戲劇性的轉折，只是一天一天，被你放在心上。':sc>=50?'這一生裡有幾次你慢了一步，但你一直在，牠都看見了。':'這段路比你想像的更重。這不是失敗，而是真實的重量：陪一隻狗走完一生，本來就不輕。';
 el.innerHTML=`${hdr('★','回顧')}<h2>${S.name} 的一生</h2><p class="sc">${ln}</p><div class="btns"><button class="tr2" data-a="memo">查看回憶錄 →</button></div>`;return el}
-if(it.t=='t'){const x=D.t[it.i],tp=(D.tip||[])[it.i];el.dataset.k='t';el.dataset.du=it.i>=6?9000:tp?7000:3600;el.innerHTML=`${hdr(x.ic,x.tp)}<div class="tw"><h2 class="tt2">${x.t}</h2><p class="tb">${fill(x.b)}</p>${tp?`<p class="ttip"><b>小知識</b>${fill(tp)}</p>`:''}</div>${ORN}<div class="pz"></div>`;return el}
+if(it.t=='t'){const x=it.x||D.t[it.i],tp=it.x?it.x.tip:(D.tip||[])[it.i];el.dataset.k='t';el.dataset.du=it.x?(it.d>=29?9000:7000):it.i>=6?9000:tp?7000:3600;el.innerHTML=`${hdr(x.ic,x.tp)}<div class="tw"><h2 class="tt2">${x.t}</h2><p class="tb">${fill(x.b)}</p>${tp?`<p class="ttip"><b>小知識</b>${fill(tp)}</p>`:''}</div>${ORN}<div class="pz"></div>`;return el}
 const tag=TG[q.id],ec=E[q.id]&&E[q.id](),ex=(D.b4[q.id]||[]).filter(x=>S.ex.includes(x[0])).map(x=>x[1]),notes=[ec,...ex,tag&&bn[tag]].filter(Boolean),U={money:'花基金',time:'花時間',delay:'先放著'};
 el.dataset.id=q.id;if(sd)el.dataset.sd=1;
 el.innerHTML=`${hdr(q.icon,q.topic)}${sd?'<div class="tmr"><span>突發事件・15 秒內決定</span><em><i></i></em><b>15</b></div>':''}<h2>${q.title}</h2><p class="sc">${fill(SC[q.id]?SC[q.id]():q.scene)}</p>${notes.length?`<p class="nt">${notes.join('<br>')}</p>`:''}<p class="tdo"><i>🎯</i>今天的任務：${q.task||'選出你覺得最好的照顧方式'}</p><div class="ops">${shuf(q.options.map((o,i)=>[o,i])).map(([o,oi],k)=>`<button class="opt" data-a="pick" data-i="${oi}"><i>${'ABC'[k]}</i><span><b>${fill(o.label)}</b><em>${o.uses.map(u=>U[u]).filter(Boolean).join(' · ')}</em></span></button>`).join('')}</div>`;return el}

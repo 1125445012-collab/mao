@@ -40,7 +40,7 @@ ${card('04', '每天怎麼玩？',
     `<ul class="gd-list"><li><b>1</b><span>讀一讀，<strong>今天發生了什麼事</strong>。</span></li>
 <li><b>2</b><span>看<strong>🎯 今天的任務</strong>，從 <strong>A、B、C</strong> 選一個。</span></li>
 <li><b>3</b><span>畫面角落會跳出<strong>💡 小知識</strong>，看完就會<strong>翻到下一天</strong>。</span></li></ul>
-<p class="gd-note">可以用上方的 ⏸、1×、2×、4× 暫停或加快翻頁。</p>`, 1)}
+<p class="gd-note">30 天裡有 22 天要選擇，另外 8 天是一小段故事，會自己翻頁。可以用上方的 ⏸、1×、2×、4× 暫停或加快。</p>`, 1)}
 
 ${card('05', '選完看看狗狗的變化',
     `<div class="gd-kn"><span class="gd-kv">🌟 做得很好！</span><ol><li>❤️ 健康 +4</li><li>😊 心情 +4</li><li>🤝 羈絆 +2</li></ol><i>自動翻到下一天 →</i></div>`,
