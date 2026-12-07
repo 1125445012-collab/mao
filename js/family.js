@@ -1,9 +1,9 @@
 /* ===== 家長參與與家庭支持 =====
    1. 家長支持度調查：評估第 5 題（預算）答完、進入配對前出現一次（之後回來會帶入上次的回答）
-   2. 親子共同討論任務：DAY 07／14／21／28 各一個
+   2. 和家人一起聊的任務：DAY 07／14／21／28 各一個
       ・真實遊玩（30 天日曆）：走到那一天才開放，第一次到達時自動跳出；左側「親子任務」按鈕可隨時回來完成
       ・快速瀏覽（必修課「家庭分工」分頁）：四個任務全部可以查看、勾選
-   3. 模擬評估表的「家庭支持度」區塊：依調查回答與任務完成紀錄產生，不影響分數，也不判定適不適合養狗
+   3. 模擬評估表的「家人的支持」區塊：依調查回答與任務完成紀錄產生，不影響分數，也不判定適不適合養狗
    紀錄存在這台裝置的瀏覽器（localStorage 'mpsFam'），重新整理或重新進入網站都會保留。                    */
 (() => {
   const KEY = 'mpsFam';
@@ -14,7 +14,7 @@
 
   /* ---------- 調查題目 ---------- */
   const Q1 = [['A', '家人支持，也願意一起照顧'], ['B', '家人支持，但主要由我負責'], ['C', '還沒有和家人討論過'], ['D', '家人目前不同意養狗']];
-  const Q2 = [['pay', '協助支付飼養及醫療費用'], ['vet', '陪同狗狗看醫生'], ['daily', '協助日常照顧'], ['away', '在我上學或外出時幫忙照顧'], ['buy', '協助購買狗狗用品'], ['unsure', '目前還不確定']];
+  const Q2 = [['pay', '幫忙出養狗和看醫生的錢'], ['vet', '陪狗狗去看醫生'], ['daily', '幫忙每天的照顧'], ['away', '在我上學或外出時幫忙照顧'], ['buy', '幫忙買狗狗用品'], ['unsure', '目前還不確定']];
   /* 小朋友版的顯示文字（表情＋一句話） */
   const Q1K = { A: ['😄', '「好啊！我們一起照顧牠！」'], B: ['🙂', '「可以，但要你自己照顧喔。」'], C: ['🤔', '「這件事我們還沒聊過耶。」'], D: ['😟', '「現在先不要養狗吧。」'] };
   const Q2K = { pay: ['💰', '幫忙出錢'], vet: ['🏥', '陪牠看醫生'], daily: ['🍚', '幫忙餵飯散步'], away: ['🏠', '我不在家時照顧'], buy: ['🛒', '幫忙買用品'], unsure: ['❓', '還不知道'] };
@@ -75,9 +75,9 @@
     if (F.q1 == 'D') return '你說家人目前不同意養狗。可以先聽聽家人擔心什麼，把這個任務當成一次溝通的機會。';
     if (F.q1 == 'C') return '你還沒和家人討論過養狗。這個任務就是一個很好的開始！';
     const m = {
-      care: has('daily') || has('away') ? `家長願意${[has('daily') && '協助日常照顧', has('away') && '在你外出時幫忙'].filter(Boolean).join('、')}，可以一起把每一項排清楚。` : F.q1 == 'B' ? '你說主要由你負責，也想想你不在家的時候誰能幫忙。' : '',
-      cost: has('pay') || has('buy') ? `家長願意${[has('pay') && '協助支付費用', has('buy') && '協助購買用品'].filter(Boolean).join('、')}，可以一起確認每個月的預算上限。` : '你還不確定家長能不能協助費用，這次可以好好問問。',
-      vet: has('vet') ? '家長願意陪狗狗看醫生，可以先一起找好附近的動物醫院。' : '就醫通常需要家長陪同，問問家長生病時能不能一起去。',
+      care: has('daily') || has('away') ? `家長願意${[has('daily') && '幫忙每天的照顧', has('away') && '在你外出時幫忙'].filter(Boolean).join('、')}，可以一起把每一項排清楚。` : F.q1 == 'B' ? '你說主要由你負責，也想想你不在家的時候誰能幫忙。' : '',
+      cost: has('pay') || has('buy') ? `家長願意${[has('pay') && '幫忙出錢', has('buy') && '幫忙買用品'].filter(Boolean).join('、')}，可以一起說好每個月最多花多少錢。` : '你還不確定家人能不能幫忙出錢，這次可以好好問問。',
+      vet: has('vet') ? '家長願意陪狗狗看醫生，可以先一起找好附近的動物醫院。' : '看醫生通常要有大人陪，問問家長生病時能不能一起去。',
       future: has('away') ? '家長願意在你外出時幫忙，也想想全家一起出門時怎麼辦。' : '想想你上學、全家出遊時，牠可以交給誰。'
     };
     return m[t.id] || '';
@@ -162,7 +162,7 @@ ${pn ? `<p class="ptn">${pn}</p>` : ''}
   const listModal = () => {
     document.querySelectorAll('.ptm').forEach(x => x.remove()); pause();
     const m = document.createElement('div'); m.className = 'ptm'; m.setAttribute('role', 'dialog'); m.setAttribute('aria-modal', 'true');
-    m.innerHTML = `<div class="ptb"><button class="ach-x" data-pt="x" aria-label="關閉">✕</button><div class="pth"><i class="pti">${IC.fam}</i><div><span class="ptg">${IC.talk}FAMILY · TALK</span><h2>親子共同討論任務</h2></div></div>
+    m.innerHTML = `<div class="ptb"><button class="ach-x" data-pt="x" aria-label="關閉">✕</button><div class="pth"><i class="pti">${IC.fam}</i><div><span class="ptg">${IC.talk}FAMILY · TALK</span><h2>和家人一起聊的任務</h2></div></div>
 <p class="pts">每到第 7、14、21、28 天，會開放一個要和家長一起討論的任務。還沒聊的可以先保留，之後再回來記錄。</p><p class="ptp">已經聊過 <b>${nDone()} / ${PT.length}</b></p>${listHTML()}</div>`;
     document.body.append(m);
     m.addEventListener('click', e => { if (e.target === m) close(m) });
@@ -183,7 +183,7 @@ ${pn ? `<p class="ptn">${pn}</p>` : ''}
   };
 
   /* 必修課「家庭分工」分頁裡的親子任務清單（快速瀏覽：四個都能看） */
-  window.ptLab = () => `<div class="ptlab"><div class="ftop"><h3>${IC.talk}親子共同討論任務</h3><span class="sc3">已經聊過 ${nDone()} / ${PT.length}</span></div><p class="lx">排好分工之後，和家長真的坐下來聊一聊。點任務看討論問題，聊完記下結果。</p>${listHTML()}</div>`;
+  window.ptLab = () => `<div class="ptlab"><div class="ftop"><h3>${IC.talk}和家人一起聊的任務</h3><span class="sc3">已經聊過 ${nDone()} / ${PT.length}</span></div><p class="lx">排好分工之後，和家長真的坐下來聊一聊。點任務看討論問題，聊完記下結果。</p>${listHTML()}</div>`;
 
   const refresh = () => {
     const p = document.querySelector('#ptp'); if (p) p.innerHTML = pillHTML();
@@ -216,21 +216,21 @@ ${pn ? `<p class="ptn">${pn}</p>` : ''}
   document.addEventListener('change', e => { const c = e.target.closest('[data-pt=ck]'); if (c) toggle(c.closest('.ptm'), c.checked) });
   document.addEventListener('input', e => { const n = e.target.closest('[data-pn]'); if (!n) return; const id = n.closest('.ptm').dataset.id, v = n.value.trim(); if (v) F.tn[id] = n.value.slice(0, 200); else delete F.tn[id]; save() });
 
-  /* ---------- 3. 模擬評估表：家庭支持度 ---------- */
-  const STA = { good: ['已具備支持', 'good'], talk: ['已初步討論', 'talk'], todo: ['尚待討論', 'todo'], prep: ['需要更多準備', 'prep'] };
+  /* ---------- 3. 模擬評估表：家人的支持 ---------- */
+  const STA = { good: ['家人已經支持', 'good'], talk: ['已經聊過一點', 'talk'], todo: ['還沒聊', 'todo'], prep: ['還要多準備', 'prep'] };
   const rows = () => {
     const unsure = has('unsure'), weak = F.q1 == 'C' || F.q1 == 'D' || !F.q1;
     /* 看討論狀態，不只看有沒有聊過：安排好負責人＋家長願意幫忙才算「已具備支持」；還需要更多準備就顯示需要準備 */
     const st = (help, id) => { const s = tst(id); return s == 'owner' ? (help ? 'good' : 'talk') : s == 'talk' ? 'talk' : s == 'more' ? 'prep' : help ? 'todo' : (weak || unsure) ? 'prep' : 'todo' };
     const q1s = F.q1 == 'A' ? 'good' : F.q1 == 'B' ? 'talk' : F.q1 == 'C' ? (nDone() ? 'talk' : 'todo') : F.q1 == 'D' ? (nDone() >= 2 ? 'talk' : 'prep') : 'todo';
-    const q1d = { A: '家人支持，也願意一起照顧。', B: '家人支持，不過主要由你負責。', C: nDone() ? '前測時還沒討論，30 天裡已經和家人聊過。' : '還沒有和家人討論過想養狗這件事。', D: '家人目前不同意養狗，還需要多一些溝通。' }[F.q1] || '還沒有填寫家長支持度調查。';
-    const tx = (help, id, h) => `${h ? '家長願意' + h + '。' : '家長的協助還不確定。'}親子討論：${tsl(id)[1]}。${F.tn[id] ? `討論結果：「${esc(F.tn[id])}」` : ''}`;
+    const q1d = { A: '家人支持，也願意一起照顧。', B: '家人支持，不過主要由你負責。', C: nDone() ? '一開始還沒聊過，這 30 天裡已經和家人聊過了。' : '還沒有和家人討論過想養狗這件事。', D: '家人目前不同意養狗，還需要多一些溝通。' }[F.q1] || '還沒有回答「家人怎麼說」的問題。';
+    const tx = (help, id, h) => `${h ? '家長願意' + h + '。' : '家人能幫什麼忙，還不確定。'}親子討論：${tsl(id)[1]}。${F.tn[id] ? `討論結果：「${esc(F.tn[id])}」` : ''}`;
     const hs = ks => ks.filter(has).map(q2n).join('、');
     return [
-      { n: '家長支持意願', s: q1s, d: q1d },
+      { n: '家人願不願意幫忙', s: q1s, d: q1d },
       { n: '日常照顧分工', k: '日常照顧的分工', s: st(has('daily'), 'care'), d: tx(has('daily'), 'care', hs(['daily'])) },
-      { n: '飼養費用安排', k: '每月的飼養預算', s: st(has('pay') || has('buy'), 'cost'), d: tx(0, 'cost', hs(['pay', 'buy'])) },
-      { n: '醫療與突發狀況', k: '生病時的就醫安排', s: st(has('vet') || has('pay'), 'vet'), d: tx(0, 'vet', hs(['vet', 'pay'])) },
+      { n: '養狗的錢怎麼安排', k: '每月的飼養預算', s: st(has('pay') || has('buy'), 'cost'), d: tx(0, 'cost', hs(['pay', 'buy'])) },
+      { n: '生病和突然發生的事', k: '生病時怎麼帶牠看醫生', s: st(has('vet') || has('pay'), 'vet'), d: tx(0, 'vet', hs(['vet', 'pay'])) },
       { n: '外出及未來生活', k: '外出時的照顧安排', s: st(has('away'), 'future'), d: tx(0, 'future', hs(['away'])) }
     ];
   };
@@ -238,19 +238,19 @@ ${pn ? `<p class="ptn">${pn}</p>` : ''}
     const need = R.slice(1).filter(r => r.s == 'todo' || r.s == 'prep').map(r => r.k);
     const j = a => a.length > 1 ? a.slice(0, -1).join('、') + '和' + a[a.length - 1] : a[0];
     let s = '';
-    if (!F.q1) s = '你還沒有填寫家長支持度調查。回到「評估」重新走一次，就能看到更完整的家庭支持度。';
+    if (!F.q1) s = '你還沒有回答「家人怎麼說」的問題。回到「評估」重新走一次，就能知道家人可以怎麼幫你。';
     else if (F.q1 == 'D') s = '家人目前還不同意養狗，這不代表你不適合，只是還需要更多溝通。可以先聽聽家人擔心的是什麼，例如費用、時間或誰來照顧，再一起想辦法。';
     else if (F.q1 == 'C') s = nDone() ? '你已經開始和家人聊養狗這件事了，這是很重要的一步。' : '你還沒和家人討論過養狗。先找一個大家都有空的時間，說說你為什麼想養狗吧。';
-    else s = nDone() == PT.length ? '你和家人已經把照顧、費用、就醫和未來的安排都討論過了，大家都清楚自己的責任。' : '你已經開始了解養狗需要哪些家庭支持。';
+    else s = nDone() == PT.length ? '你和家人已經把照顧、花費、看醫生和以後的安排都討論過了，大家都清楚自己的責任。' : '你已經開始了解養狗需要哪些家庭支持。';
     if (F.q1 && need.length) s += `接下來可以和家人一起討論${j(need)}，讓每個人都清楚自己的責任。`;
     if (F.q1 == 'B') s += '你說主要由你負責，也記得替自己準備「我忙不過來時」的幫手。';
-    if (has('unsure')) s += '家長能提供哪些協助還不確定，可以直接問問看，答案會讓準備更踏實。';
+    if (has('unsure')) s += '家人能幫哪些忙還不確定，可以直接問問看，這樣準備起來更放心。';
     return s;
   };
   window.famReport = () => {
     const R = rows();
     /* 評估表裡只放精簡版：五個項目＋狀態；個別提醒與說明收在「看提醒」裡 */
-    return `<section class="fam-rp mini"><div class="mrh"><small>FAMILY · SUPPORT · 家庭支持度</small><b>${nDone()}<em> / ${PT.length} 親子任務聊過</em></b></div>
+    return `<section class="fam-rp mini"><div class="mrh"><small>FAMILY · SUPPORT · 家人的支持</small><b>${nDone()}<em> / ${PT.length} 親子任務聊過</em></b></div>
 <ul class="fmr">${R.map(r => `<li class="${STA[r.s][1]}" title="${r.d.replace(/<[^>]+>/g, '')}"><b>${r.n}</b><span class="fms">${STA[r.s][0]}</span></li>`).join('')}</ul>
 <details class="fmd"><summary>看個別提醒</summary><p class="fma">${IC.talk}<span>${advice(R)}</span></p><ul class="fmx">${R.map(r => `<li><b>${r.n}</b>${r.d}</li>`).join('')}</ul></details>
 <p class="mrs">不會影響評估分數，也不代表你適不適合養狗</p>
