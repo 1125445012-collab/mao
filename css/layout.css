@@ -1231,3 +1231,8 @@ details.lr5c>*:not(summary){margin-top:10px}
 .rgv .kpaw i{display:block;width:28px;height:28px;font-size:0;color:var(--oc-or,#D9772B)}
 .rgv .kpaw.on i{color:#fff}
 .ocard .kc-stamp span{display:block;width:30px;height:30px;font-size:0}
+/* v111 小飼主證的幾何風格圖示：頭像、問號不再放在圓形底上 */
+.kc-av,.oc-ph .kc-av{background:none;padding:0;border-radius:0}
+.kdog .kq0,.rgv .kdog .kq0{background:none;border-radius:0}.kq0 svg{display:block;width:100%;height:100%}
+.oc-dog i b{display:block;width:26px;height:26px}.oc-dog i b svg{display:block;width:100%;height:100%}
+.rgpop{display:inline-block;width:1.25em;height:1.25em;margin-right:6px;vertical-align:-.22em;font-style:normal}.rgpop svg{display:block;width:100%;height:100%}
