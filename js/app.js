@@ -358,13 +358,13 @@ const NMS=[
 function stopAll(){$$('.knm').forEach(x=>x.remove());clearInterval(S.iv);clearTimeout(S.at);clearInterval(S.rv);clearTimeout(S.pt);S.pop=0;S.pend=0}
 function init(){const p=S.pf,sm=({1:50,2:60,3:75,4:88}[p.athome]||60)-({low:0,high:12}[p.outing]||0),u={1:12,2:40,3:60,5:72}[p.members]||40;
 buildSeq();Object.assign(S,{pi:0,day:1,happy:70,health:90,trust:35,stress:10,time:sm,family:Math.max(5,u),money:30000,spent:0,bor:0,flags:[],hist:[],ab:{},sud:0,sudT:0,sp:1,sdDays:plan(),sdDone:[],pop:0,pend:0,ps:null,learn:{},qz:{}});lsave();clearInterval(S.iv);clearTimeout(S.at);clearTimeout(S.pt);clearInterval(S.rv);root.style.setProperty('--t',1)}
-function play(){init();window.achCheck&&achCheck('start');{const k=B[S.b].k;if(NPH[k])Object.keys(NPH[k]).forEach(p=>{new Image().src=A[k+'_'+p]})}app.innerHTML=nav(2)+`<main class="lf"><section class="lf-scene"><div class="scn" id="scn">${['home','park','play','clinic','bath','dine','train','iplay','entry','htrain','walk'].map(k=>`<div class="sl" data-s="${k}" style="background-image:url(${A[k]})"></div>`).join('')}<div class="dogw" id="dw"><img class="dog" src="${A[npose(SEQ[0]||{},scene(1))||B[S.b].k]}" alt="${S.b}"></div></div><div class="hud9"><div class="who"><b>${S.name}</b><small>${B[S.b].en}・${S.b}</small></div><div class="age"><b id="sn"></b><u id="su"></u></div><div class="spd" id="spd">${[[0,"⏸"],[1,"1×"],[2,"2×"],[4,"4×"]].map(([v,l])=>`<button class="${v==1?"on":""}" data-a="spd" data-v="${v}" aria-label="${v?"自動翻頁 "+v+" 倍速":"手動翻頁"}">${l}</button>`).join("")}</div></div><div class="sts" id="hud"></div><div class="tkb9"><span>DAY <b id="tkd">01</b>/ 30</span><div class="tkb" id="tk"></div></div></section><aside class="pad9"><div class="cal"><div class="pile"></div><div class="rg"><i></i><i></i><i></i><i></i></div></div></aside></main>`;
+function play(){init();window.achCheck&&achCheck('start');{const k=B[S.b].k;if(NPH[k])Object.keys(NPH[k]).forEach(p=>{new Image().src=A[k+'_'+p]})}app.innerHTML=nav(2)+`<main class="lf"><section class="lf-scene"><div class="scn" id="scn">${['home','park','play','clinic','bath','dine','train','iplay','entry','htrain','walk','hgroom'].map(k=>`<div class="sl" data-s="${k}" style="background-image:url(${A[k]})"></div>`).join('')}<div class="dogw" id="dw"><img class="dog" src="${A[npose(SEQ[0]||{},scene(1))||B[S.b].k]}" alt="${S.b}"></div></div><div class="hud9"><div class="who"><b>${S.name}</b><small>${B[S.b].en}・${S.b}</small></div><div class="age"><b id="sn"></b><u id="su"></u></div><div class="spd" id="spd">${[[0,"⏸"],[1,"1×"],[2,"2×"],[4,"4×"]].map(([v,l])=>`<button class="${v==1?"on":""}" data-a="spd" data-v="${v}" aria-label="${v?"自動翻頁 "+v+" 倍速":"手動翻頁"}">${l}</button>`).join("")}</div></div><div class="sts" id="hud"></div><div class="tkb9"><span>DAY <b id="tkd">01</b>/ 30</span><div class="tkb" id="tk"></div></div></section><aside class="pad9"><div class="cal"><div class="pile"></div><div class="rg"><i></i><i></i><i></i><i></i></div></div></aside></main>`;
 hud(1);const l=leaf(0);l.classList.add('drop');$('.cal').append(l);nar(1);sched();window.ptStart&&ptStart();scrollTo(0,0)}
 /* v106 「一生」狗狗的站位：每個場景在圖上挑一塊空地（u、v＝腳底在原圖的橫、直位置比例，k＝大小倍率），
    盡量不遮到家具和道具，並配合任務（診所站在診療台上、吃飯在碗旁邊、在家睡覺就睡在狗窩）。
    依實際畫面大小換算（背景是 cover、垂直對齊 84%），再夾在畫面內：不切出左右邊、不被上方資訊列和下方數值列、日期列擋住。 */
-const DPOS={home:[.62,.93,.9],park:[.36,.93,.95],play:[.42,.76,.85],clinic:[.8,.68,.8],bath:[.66,.97,.85],dine:[.33,.84,.85],train:[.36,.97,.9],iplay:[.56,.98,.85],entry:[.66,.92,.9],htrain:[.42,.6,.8],walk:[.36,.9,.9]},
-DPOSZ={home:[.17,.84,1]},SIMG={train:[2000,1761],iplay:[2000,1761],entry:[2000,1761],htrain:[2000,1761],walk:[2000,1761]};
+const DPOS={home:[.62,.93,.9],park:[.36,.93,.95],play:[.42,.76,.85],clinic:[.8,.68,.8],bath:[.66,.97,.85],dine:[.33,.84,.85],train:[.36,.97,.9],iplay:[.56,.98,.85],entry:[.66,.92,.9],htrain:[.42,.6,.8],walk:[.36,.9,.9],hgroom:[.5,.56,.8]},
+DPOSZ={home:[.17,.84,1]},SIMG={train:[2000,1761],iplay:[2000,1761],entry:[2000,1761],htrain:[2000,1761],walk:[2000,1761],hgroom:[2000,1761]};
 function placeDog(sn,np){const sc=$('#scn'),dw=$('#dw'),im=dw&&$('img',dw);if(!sc||!im)return;
 const k0=B[S.b].k,z=np==(SVP[k0]&&SVP[k0].z)||/_sleep$/.test(np),[u,v,k]=(z&&DPOSZ[sn])||DPOS[sn]||DPOS.home,bust=dw.dataset.bust=='1';
 dw.style.height=(parseFloat(nph(np,46))*k*(bust?.82:1)).toFixed(1)+'%';
@@ -607,7 +607,7 @@ if(document.querySelector('.mm'))return;
 const H=S.hist||[],gr=h=>h.o.fx.health>=4?2:h.o.fx.health<0?0:1,
 pool=H.map((h,i)=>i).sort(()=>Math.random()-.5).slice(0,10).sort((a,b)=>a-b).map(i=>H[i]),
 dk=B[S.b].k,sc=h=>SCN[h.e.id]||'home',
-SCI={home:A.home,park:A.park,play:A.play,clinic:A.clinic,bath:A.bath,dine:A.dine,train:A.train,iplay:A.iplay,entry:A.entry,htrain:A.htrain,walk:A.walk},
+SCI={home:A.home,park:A.park,play:A.play,clinic:A.clinic,bath:A.bath,dine:A.dine,train:A.train,iplay:A.iplay,entry:A.entry,htrain:A.htrain,walk:A.walk,hgroom:A.hgroom},
 n=pool.length,
 bub=h=>{const r=fill(h.o.result||'').split(/[，。]/)[0];return r.length>14?r.slice(0,14)+'…':r},
 agef=h=>AGE[Math.min(h.d,30)-1]+' 歲・'+SH[sg(h.d)],
