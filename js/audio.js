@@ -14,7 +14,8 @@ const N=[0,2,4,7,9,12];
 const tone=(f,t,d,v,type)=>{const c=ctx,o=c.createOscillator(),g=c.createGain();o.type=type||'sine';o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(f*1.5,t+d*.7);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(Math.min(v,.9),t+.008);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(c.destination);o.start(t);o.stop(t+d+.02)};
 const sfx=big=>{if(!on||sv<=0||!C())return;const t=ctx.currentTime,b=440*Math.pow(2,N[Math.floor(Math.random()*N.length)]/12),m=sv*.5;
 if(big){tone(b,t,.18,m*1.0);tone(b*1.5,t+.07,.22,m*.9)}else{tone(b,t,.13,m);tone(b*2,t,.08,m*.3,'triangle')}};
-window.bgmRestart=()=>{if(au&&started){au.currentTime=0;if(on)au.play().catch(()=>{})}};
+/* v114 回首頁／重播開場不再從頭播，音樂持續循環 */
+window.bgmRestart=()=>{if(au&&started&&on&&au.paused)au.play().catch(()=>{})};
 const rpl=wrap.querySelector('#rps');btn.addEventListener('click',e=>{e.stopPropagation();pan.hidden=!pan.hidden});
 rpl.addEventListener('click',()=>{const cv=document.getElementById('cv');if(!cv)return;pan.hidden=true;scrollTo(0,0);cvStop();cv.classList.remove('idle','cta');void cv.offsetWidth;cvPlay();window.bgmRestart&&bgmRestart()});
 document.addEventListener('pointerdown',e=>{if(!pan.hidden&&!wrap.contains(e.target))pan.hidden=true},{capture:true});
