@@ -35,7 +35,7 @@ const C={ink:'#5B3826',ink2:'#7A573F',br:'#94603F',tan:'#C79364',ol:'#7F8A54',ol
 async function draw(o){
   const [bn,ben,bk]=BREEDS[o.b],rn=BREEDS[o.rec][0],scn=SCENES[o.scene]||'home';
   const ev=o.ev>=0&&typeof D!='undefined'?D.q[o.ev]:null,evT=ev?ev.title:'';
-  const txt='毛²評估所我的陪伴紀錄狗檔案天數模擬花費健康心情羈絆飼主理想照顧選擇最適合你的風格推薦犬種契度六大面向表現們念這，一起經歷了從第次迎接、日常到過不同生活事件每段都是值得珍藏回憶。想對說話成為位好理解與準備開始累計（）！…'+AXES.join('')+TYPES.join('')+bn+rn+o.name+evT;
+  const txt='毛²評估所我的陪伴紀錄狗檔案天數模擬花費健康心情羈絆信任感飼主理想照顧選擇最適合你的風格推薦犬種契度六大面向表現們念這，一起經歷了從第次迎接、日常到過不同生活事件每段都是值得珍藏回憶。想對說話成為位好理解與準備開始累計（）！…'+AXES.join('')+TYPES.join('')+bn+rn+o.name+evT;
   const fl=[['900 20px',F,txt],['700 20px',F,txt],['500 20px',F,txt],['400 20px',HW,o.msg]].map(([w,f,t])=>document.fonts.load(`${w} ${f.split(',')[0]}`,t));
   await Promise.race([Promise.all(fl).catch(()=>{}),new Promise(r=>setTimeout(r,5000))]);
   /* 標準字只在網頁伺服器上用（file:// 沒有內嵌版，畫進去會讓圖片無法下載），讀不到就改用文字 */
@@ -111,7 +111,7 @@ async function draw(o){
   T('模擬花費',348,398,14,C.ink,700,'center');
   {const n=o.spent.toLocaleString();let a=14,b=24;while(tw('NT$',a,700)+4+tw(n,b,800)>104&&b>11){b-=.5;a-=.25}const x=348-(tw('NT$',a,700)+4+tw(n,b,800))/2;T('NT$',x,444,a,C.ink,700);T(n,x+tw('NT$',a,700)+4,442,b,C.ink,800)}
   T('（30 天累計）',348,482,11,C.ink2,500,'center');
-  [['健康',o.h],['心情',o.m],['羈絆',o.t]].forEach(([l,v],i)=>{const y=402+i*39;T(l,414,y,14,C.ink,700);box(450,y-7,62,14,7,'#EFE3D2');box(450,y-7,Math.max(14,62*Math.min(100,v)/100),14,7,C.ol);T(v+'/100',566,y,11.5,C.ink,500,'right')});
+  [['健康',o.h],['心情',o.m],['信任感',o.t]].forEach(([l,v],i)=>{const y=402+i*39;T(l,414,y,14,C.ink,700);box(460,y-7,54,14,7,'#EFE3D2');box(460,y-7,Math.max(14,54*Math.min(100,v)/100),14,7,C.ol);T(v+'/100',566,y,11.5,C.ink,500,'right')});
 
   /* 02 飼主評估 */
   panel(538,210,'02','我的飼主評估','ASSESSMENT');
