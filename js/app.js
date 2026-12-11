@@ -341,7 +341,7 @@ const k=c.dataset.v,first=!S.kseen[k];S.kseen[k]=1;S.b=k;
 $$('.kc').forEach(x=>{const on=x.dataset.v==k;x.classList.toggle('on',on);$('.kst',x).textContent=kstT(on);if(x!=c)kflip(x,0)});
 mtop();const r=c.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2);kflip(c,1);
 if(first)c._kt=setTimeout(()=>{if(!c.isConnected)return;kflip(c,0);c._kt=setTimeout(()=>{if(c.isConnected&&!$('.nmd'))scrollTo({top:0,behavior:'smooth'})},RM?0:KFLIP)},(RM?0:KFLIP)+KSTAY)}
-function match(keep){const ord=rank();S.best=ord[0];if(!keep)S.b=ord[0];
+function match(keep){window.achCheck&&achCheck();const ord=rank();S.best=ord[0];if(!keep)S.b=ord[0];
 app.innerHTML=nav(1)+`<main class="mtc"><section class="mtop" id="mtop"></section><section class="mbot" id="kbot"><p class="ot9">八位毛孩<small>點卡片認識牠，也可以換一隻。</small></p><p class="kgp">🐾 每隻狗狗都有自己的個性，品種只能幫助我們了解可能的需求，真正照顧時還是要觀察牠。</p><div class="kg">${ord.map(kcard).join('')}</div></section></main>`;mtop();scrollTo(0,0)}
 function nameModal(){if($('.nmd'))return;const k=S.b,b=B[k],m=document.createElement('div');m.className='nmd';m.setAttribute('role','dialog');m.setAttribute('aria-modal','true');
 m.innerHTML=`<div class="nmb n2"><button class="nx" data-a="nmx" aria-label="關閉">×</button><div class="nmp${SVP[b.k]&&SVB.includes(SVP[b.k].face)?' bust':''}" style="--c:${b.ac};background-image:url(${A.home})"><img ${mdog(b,'sit','','face')} alt="${k}"><span class="ntag" aria-hidden="true"><i>🐾</i><b id="ntg">${S.name||'？'}</b></span></div><div class="nmf"><small>NAME · IT</small><h2>幫牠取個名字吧！</h2><p>${k}・和你的合拍度 ${fit(k).pct}%</p><div class="nmrow"><input class="nm2" id="nm2" maxlength="8" placeholder="寫下名字" value="${S.name}" autocomplete="off"><button class="ndice" type="button" data-a="nmdice" aria-label="隨機想一個名字">🎲</button></div><p class="nmn">💛 牠會陪你 ${LS[k]||'10–15'} 年，要好好照顧牠喔！</p><button class="go" data-a="nmgo">帶牠回家，開始 30 天 →</button></div></div>`;
@@ -452,13 +452,13 @@ b.textContent='完成今天的任務 →';b.focus({preventScroll:true})});
 setTimeout(()=>{const f=$('.chc',box);f&&f.focus({preventScroll:true})},50)}
 /* 完成今天的任務：畫面上方跳出一下回饋，告訴小朋友完成了第幾天、總共做了幾天的任務 */
 function dayDone(d){const n=Object.values(S.learn||{}).filter(x=>x.read).length,tot=SEQ.filter(x=>x.t=='q').length,t=document.createElement('div');t.className='dday';t.setAttribute('role','status');
-t.innerHTML=`<i>✅</i><div><b>完成 DAY ${String(d).padStart(2,'0')} 的任務！</b><small>已完成 ${n} / ${tot} 個照顧任務</small></div>`;document.body.append(t);setTimeout(()=>t.classList.add('out'),2200);setTimeout(()=>t.remove(),2700)}
+t.innerHTML=`<i>✅</i><div><b>完成 DAY ${String(d).padStart(2,'0')} 的任務！</b><small>已完成 ${n} / ${tot} 個照顧任務</small>${(()=>{const x=window.achNext&&achNext(d);return x?`<small class="dnx">🐾 再 ${x.left} 天，拿到階段收藏「${x.n}」</small>`:''})()}</div>`;document.body.append(t);setTimeout(()=>t.classList.add('out'),2200);setTimeout(()=>t.remove(),2700)}
 /* 知識說明區：結果、為什麼、正確觀念、下次怎麼做；選項 0 是建議做法 */
 /* ===== 學習地圖：每日知識 ↔ 必修主題 =====
    每一題知識記兩件事：read 有沒有看完小知識（已閱讀）、ok 當天有沒有選對。
    必修課的測驗另外記在 S.qz：能不能吃／身體語言／迷思翻翻卡記答對題數；牠幾歲／一生花費記有沒有動手練習；家庭分工看親子任務完成幾個。
    一題要「已學會」＝看完小知識＋當天選對＋該主題測驗表現良好；只看過不算學會。 */
-function qrec(t,ok){const Q=S.qz=S.qz||{},q=Q[t]=Q[t]||{s:0,n:0};if(ok==null)q.p=1;else{q.n++;if(ok)q.s++}lsave();lmapRefresh()}
+function qrec(t,ok){const Q=S.qz=S.qz||{},q=Q[t]=Q[t]||{s:0,n:0};if(ok==null)q.p=1;else{q.n++;if(ok)q.s++}lsave();lmapRefresh();window.achCheck&&achCheck()}
 function qstat(t){const q=(S.qz||{})[t]||{s:0,n:0};
 if(t==5){const F=window.famData?famData():{t:{}},n=Object.values(F.t||{}).filter(Boolean).length;return n>=3?{g:1,t:`親子任務 ${n}/4 ✓`}:{g:0,t:n?`親子任務 ${n}/4`:'親子任務未完成'}}
 if(t==0||t==3)return q.p?{g:1,t:'已動手練習 ✓'}:{g:0,t:'還沒練習'};
@@ -532,7 +532,7 @@ function pclose(){clearInterval(S.iv);const m=$('.pop');if(m)m.remove();S.pop=0;
 function sched(){clearInterval(S.rv);const l=$('.leaf:not(.tear)');if(!l||l.dataset.k!='t')return;l._p=l._p||0;let last=Date.now();
 S.rv=setInterval(()=>{const n=Date.now();if(S.sp&&!S.hold)l._p+=(n-last)*S.sp;last=n;const z=$('.pz',l);if(z)z.textContent=S.sp?'':'已暫停・按 1× 繼續';if(l._p>=(+l.dataset.du||3600)){clearInterval(S.rv);tear(l)}},80)}
 /* v116 進入高齡期前：先用年齡和身體變化，讓孩子知道狗狗正在慢慢變老（開著時暫停自動翻頁） */ function tear(btn){$$('.knm').forEach(x=>x.remove());const lf=btn.closest('.leaf');if(!lf||lf.classList.contains('tear')||S.pi>=SEQ.length-1)return;clearTimeout(S.at);clearInterval(S.rv);S.pi++;if(SEQ[S.pi].t=='f')setTimeout(()=>farewell(),RM?0:120);const pd=SEQ[S.pi].d;if(pd!=S.day)S.time=cl(S.time+10);S.day=pd;const nx=leaf(S.pi),d=.95/(S.sp||1);
-lf.style.animationDuration=d+'s';lf.classList.add('tear');$('.cal').append(nx);setTimeout(()=>lf.remove(),RM?320:d*1000+40);hud();nar(S.day);sched();window.ptDay&&ptDay(S.day);
+lf.style.animationDuration=d+'s';lf.classList.add('tear');$('.cal').append(nx);setTimeout(()=>lf.remove(),RM?320:d*1000+40);hud();nar(S.day);sched();window.ptDay&&ptDay(S.day);window.achDay&&achDay(S.day);
 if(matchMedia('(max-width:900px)').matches)scrollTo({top:0,behavior:'smooth'})}
 function go(fn,x,y){if(RM||S.tr){fn();return}S.tr=1;const c=$('.cover');if(c)c.classList.add('go');root.style.setProperty('--x',x+'px');root.style.setProperty('--y',y+'px');burst(x,y);
 const mk=k=>{const d=document.createElement('div');d.className='tov '+k;document.body.append(d);return d},o=mk('o'),b=mk('b');b.innerHTML='<i>ASSESSMENT</i><strong>01</strong>';
