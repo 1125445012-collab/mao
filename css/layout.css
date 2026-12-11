@@ -1243,9 +1243,6 @@ details.lr5c>*:not(summary){margin-top:10px}
 .rgv .kstep button{min-width:44px;min-height:44px}
 /* v115 進度：DAY 旁邊顯示完成比例 */
 .tkb9 #tkp{font-style:normal;font-weight:700;margin-left:8px;padding:2px 8px;border-radius:999px;background:rgba(255,255,255,.14);white-space:nowrap}
-/* v115 動畫可以略過：開場動畫、封面動畫右下角的「略過」按鈕 */
-.intro .sk,.cvf .cvsk{top:auto;bottom:calc(28px + env(safe-area-inset-bottom,0px));right:28px;min-height:44px;padding:0 20px;font:700 16px var(--sans);letter-spacing:.1em;cursor:pointer;background:rgba(255,255,255,.55);color:#1E3440;z-index:5}
-.cvf .cvsk{position:absolute}.cvf.idle .cvsk{display:none}
 /* v116 告別標題頁：照顧紀錄 */
 .fwrec{list-style:none;margin:0;padding:0;display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
 .fwrec li{min-width:120px;padding:12px 16px;border-radius:16px;background:rgba(246,234,218,.12);display:flex;flex-direction:column;align-items:center;gap:2px}
