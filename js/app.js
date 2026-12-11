@@ -117,7 +117,7 @@ const COVBG=`<svg class="bgs" viewBox="0 0 2068 1002" preserveAspectRatio="none"
 /* 封面物件 [代號, 素材, x, y, 寬, 高, 動態類型]（座標以 2576×1248 的封面為準，位置對照封面設計圖）
    五個小物件沿著一條「由遠到近」的路線平均排開：水碗（左上最遠）→ 飼料袋 → 睡墊 → 項圈（最下面）→ 房子（前景），避開標題、開始按鈕、哈士奇和日曆。
    近大遠小：越上面＝越遠＝越小（水碗、掛在遠處的日曆），越下面＝越近＝越大（項圈、房子、最前面的哈士奇）；只改大小，中心點不變（房子、哈士奇底部貼地，日曆上緣不變） */
-const CVO=[['bowl','cvBowl',280,198,200,83,'fl'],['bag','cvBag',85,416,230,248,'fl'],['bed','cvBed',135,761,330,198,'fl'],['collar','cvCollar',350,1060,240,179,'fl'],['house','cvHouse',590,859,420,302,'hse'],['ttK','cvTK',499,394,1153,321,'ttl'],['ttG','cvTG',499,394,1153,321,'ttl'],['pgC','cvC',1762,219,176,178,'fl'],['pgB','cvB',1921,108,169,86,'fl'],['pgA','cvA',1553,-44,322,172,'fl'],['dog','cvDog',1706,133,832,1115,'dgo'],['cal','cvCal',2103,-48,524,513,'calo']];
+const CVO=[['bowl','cvBowl',166,139,334,139,'fl'],['bag','cvBag',92,483,262,283,'fl'],['bed','cvBed',318,776,320,192,'fl'],['collar','cvCollar',255,1051,204,152,'fl'],['house','cvHouse',610,895,381,274,'hse'],['ttK','cvTK',499,394,1153,321,'ttl'],['ttG','cvTG',499,394,1153,321,'ttl'],['pgC','cvC',1762,219,176,178,'fl'],['pgB','cvB',1921,108,169,86,'fl'],['pgA','cvA',1553,-44,322,172,'fl'],['dog','cvDog',1706,133,832,1115,'dgo'],['cal','cvCal',2103,-48,524,513,'calo']];
 /* 每個物件的「距離」：0＝很遠、1＝最近（目前只記錄在 --dp，動態幅度維持原本的樣子） */
 const CVD={bowl:.3,bag:.55,bed:.75,collar:1,house:.9,ttK:.18,ttG:.22,pgA:.45,pgB:.5,pgC:.4,dog:.85,cal:.3};
 let CVA=[],CVT=[];
@@ -126,7 +126,7 @@ function cvStop(){CVA.forEach(a=>{try{a.cancel()}catch(e){}});CVA=[];CVT.forEach
 const CVX=k=>k=='dog'||k=='house'?[.5,1]:k=='cal'?[.5,0]:k=='pgC'?[.1,0]:[.5,.5];
 function cover(){S.step=0;S.reg=0;S.owner=null;const rg=$('.rgm');if(rg)rg.remove();S.kseen={};S.b='柴犬';cvStop();window.bgmRestart&&bgmRestart();
 const cvh=CVO.map(([k,a,x,y,w,h,c],i)=>`<div class="cvo ${c} ${k=='dog'?'':''}" data-k="${k}" style="left:calc(${x+w*CVX(k)[0]}/2576*100cqw - ${w*CVX(k)[0]}*var(--s));top:calc(${y+h*CVX(k)[1]}/1248*100cqh - ${h*CVX(k)[1]}*var(--s));width:calc(${w}*var(--s));--s:var(${c=='ttl'?'--k':'--u'});--t:${(4.4+i*.37%2.6).toFixed(2)}s;--l:${(-i*.7).toFixed(1)}s;--dy:${i%2?-2.4:-3.2}%;--r0:${i%2?-1.2:1}deg;--r1:${i%2?1:-1.2}deg;--dp:${CVD[k]||.5}"><div class="cvi"><img src="${A[a]}" alt="" draggable="false"></div></div>`).join('');
-app.innerHTML=`<section class="cvf" id="cv">${nav(-1)}<div class="hs" id="hs"><div class="cam" id="cam"><img class="hbg" src="${A.cvBg}" alt="毛²評估所">${cvh}</div></div><button class="sk cvsk" type="button">略過動畫 ▸</button><div class="cmf"><h1 class="cmh2">領養前，<br>先過 <em>30</em> 天。</h1><p class="cms2"><b>30 DAYS</b>先認識自己，再找到最合拍的狗狗，<br>陪牠過 30 天。你準備好當小飼主了嗎？</p><div class="cmb"><button class="go" data-a="start">開始體驗</button></div></div><p class="chint"><i></i>這 30 天，會帶你走過狗狗從小狗到老狗的一生。<br>每一天都是一件重要的照顧小事，等你來幫牠決定！</p><div class="rwf">${Object.values(B).map(b=>`<img src="${A[b.k]}" alt="">`).join('')}</div></section>`;scrollTo(0,0);cvPlay()}
+app.innerHTML=`<section class="cvf" id="cv">${nav(-1)}<div class="hs" id="hs"><div class="cam" id="cam"><img class="hbg" src="${A.cvBg}" alt="毛²評估所">${cvh}</div></div><div class="cmf"><h1 class="cmh2">領養前，<br>先過 <em>30</em> 天。</h1><p class="cms2"><b>30 DAYS</b>先認識自己，再找到最合拍的狗狗，<br>陪牠過 30 天。你準備好當小飼主了嗎？</p><div class="cmb"><button class="go" data-a="start">開始體驗</button></div></div><p class="chint"><i></i>這 30 天，會帶你走過狗狗從小狗到老狗的一生。<br>每一天都是一件重要的照顧小事，等你來幫牠決定！</p><div class="rwf">${Object.values(B).map(b=>`<img src="${A[b.k]}" alt="">`).join('')}</div></section>`;scrollTo(0,0);cvPlay()}
 function cvPlay(){const cv=$('#cv'),hs=$('#hs'),cam=$('#cam');if(!hs)return;
 const fin=()=>{cvStop();cv.classList.add('idle','cta')};
 if(RM||matchMedia('(prefers-reduced-motion:reduce)').matches){fin();return}
@@ -161,14 +161,14 @@ an(q('dog'),[{transform:`translateX(${px(2576-1706+60)})`},{transform:'translate
 an(I('dog'),dg,{delay:5000,duration:1500});
 an(q('dog'),[{transform:'scale(1,1)'},{transform:'scale(1.03,.96)',offset:.4},{transform:'scale(.995,1.015)',offset:.75},{transform:'scale(1,1)'}],{delay:6500,duration:450,easing:'ease-out'});
 CVT.push(setTimeout(()=>cv.classList.add('cta'),6300),setTimeout(fin,7100));
-hs.onclick=()=>{if(!cv.classList.contains('idle'))fin()};const sb=cv.querySelector('.cvsk');if(sb)sb.onclick=e=>{e.stopPropagation();if(!cv.classList.contains('idle'))fin()}}
+hs.onclick=()=>{if(!cv.classList.contains('idle'))fin()}}
 let ITM=[];
 function intro(x,y){if($('.intro'))return;if(RM)return setup();ITM.forEach(clearTimeout);ITM=[];const T=[1900,2600,1500],o=document.createElement('div');o.className='intro';o.style.cssText=`--x:${x}px;--y:${y}px`;
-o.innerHTML=`<div class="sn"><small>毛²評估所　A 30-DAY DOG TRIAL</small><h2>養一隻狗，</h2><h2 class="lt">不是一個決定。</h2></div><div class="sn"><h2>而是接下來，</h2><h2 class="lt">每一天的選擇。</h2><p>先看清自己的生活，遇見最合拍的牠，<br>再用 30 天的日曆，試著照顧牠。</p><div class="ir">${ICO.map(k=>`<img src="${A['ic_'+B[k].k]}" alt="">`).join('')}</div></div><div class="sn"><h2 class="wh">先從你的家開始。</h2><span class="ar2">01 · LIVING SPACE ↓</span></div><div class="ib"><i></i></div><button class="sk" type="button">略過 ▸</button>`;
+o.innerHTML=`<div class="sn"><small>毛²評估所　A 30-DAY DOG TRIAL</small><h2>養一隻狗，</h2><h2 class="lt">不是一個決定。</h2></div><div class="sn"><h2>而是接下來，</h2><h2 class="lt">每一天的選擇。</h2><p>先看清自己的生活，遇見最合拍的牠，<br>再用 30 天的日曆，試著照顧牠。</p><div class="ir">${ICO.map(k=>`<img src="${A['ic_'+B[k].k]}" alt="">`).join('')}</div></div><div class="sn"><h2 class="wh">先從你的家開始。</h2><span class="ar2">01 · LIVING SPACE ↓</span></div><div class="ib"><i></i></div>`;
 document.body.append(o);burst(x,y);const sn=$$('.sn',o);let k=-1,done=0;
 const end=()=>{if(done)return;done=1;ITM.forEach(clearTimeout);setup();o.classList.add('out');setTimeout(()=>o.remove(),900)},
 go=()=>{if(done)return;k++;if(k>=sn.length)return end();sn.forEach((s,i)=>s.classList.toggle('on',i==k));$('.ib i',o).style.width=(k+1)/sn.length*100+'%';burst(innerWidth/2,innerHeight/2);ITM.push(setTimeout(go,T[k]))};
-o.onclick=e=>{if(e.target.closest('.sk'))return end();ITM.forEach(clearTimeout);go()};ITM.push(setTimeout(go,650))}
+o.onclick=()=>{ITM.forEach(clearTimeout);go()};ITM.push(setTimeout(go,650))}
 const EB=['🏠 住的地方','⏰ 陪伴時間','👨‍👩‍👧 家人','🌳 假日','💰 每個月的錢','🐶 取名字'],SUBT=['狗狗需要能轉身、跑一跑的地方。','有人陪，是狗狗最在意的事。','誰可以和你一起照顧牠？','假日的生活，會影響狗狗每天過得怎麼樣。','可以問問爸爸媽媽喔！（一包餅乾約 30 元、一個玩具約 300 元、一顆糖果約 10 元、一盒積木約 1,000 元）','配對完成，替牠取個名字吧。'];
 const ws=(x,y0,n,c=2)=>Array.from({length:n*c},(_,i)=>`<rect x="${x+(i%c)*13}" y="${y0+(i/c|0)*13}" width="8" height="7" fill="#fff"/>`).join('');
 const clk=f=>{const a=f*6.2832;return `<svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="42" fill="#E8DCC4" stroke="#16262F" stroke-width="3"/>${f>=1?'<circle cx="60" cy="60" r="42" fill="#E8A058"/>':`<path d="M60 60 L60 18 A42 42 0 ${f>.5?1:0} 1 ${60+42*Math.sin(a)} ${60-42*Math.cos(a)} Z" fill="#E8A058"/>`}<circle cx="60" cy="60" r="42" fill="none" stroke="#16262F" stroke-width="3"/><rect x="58" y="10" width="4" height="8" fill="#16262F"/></svg>`};
