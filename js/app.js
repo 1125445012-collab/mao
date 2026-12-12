@@ -13,11 +13,11 @@ const B={
 '哈士奇':{en:'SIBERIAN HUSKY',k:'husky',e:5,a:2,s:5,g:3,z:1.3,ac:'#8E8F94',tag:'需要大量運動',f:'通常需要很多時間照顧，每天要很多運動，也要耐心訓練。',n:{act:'精力通常很多，很多哈士奇每天需要大約 2 小時的運動和活動。',alone:'被留在家太久，可能會挖洞、大聲嚎叫，甚至想跑出去。',care:'毛有兩層又很厚，換毛時家裡到處都是毛，要常常吸地。',cost:'大型犬又很愛動，飼料、用品和被咬壞東西的花費都不少。',train:'聰明又獨立，常常會試試看你的規則是不是真的，要有耐心、全家規則一致。'}},
 '米克斯':{en:'MIXED BREED',k:'mutt',e:3,a:4,s:3,g:2,z:1,ac:'#6E6A66',tag:'個性各有不同',f:'每一隻的個性和外表都不一樣，很多正在收容所等一個不會放棄牠的家。',n:{act:'每一隻的運動量都不一樣，多觀察牠，比看標籤更準。',alone:'很多米克斯適應力很好，但每一隻過去的經歷不同，要慢慢讓牠有安全感。',care:'毛可能長也可能短，要依照牠的毛來照顧。',cost:'每一隻的健康狀況都不同，一樣要定期健康檢查，也要存一筆看醫生的錢。',train:'領養長大的米克斯已經有自己的習慣，要有耐心，每天用一樣的方式教。'}}};
 const ST=[
-{k:'home',t:'你家是什麼樣子？',s:'住的地方',o:[['small','小公寓','空間比較小'],['elevator','電梯大樓','要搭電梯出門'],['house','透天厝','有樓梯的房子'],['yard','有院子的房子','可以在院子跑']]},
-{k:'athome',t:'每天可以陪狗狗多久？',s:'陪伴時間',o:[[1,'不到 1 小時','家人都很晚回家'],[2,'1–3 小時','晚上和假日可以陪'],[3,'3–5 小時','有半天可以陪'],[4,'5 小時以上','幾乎都有人在家']]},
-{k:'members',t:'家裡有幾個人？',s:'誰可以一起照顧？',o:[[1,'只有一個人','沒有人可以幫忙'],[2,'兩個人','我和一位家人'],[3,'爸媽和小孩','有大人也有小孩'],[5,'很多人','和爺爺奶奶一起住']]},
+{k:'home',t:'你的家適合狗狗生活嗎？',s:'住的地方',o:[['small','小公寓','空間比較小'],['elevator','電梯大樓','要搭電梯出門'],['house','透天厝','有樓梯的房子'],['yard','有院子的房子','可以在院子跑']]},
+{k:'athome',t:'一天能陪牠多久？',s:'陪伴時間',o:[[1,'不到 1 小時','大家都忙到很晚'],[2,'1–3 小時','放學後和假日可以陪'],[3,'3–5 小時','家裡常常有人在'],[4,'5 小時以上','幾乎都有人在家']]},
+{k:'members',t:'誰可以和你一起照顧牠？',s:'誰可以一起照顧？',o:[[1,'只有一個人','沒有人可以幫忙'],[2,'兩個人','我和一位家人'],[3,'爸媽和小孩','有大人也有小孩'],[5,'很多人','和爺爺奶奶一起住']]},
 {k:'outing',t:'你家的假日比較常…',s:'假日的時間',o:[['low','待在家裡','在家休息、看電視'],['high','出門玩','去郊遊、爬山、逛街']]},
-{k:'budget',t:'家裡每個月可以花多少錢養狗？',s:'每個月的錢',o:[[1,'3,000 元以下','🍪 大約 100 包餅乾'],[2,'3,000–5,000 元','🧸 大約 10～16 個玩具'],[3,'5,000–8,000 元','🍬 大約 500～800 顆糖果'],[4,'8,000 元以上','🧱 超過 8 盒積木']]},
+{k:'budget',t:'每個月能準備多少錢養牠？',s:'每個月的錢',o:[[1,'3,000 元以下','🍪 大約 100 包餅乾'],[2,'3,000–5,000 元','🧸 大約 10～16 個玩具'],[3,'5,000–8,000 元','🍬 大約 500～800 顆糖果'],[4,'8,000 元以上','🧱 超過 8 盒積木']]},
 {k:'name',t:'替牠取個名字',s:'配對完成，替牠取個名字吧。'}];
 const SG=[['幼犬期・0–1 歲','一切都是第一次：牠在學你，你也在學牠。',8],['青年期・1–3 歲','牠的精力超多！要用耐心慢慢教牠規矩。',15],['成熟成犬期・3–8 歲','牠長大了，每天的照顧一樣都不能少。',22],['高齡期・8 歲以後','牠走得慢了，你的陪伴變得最重要。',30]];
 const sg=d=>SG.findIndex(x=>d<=x[2]);
@@ -118,6 +118,18 @@ const S={step:0,b:'柴犬',name:'',pf:{},ex:[]};
    開始新的 30 天時會清空上一輪的學習紀錄；家庭任務、成就、聲音設定不會被清掉。 */
 function lsave(){try{localStorage.setItem('mpsLearn',JSON.stringify({learn:S.learn||{},qz:S.qz||{}}))}catch(e){}}
 try{const v=JSON.parse(localStorage.getItem('mpsLearn')||'{}')||{};S.learn=v.learn&&typeof v.learn=='object'?v.learn:{};S.qz=v.qz&&typeof v.qz=='object'?v.qz:{}}catch(e){}
+/* v125 進度保存：小飼主證、五題評估、配對的狗狗和名字、30 天走到哪一天、每一題的選擇、狗狗的狀態數值，
+   都存在這台裝置（localStorage 'mpsRun'）。離開網站再回來，首頁會出現「繼續上次的進度」。
+   ph：pf 評估中、match 配對中、play 30 天進行中、end 30 天走完 */
+const RK='mpsRun',RUNK=['b','name','pf','ex','owner','reg','best','step','pi','day','happy','health','trust','stress','time','family','money','spent','bor','flags','ab','sud','sudT','sdDays','sdDone','sp'];
+function rsave(ph){try{const o={v:1,ph,at:Date.now()};RUNK.forEach(k=>{o[k]=S[k]});o.hist=(S.hist||[]).map(h=>({d:h.d,id:h.e.id,i:h.e.options.indexOf(h.o)}));localStorage.setItem(RK,JSON.stringify(o))}catch(e){}}
+function rload(){try{const o=JSON.parse(localStorage.getItem(RK)||'null');return o&&o.v==1&&B[o.b]&&o.reg?o:null}catch(e){return null}}
+function rclear(){try{localStorage.removeItem(RK)}catch(e){}}
+function rinfo(o){o={...o,name:String(o.name||'').replace(/[<>&"']/g,'')};return o.ph=='play'?`${o.name}（${o.b}）・DAY ${String(Math.min(o.day||1,30)).padStart(2,'0')} / 30`:o.ph=='end'?`${o.name}（${o.b}）・30 天已完成，可以看回憶錄`:o.ph=='match'?'評估做完了，正在挑選狗狗':`評估做到第 ${(o.step||0)+1} 題`}
+function resume(){const o=rload();if(!o)return cover();stopAll();RUNK.forEach(k=>{if(o[k]!==undefined)S[k]=o[k]});S.pf=S.pf||{};S.ex=S.ex||[];
+S.hist=(o.hist||[]).map(h=>{const e=EV(h.id)||(D.s||[]).find(x=>x.id==h.id);return e&&e.options[h.i]?{d:h.d,e,o:e.options[h.i]}:null}).filter(Boolean);
+if(o.ph=='play'||o.ph=='end'){buildSeq();S.pi=Math.max(0,Math.min(S.pi||0,SEQ.length-1));play(1);if(o.ph=='end'||SEQ[S.pi].t=='f')setTimeout(()=>farewell(),RM?0:400)}
+else if(o.ph=='match')match(1);else setup()}
 const fill=t=>t.replace(/\{n\}/g,S.name);
 /* particles */
 const cv=$('#fx'),cx=cv.getContext('2d');let P=[],W,H;
@@ -142,7 +154,7 @@ function cvStop(){CVA.forEach(a=>{try{a.cancel()}catch(e){}});CVA=[];CVT.forEach
 const CVX=k=>k=='dog'||k=='house'?[.5,1]:k=='cal'?[.5,0]:k=='pgC'?[.1,0]:[.5,.5];
 function cover(){S.step=0;S.reg=0;S.owner=null;const rg=$('.rgm');if(rg)rg.remove();S.kseen={};S.b='柴犬';cvStop();window.bgmRestart&&bgmRestart();
 const cvh=CVO.map(([k,a,x,y,w,h,c],i)=>`<div class="cvo ${c} ${k=='dog'?'':''}" data-k="${k}" style="left:calc(${x+w*CVX(k)[0]}/2576*100cqw - ${w*CVX(k)[0]}*var(--s));top:calc(${y+h*CVX(k)[1]}/1248*100cqh - ${h*CVX(k)[1]}*var(--s));width:calc(${w}*var(--s));--s:var(${c=='ttl'?'--k':'--u'});--t:${(4.4+i*.37%2.6).toFixed(2)}s;--l:${(-i*.7).toFixed(1)}s;--dy:${i%2?-2.4:-3.2}%;--r0:${i%2?-1.2:1}deg;--r1:${i%2?1:-1.2}deg;--dp:${CVD[k]||.5}"><div class="cvi"><img src="${A[a]}" alt="" draggable="false"></div></div>`).join('');
-app.innerHTML=`<section class="cvf" id="cv">${nav(-1)}<div class="hs" id="hs"><div class="cam" id="cam"><img class="hbg" src="${A.cvBg}" alt="毛²評估所">${cvh}</div></div><div class="cmf"><h1 class="cmh2">領養前，<br>先過 <em>30</em> 天。</h1><p class="cms2"><b>30 DAYS</b>先認識自己，再找到最合拍的狗狗，<br>陪牠過 30 天。你準備好當小飼主了嗎？</p><div class="cmb"><button class="go" data-a="start">開始體驗</button></div></div><p class="chint"><i></i>這 30 天，會帶你走過狗狗從小狗到老狗的一生。<br>每一天都是一件重要的照顧小事，等你來幫牠決定！</p><div class="rwf">${Object.values(B).map(b=>`<img src="${A[b.k]}" alt="">`).join('')}</div></section>`;scrollTo(0,0);cvPlay()}
+app.innerHTML=`<section class="cvf" id="cv">${nav(-1)}<div class="hs" id="hs"><div class="cam" id="cam"><img class="hbg" src="${A.cvBg}" alt="毛²評估所">${cvh}</div></div><div class="cmf"><h1 class="cmh2">領養前，<br>先過 <em>30</em> 天。</h1><p class="cms2"><b>30 DAYS</b>先認識自己，再找到最合拍的狗狗，<br>陪牠過 30 天。你準備好當小飼主了嗎？</p><div class="cmb">${(()=>{const o=rload();return o?`<button class="go" data-a="resume">▶ 繼續上次的進度</button><button class="rst" data-a="start">重新開始</button><p class="rsi">上次玩到：${rinfo(o)}</p>`:'<button class="go" data-a="start">開始體驗</button>'})()}</div></div><p class="chint"><i></i>這 30 天，會帶你走過狗狗從小狗到老狗的一生。<br>每一天都是一件重要的照顧小事，等你來幫牠決定！</p><div class="rwf">${Object.values(B).map(b=>`<img src="${A[b.k]}" alt="">`).join('')}</div></section>`;scrollTo(0,0);cvPlay()}
 function cvPlay(){const cv=$('#cv'),hs=$('#hs'),cam=$('#cam');if(!hs)return;
 const fin=()=>{cvStop();cv.classList.add('idle','cta')};
 if(RM||matchMedia('(prefers-reduced-motion:reduce)').matches){fin();return}
@@ -185,7 +197,7 @@ document.body.append(o);burst(x,y);const sn=$$('.sn',o);let k=-1,done=0;
 const end=()=>{if(done)return;done=1;ITM.forEach(clearTimeout);setup();o.classList.add('out');setTimeout(()=>o.remove(),900)},
 go=()=>{if(done)return;k++;if(k>=sn.length)return end();sn.forEach((s,i)=>s.classList.toggle('on',i==k));$('.ib i',o).style.width=(k+1)/sn.length*100+'%';burst(innerWidth/2,innerHeight/2);ITM.push(setTimeout(go,T[k]))};
 o.onclick=()=>{ITM.forEach(clearTimeout);go()};ITM.push(setTimeout(go,650))}
-const EB=['🏠 住的地方','⏰ 陪伴時間','👨‍👩‍👧 家人','🌳 假日','💰 每個月的錢','🐶 取名字'],SUBT=['狗狗需要能轉身、跑一跑的地方。','有人陪，是狗狗最在意的事。','誰可以和你一起照顧牠？','假日的生活，會影響狗狗每天過得怎麼樣。','可以問問爸爸媽媽喔！（一包餅乾約 30 元、一個玩具約 300 元、一顆糖果約 10 元、一盒積木約 1,000 元）','配對完成，替牠取個名字吧。'];
+const EB=['🏠 住的地方','⏰ 陪伴時間','👨‍👩‍👧 家人','🌳 假日','💰 每個月的錢','🐶 取名字'],SUBT=['選一個最像你家的。狗狗需要能轉身、跑一跑的地方。','想想你和家人平常一天的作息：上學、下班、補習、睡覺。','選一個最像你家的。家裡有幾個人可以幫忙？','假日的生活，會影響狗狗每天過得怎麼樣。','可以問問爸爸媽媽喔！（一包餅乾約 30 元、一個玩具約 300 元、一顆糖果約 10 元、一盒積木約 1,000 元）','配對完成，替牠取個名字吧。'];
 const ws=(x,y0,n,c=2)=>Array.from({length:n*c},(_,i)=>`<rect x="${x+(i%c)*13}" y="${y0+(i/c|0)*13}" width="8" height="7" fill="#fff"/>`).join('');
 const clk=f=>{const a=f*6.2832;return `<svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="42" fill="#E8DCC4" stroke="#16262F" stroke-width="3"/>${f>=1?'<circle cx="60" cy="60" r="42" fill="#E8A058"/>':`<path d="M60 60 L60 18 A42 42 0 ${f>.5?1:0} 1 ${60+42*Math.sin(a)} ${60-42*Math.cos(a)} Z" fill="#E8A058"/>`}<circle cx="60" cy="60" r="42" fill="none" stroke="#16262F" stroke-width="3"/><rect x="58" y="10" width="4" height="8" fill="#16262F"/></svg>`};
 const fg=(x,h,c)=>`<circle cx="${x}" cy="${100-h-10}" r="8" fill="${c}"/><rect x="${x-9}" y="${100-h}" width="18" height="${h}" rx="9" fill="${c}"/>`,svg=b=>`<svg viewBox="0 0 120 120" aria-hidden="true">${b}</svg>`;
@@ -212,7 +224,7 @@ const v=SVP[k];if(v&&v.quiz){const s=v.quiz[i];return `<div class="qz-dog sv${SV
 return h?`<div class="qz-dog np ${p}" id="qzd"><img src="${A[k+'_'+p]}" style="height:${Math.min(112,104*h[p]/h.stand).toFixed(1)}%" alt="${S.b}">`:`<div class="qz-dog" id="qzd"><img src="${A[k]}" alt="${S.b}">`}
 /* 小飼主登記表：進入評估第 1 題前填寫一次（回首頁後重新填） */
 /* 登記表的預設選項：欄位先帶入預設值，可以點選項快速換，也可以直接改成自己的 */
-const RGD={n:['小飼主','小毛','小寶','小樂'],a:[9,10,11,12]};
+const RGD={n:['小飼主','小毛','小寶','小樂'],a:[9,10,11,12]},RGG=['三年級','四年級','五年級','六年級','其他'];
 const RGW=['散步、逛公園','在家陪伴、一起放鬆','一起出遊、旅行','教牠新把戲','拍照、留下紀錄'];
 /* 小飼主證：上方是會跟著填寫即時更新的證件卡；下面一步一步填（名字、年齡、想一起做的事、想養的狗）。
    承諾不用打勾，改成「按一下蓋上爪印」。欄位 id 不變（rgn、rga、rgw、rgp、rgok），測試用 SKIP 也照常能用。 */
@@ -245,11 +257,13 @@ function regModal(){if($('.rgm'))return;const o=S.owner||{},m=document.createEle
 const w0=o.w||RGW[0],p0=o.p||'';
 /* 版型（v91「我的第一張小飼主證」）：左 55% 依序填四件事；右 45% 是即時更新的證件（主要視覺）＋約定爪印＋領取按鈕。手機改成直向：標題 → 證件 → 名字、年齡 → 心願 → 犬種 → 約定 → 領取 */
 m.innerHTML=`<form class="rgb kid rgv" novalidate><div class="rgL">
-<header class="rg-hd"><small>OWNER CARD</small><h2 id="rgt">我的第一張小飼主證</h2><p>填好 4 件事，就能領取專屬證件！</p></header>
+<header class="rg-hd"><small>OWNER CARD</small><h2 id="rgt">我的第一張小飼主證</h2><p>填好下面這幾件事，就能領取專屬證件！</p></header>
 <section class="kq rgq q-n"><h3><i>1</i>你叫什麼名字？</h3><input id="rgn" maxlength="10" placeholder="寫下你的名字" autocomplete="off" value="${o.n||RGD.n[0]}"><span class="chp rgc" data-for="rgn"><small>快速選：</small>${RGD.n.map(v=>`<button type="button" data-v="${v}">${v}</button>`).join('')}</span><em></em></section>
 <section class="kq rgq q-a"><h3><i>2</i>你今年幾歲？</h3><span class="chp rgc rga4" data-for="rga">${RGD.a.map(v=>`<button type="button" data-v="${v}">${v} 歲</button>`).join('')}</span><div class="kstep"><small>其他年齡</small><button type="button" data-ag="-1" aria-label="少一歲">−</button><input id="rga" type="number" inputmode="numeric" min="1" max="120" value="${o.a||RGD.a[1]}" aria-label="年齡"><span>歲</span><button type="button" data-ag="1" aria-label="多一歲">＋</button></div><em></em></section>
-<section class="kq rgq q-w"><h3><i>3</i>你最想和狗狗一起做什麼？</h3><div class="ktiles">${RGW.map(x=>`<button type="button" class="ktile${x==w0?' on':''}" data-w="${x}"><i class="rgic">${RGI[x]}</i><span>${RGL[x]||x}</span></button>`).join('')}</div><input type="hidden" id="rgw" value="${w0}"></section>
-<section class="kq rgq q-p"><h3><i>4</i>心裡想養哪種狗狗？</h3><p class="rgnote">現在還不確定也沒關係，等等還可以認識不同的狗狗。</p><div class="kdogs"><button type="button" class="kdog kq-un${p0?'':' on'}" data-p=""><i class="kq0">${RGQ}</i><span>還不確定</span></button>${Object.keys(B).map(k=>`<button type="button" class="kdog${p0==k?' on':''}" data-p="${k}"><img src="${A['ic_'+B[k].k]}" alt=""><span>${k}</span></button>`).join('')}</div><input type="hidden" id="rgp" value="${p0}"></section>
+<section class="kq rgq q-g"><h3><i>3</i>你讀幾年級？</h3><span class="chp rgk2" data-for="rgg">${RGG.map(v=>`<button type="button" data-g="${v}" class="${o.g==v?'on':''}">${v}</button>`).join('')}</span><p class="rgnote">不想說也可以不選。</p><input type="hidden" id="rgg" value="${o.g||''}"></section>
+<section class="kq rgq q-k"><h3><i>4</i>今天有家長陪你一起嗎？</h3><span class="chp rgk2" data-for="rgk"><button type="button" data-k="1" class="${o.k===1?'on':''}">有，一起玩</button><button type="button" data-k="0" class="${o.k===0?'on':''}">我先自己玩</button></span><p class="rgnote">自己玩也沒關係，最後的報告可以拿給家長看。</p><input type="hidden" id="rgk" value="${o.k==null?'':o.k}"><em></em></section>
+<section class="kq rgq q-w"><h3><i>5</i>你最想和狗狗一起做什麼？</h3><div class="ktiles">${RGW.map(x=>`<button type="button" class="ktile${x==w0?' on':''}" data-w="${x}"><i class="rgic">${RGI[x]}</i><span>${RGL[x]||x}</span></button>`).join('')}</div><input type="hidden" id="rgw" value="${w0}"></section>
+<section class="kq rgq q-p"><h3><i>6</i>心裡想養哪種狗狗？</h3><p class="rgnote">現在還不確定也沒關係，等等還可以認識不同的狗狗。</p><div class="kdogs"><button type="button" class="kdog kq-un${p0?'':' on'}" data-p=""><i class="kq0">${RGQ}</i><span>還不確定</span></button>${Object.keys(B).map(k=>`<button type="button" class="kdog${p0==k?' on':''}" data-p="${k}"><img src="${A['ic_'+B[k].k]}" alt=""><span>${k}</span></button>`).join('')}</div><input type="hidden" id="rgp" value="${p0}"></section>
 <button type="button" class="rgh">← 回首頁</button></div>
 <aside class="rgR">
 <p class="rgtip"><i class="rgeye">${RGEYE}</i>證件預覽・會跟著你填的內容改變</p>
@@ -263,7 +277,7 @@ m.innerHTML=`<form class="rgb kid rgv" novalidate><div class="rgL">
 <button type="submit" class="rgo">領取我的小飼主證 →</button></aside></form>`;
 const f=$('form',m),err=(id,t)=>{const el=id=='rgok'?$('#rge',m):$('#'+id,m).closest('.kq').querySelector('em');el.textContent=t||'';if(id!='rgok')$('#'+id,m).classList.toggle('bad',!!t)};
 /* 證件卡即時更新 */
-const card=()=>{const n=$('#rgn',m).value.trim(),a=$('#rga',m).value.trim(),w=$('#rgw',m).value,p=$('#rgp',m).value;$('#kcN',m).textContent=n||'你的名字';$('#kcA',m).textContent=a?a+' 歲':'？ 歲';$('#kcW',m).innerHTML=`<i class="oc-wi">${RGI[w]||''}</i>${RGL[w]||w}`;$('#kcP',m).innerHTML=p?`<img src="${A['ic_'+B[p].k]}" alt="">`:`<b>${RGQ}</b>`;$('#kcPn',m).textContent=p||'還不確定'};
+const card=()=>{const n=$('#rgn',m).value.trim(),a=$('#rga',m).value.trim(),w=$('#rgw',m).value,p=$('#rgp',m).value;$('#kcN',m).textContent=n||'你的名字';{const g=$('#rgg',m).value;$('#kcA',m).textContent=(a?a+' 歲':'？ 歲')+(g&&g!='其他'?'・'+g:'')}$('#kcW',m).innerHTML=`<i class="oc-wi">${RGI[w]||''}</i>${RGL[w]||w}`;$('#kcP',m).innerHTML=p?`<img src="${A['ic_'+B[p].k]}" alt="">`:`<b>${RGQ}</b>`;$('#kcPn',m).textContent=p||'還不確定'};
 const pledge=on=>{$('#rgok',m).checked=on;const b=$('.kpaw',m);b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);$('span',b).textContent=on?'約定完成！':'按一下，蓋上我的爪印';$('#kcS',m).classList.toggle('on',on);if(on){err('rgok','');const r=b.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2)}};
 /* 領取後：先顯示完成畫面（完整證件＋恭喜），按「開始」才照原本流程：第一次打開遊玩說明、進入評估 setup() */
 const go=first=>{if(m._d){m._d.remove();m._d=null}if(first&&window.guideOpen)setTimeout(()=>{if(!$('.gd-m'))guideOpen()},RM?0:450);if(S.step<4){S.b=best();setup()}m.classList.add('out');setTimeout(()=>m.remove(),RM?0:300)};
@@ -272,15 +286,17 @@ d.innerHTML=`<div class="rgd-in">${$('.ocard',m).outerHTML}<h3><i class="rgpop">
 document.body.append(d);m._d=d;const g=$('.rgd-go',d);g.addEventListener('click',()=>go(first));setTimeout(()=>g.focus({preventScroll:true}),60);
 const r=$('.ocard',d).getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2);setTimeout(()=>burst(r.left+r.width*.2,r.top+r.height*.3),250);setTimeout(()=>burst(r.left+r.width*.8,r.top+r.height*.3),450)};
 f.addEventListener('submit',ev=>{ev.preventDefault();if(m._done){go(m._done==2);return}const n=$('#rgn',m).value.trim(),a=$('#rga',m).value.trim(),ag=+a,ok=$('#rgok',m).checked;
-err('rgn',n?'':'寫下你的名字吧！');err('rga',!a?'告訴我們你幾歲吧！':(ag>=1&&ag<=120&&Number.isInteger(ag))?'':'年齡要是 1 到 120 的數字喔');err('rgok',ok?'':'記得先蓋上爪印，完成約定喔！');
-const bad=[!n&&'rgn',(!a||!(ag>=1&&ag<=120&&Number.isInteger(ag)))&&'rga',!ok&&'rgok'].find(Boolean);if(bad){const el=bad=='rgok'?$('.kpaw',m):$('#'+bad,m);el.focus();el.scrollIntoView({block:'center',behavior:RM?'auto':'smooth'});if(bad=='rgok'){el.classList.remove('shk');void el.offsetWidth;el.classList.add('shk')}return}
-const first=!S.reg;S.owner={n,a:ag,w:$('#rgw',m).value,p:$('#rgp',m).value,ok:1};S.ex=RGT[S.owner.w]?[RGT[S.owner.w]]:[];S.reg=1;card();done(first)});
+err('rgn',n?'':'寫下你的名字吧！');err('rga',!a?'告訴我們你幾歲吧！':(ag>=1&&ag<=120&&Number.isInteger(ag))?'':'年齡要是 1 到 120 的數字喔');err('rgok',ok?'':'記得先蓋上爪印，完成約定喔！');const kv=$('#rgk',m).value;err('rgk',kv===''?'選一個就可以了！':'');
+const bad=[!n&&'rgn',(!a||!(ag>=1&&ag<=120&&Number.isInteger(ag)))&&'rga',kv===''&&'rgk',!ok&&'rgok'].find(Boolean);if(bad){const el=bad=='rgok'?$('.kpaw',m):bad=='rgk'?$('.q-k button',m):$('#'+bad,m);el.focus();el.scrollIntoView({block:'center',behavior:RM?'auto':'smooth'});if(bad=='rgok'){el.classList.remove('shk');void el.offsetWidth;el.classList.add('shk')}return}
+const first=!S.reg;S.owner={n,a:ag,g:$('#rgg',m).value,k:+kv,w:$('#rgw',m).value,p:$('#rgp',m).value,ok:1};S.ex=RGT[S.owner.w]?[RGT[S.owner.w]]:[];S.reg=1;rsave('pf');card();done(first)});
 /* 預設選項：點一下就填入；目前的值會亮起；點進欄位時，若還是預設值就整段選取，直接打字就能取代 */
 const rgOn=()=>{$$('.rgc',m).forEach(c=>{const v=$('#'+c.dataset.for,m).value.trim();$$('button',c).forEach(b=>b.classList.toggle('on',b.dataset.v==v))});card()};rgOn();
 $$('.rgc',m).forEach(c=>c.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;e.preventDefault();const i=$('#'+c.dataset.for,m);i.value=b.dataset.v;err(i.id,'');rgOn();if(i.id=='rgn'){i.focus();i.select()}}));
 ['rgn','rga'].forEach(id=>{const i=$('#'+id,m);i.addEventListener('input',()=>{err(id,'');rgOn()});i.addEventListener('focus',()=>{if($$('.rgc button',m).some(b=>b.dataset.v==i.value.trim()))setTimeout(()=>i.select(),0)})});
 f.addEventListener('click',e=>{const t=e.target.closest('button');if(!t||t.closest('.rgdone'))return;
 if(t.dataset.ag){const i=$('#rga',m),v=Math.min(120,Math.max(1,(+i.value||RGD.a[1])+(+t.dataset.ag)));i.value=v;err('rga','');rgOn()}
+else if(t.dataset.g!=null){const i=$('#rgg',m),v=i.value==t.dataset.g?'':t.dataset.g;i.value=v;$$('.q-g button',m).forEach(x=>x.classList.toggle('on',x.dataset.g==v));card()}
+else if(t.dataset.k!=null){$('#rgk',m).value=t.dataset.k;$$('.q-k button',m).forEach(x=>x.classList.toggle('on',x==t));err('rgk','')}
 else if(t.dataset.w!=null){$('#rgw',m).value=t.dataset.w;$$('.ktile',m).forEach(x=>x.classList.toggle('on',x==t));card()}
 else if(t.dataset.p!=null){$('#rgp',m).value=t.dataset.p;$$('.kdog',m).forEach(x=>x.classList.toggle('on',x==t));card()}
 else if(t.classList.contains('kpaw'))pledge(!$('#rgok',m).checked)});
@@ -298,7 +314,7 @@ OWB.classList.toggle('dim',hit)}
 setInterval(owbUpd,300);addEventListener('resize',owbUpd);addEventListener('scroll',owbUpd,true);
 /* 評估題卡上的登記資訊：心願、想養的狗與牠目前的契合度 */
 const qme=()=>{const o=S.owner;if(!o)return'';const p=o.p&&B[o.p]?`<span>想養：<b>${o.p}</b>${S.step>0?`・目前 ${fit(o.p).pct}%`:''}</span>`:'';return `<p class="qz-me"><span>心願：<b>${o.w}</b></span>${p}</p>`};
-function setup(){if(S.step<4)S.b=best();if(S.step==0&&!S.reg)setTimeout(regModal,0);const s=ST[S.step],i=S.step,N=ST.length-1,two=s.o&&s.o.length==2;
+function setup(){if(S.step<4)S.b=best();if(S.step==0&&!S.reg)setTimeout(regModal,0);else if(S.reg)rsave('pf');const s=ST[S.step],i=S.step,N=ST.length-1,two=s.o&&s.o.length==2;
 const cards=s.o?`<div class="cards ${two?'two':''}">${s.o.map((x,j)=>`<button class="cd ${S.pf[s.k]===x[0]?'on':''}" data-a="val" data-v="${x[0]}" aria-pressed="${S.pf[s.k]===x[0]}">${S.pf[s.k]===x[0]?'<span class="op on">✓ 你選了這個</span>':''}${IC[s.k][x[0]]}<b>${x[1]}</b><small>${x[2]}</small></button>`).join('')}</div>`:`<div class="nmw"><input class="nm" id="nm" maxlength="8" placeholder="小白" value="${S.name}" autocomplete="off"><button class="go" data-a="go">下一步 →</button></div>`;
 app.innerHTML=nav(i==5?1:0)+`<main class="qz"><div class="qz-bg" style="background-image:url(${A[QZS[i]]})"></div>${qdog(i)}${i>0?`<span class="qz-mp">${i<5?`目前最合拍<b>${S.b} ${fit(S.b).pct}%</b>`:S.b}</span>`:''}</div><section class="qz-card"><div class="qz-top"><span class="qz-eb">${EB[i]}</span><div class="qz-paws">${ST.slice(0,N).map((_,j)=>`<i class="${j<i?'done':j==i?'now':''}"></i>`).join('')}</div></div><div class="qz-num"><span class="qz-of">第</span><b>${i+1}</b><span>題，共 ${N} 題</span></div><h1>${s.t}</h1><p>${SUBT[i]}</p>${qme()}${cards}<div class="qz-foot"><button class="bk2" data-a="back">← 上一步</button></div></section></main>`;
 root.style.setProperty('--ac',B[S.b].ac);scrollTo(0,0)}
@@ -323,6 +339,12 @@ RGM={活潑:['牠愛散步，和你一起逛公園剛好','牠不太愛跑跳，
 const rank=()=>Object.keys(B).sort((a,b)=>fit(b).pct-fit(a).pct),best=()=>rank()[0];
 function ready(pf=S.pf){const v=[['空間',{small:3,elevator:5,house:8,yard:10}[pf.home]||5],['家庭',{1:3,2:5,3:8,5:9}[pf.members]||5],['時間',{1:2,2:4,3:7,4:9}[pf.athome]||5],['假日',{low:8,high:4}[pf.outing]||5],['預算',{1:3,2:5,3:8,4:10}[pf.budget]||5]];return {v,pct:Math.round(v.reduce((a,x)=>a+x[1],0)/(v.length*10)*100)}}
 const mp=()=>`<span class="mp">目前最合拍<b>${S.b} ${fit(S.b).pct}%</b></span>`;
+/* v127 四種照顧類型：代表色＋圖示＋類型名稱一起出現（不只靠顏色分辨） */
+const C4COL={ACTIVE:'#C8692A',TRAINING:'#3F7A9E',GROOMING:'#A8537A',OBSERVE:'#4A8659'},C4SN={ACTIVE:'活動運動',TRAINING:'行為訓練',GROOMING:'毛髮清潔',OBSERVE:'個別觀察'};
+const c4of=k=>{const ck=C4K(k);return ck?{...D.C4[ck],key:ck,col:C4COL[ck],sn:C4SN[ck],no:Object.keys(D.C4).indexOf(ck)+1}:null};
+const c4strip=()=>`<section class="c4s"><h2 class="c4s-h">先認識四種照顧類型<small>不同的狗狗，需要的照顧不一樣。點狗狗的名字，就能換成牠看看。</small></h2><div class="c4s-g">${Object.keys(D.C4||{}).map(ck=>{const c=D.C4[ck],no=Object.keys(D.C4).indexOf(ck)+1;return `<div class="c4s-c" style="--tc:${C4COL[ck]}"><div class="c4s-t"><i aria-hidden="true">${c.ic}</i><span><small>TYPE 0${no}</small><b>${c.n}</b></span></div><p class="c4s-f"><b>每天要多花心思：</b>${c.focus}</p><p class="c4s-m">${c.intro}</p><div class="c4s-d">${c.dogs.map(d=>`<button type="button" data-a="mdog" data-v="${d}" class="${d==S.b?'on':''}"><img src="${A['ic_'+B[d].k]}" alt=""><span>${d}</span><em>${fit(d).pct}%</em></button>`).join('')}</div></div>`}).join('')}</div></section>`;
+/* v127 配對結果：分成「你已經有的」「還要準備的」「和家長聊聊」，並提醒合拍度只是參考 */
+const TALK=[['sp','家裡哪裡可以讓牠休息、轉身？要先整理出一個地方嗎？'],['ex','每天誰可以帶牠出去散步、運動？'],['co','大家都不在家的時候，誰可以回來陪牠？'],['cr','餵飯、清便便、梳毛這些事，家裡誰可以一起分擔？'],['bu','每個月的飼料、用品和看醫生的錢，要怎麼準備？']];
 /* 配對：主卡公園邀玩／客廳站立；小卡站立；背面與取名坐下 */
 /* v98 配對階段的狗狗都用側面插圖（assets/dogs/*-side.svg） */
 const mdog=(b,p,cls,w)=>`src="${A[b.k]}" class="${cls} sdg sdg-${w}"`;
@@ -333,7 +355,10 @@ root.style.setProperty('--ac',b.ac);
 $('#mtop').innerHTML=`<div class="mhd"><div><button class="mbk" data-a="mback">← 重新評估</button><small>${k==S.best?'⭐ 最合拍':'🐾 你挑的狗狗'}</small><h1>${k==S.best?'和你最合拍的狗狗':'也可以考慮牠'}</h1></div>
 <div class="rdy"><div class="rg2"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="42" fill="none" stroke="#F6EADA" stroke-width="10"/><circle cx="50" cy="50" r="42" fill="none" stroke="#F09A55" stroke-width="10" stroke-linecap="round" stroke-dasharray="${C*r.pct/100} ${C}" transform="rotate(-90 50 50)"/></svg><b>${r.pct}<small>%</small></b></div><div><em>你家的準備度</em><p>${r.pct>=75?'準備得很好！':r.pct>=50?'準備了一部分，有些地方還要調整。':'還有不少地方要先準備喔。'}</p><div class="rb">${r.v.map(([n,x])=>`<div>${n}<i><s style="width:${x*10}%"></s></i><span>${x}/10</span></div>`).join('')}</div></div></div></div>
 <div class="mcard"><div class="msc"><div class="sl on" style="background-image:url(${park?A.park:A.home})"></div><div class="bdg"><b>${f.pct}</b>% 合拍</div><div class="stgm">${park?'公園':'客廳'}・午後</div><img ${mdog(b,park?'play':'stand','mdg','main')} alt="${k}"></div>
-<div class="mif"><small>NO.0${no} · ${b.en}</small><h2>${k}</h2><div class="chips">${chips.map(c=>`<span>${c}</span>`).join('')}</div><div class="chk">${chk.map(([v,t])=>`<div><i class="${v>=.75?'':'w'}">${v>=.75?'✓':'!'}</i>${t}</div>`).join('')}</div>${want}<button class="tr2" data-a="mgo">就是牠了 →</button></div></div>`}
+<div class="mif"><small>NO.0${no} · ${b.en}</small><h2>${k}</h2>${(()=>{const t=c4of(k);return t?`<p class="mty" style="--tc:${t.col}"><i aria-hidden="true">${t.ic}</i>TYPE 0${t.no}・${t.n}</p>`:''})()}<div class="chips">${chips.map(c=>`<span>${c}</span>`).join('')}</div>
+${(()=>{const ok=chk.filter(x=>x[0]>=.85),up=chk.filter(x=>x[0]<.85),wk=['sp','ex','co','cr','bu'].map(n=>[n,f[n]]).filter(x=>x[1]<.85).sort((a,c)=>a[1]-c[1]).slice(0,2).map(x=>TALK.find(t=>t[0]==x[0])[1]);wk.push(`${k}大約可以活 ${LS[k]} 年，這些年家裡都能照顧牠嗎？`);
+return `<div class="mck"><div class="mck-ok"><b><i>✓</i>你已經有的</b><ul>${ok.length?ok.map(x=>`<li>${x[1]}</li>`).join(''):'<li>還沒有，沒關係，一起慢慢準備</li>'}</ul></div><div class="mck-up"><b><i>!</i>還要準備的</b><ul>${up.length?up.map(x=>`<li>${x[1]}</li>`).join(''):'<li>目前看起來都準備好了</li>'}</ul></div></div><div class="mpa"><b><i aria-hidden="true">💬</i>和家長聊聊</b><ul>${wk.map(t=>`<li>${t}</li>`).join('')}</ul></div>`})()}
+${want}<p class="mnote"><b>合拍度只是參考</b>：分數高，不代表一定適合養牠；分數低，也不代表不能養。真正決定前，要和家長一起想清楚。</p><button class="tr2" data-a="mgo">就是牠了 →</button></div></div>`}
 const ICO=['米克斯','馬爾濟斯','貴賓犬','博美犬','柯基犬','柴犬','哈士奇','黃金獵犬'];
 const PW=n=>`<div class="kp">${[1,2,3,4,5].map(i=>`<i class="${i<=n?'on':''}"></i>`).join('')}</div>`,PW3=n=>`<div class="kp">${[1,2,3].map(i=>`<i class="${i<=n?'on':''}"></i>`).join('')}</div>`,LV=['低','低','中','高','高'];
 const kstT=on=>on?'✓ 目前配對中':'點卡片，認識牠';
@@ -342,7 +367,7 @@ M=(l,w,p)=>`<div><b>${l}</b>${p}<em>${w}</em></div>`;
 return `<div class="kc ${on?'on':''}" data-a="kpick" data-v="${k}" role="button" tabindex="0" aria-label="選擇${k}，翻面看照顧重點" style="--c:${b.ac}"><div class="kin">
 <div class="kf"><div class="kt"><b>NO.0${no}${k==S.best?'<u>BEST</u>':''}${S.owner&&S.owner.p==k?'<u class="lk">想養</u>':''}</b></div>
 <div class="ksc"><i class="kpc">${fit(k).pct}<small>% 合拍</small></i><img ${mdog(b,'stand','','card')} alt="${k}"></div>
-<div class="kn"><h3>${k}</h3><small>${b.en}</small></div>
+<div class="kn"><h3>${k}</h3><small>${b.en}</small>${(()=>{const t=c4of(k);return t?`<span class="ktp" style="--tc:${t.col}"><i aria-hidden="true">${t.ic}</i>${t.sn}型</span>`:''})()}</div>
 <div class="km">${M('體型',szn,PW3(sz))}${M('運動',LV[ex-1],PW(ex))}${M('陪伴',nd>=4?'高需求':nd==3?'中':'低需求',PW(nd))}${M('掉毛',LV[sh-1],PW(sh))}</div>
 <div class="kst">${kstT(on)}</div></div>
 <div class="kb" data-a="kflip"><div class="kbh"><img src="${A['ic_'+b.k]}" class="kic" alt=""><div><small>${b.tag} · 壽命 ${LS[k]} 歲</small><h4>${k}</h4></div></div>
@@ -353,12 +378,12 @@ return `<div class="kc ${on?'on':''}" data-a="kpick" data-v="${k}" role="button"
 const KSTAY=1500,KFLIP=800;
 function kflip(c,on){clearTimeout(c._kt);c.classList.toggle('flip',!!on);c.setAttribute('aria-pressed',!!on)}
 function kpick(c){if(c.classList.contains('flip'))return kflip(c,0);
-const k=c.dataset.v,first=!S.kseen[k];S.kseen[k]=1;S.b=k;
+const k=c.dataset.v,first=!S.kseen[k];S.kseen[k]=1;S.b=k;rsave('match');$$('.c4s-d button').forEach(x=>x.classList.toggle('on',x.dataset.v==k));
 $$('.kc').forEach(x=>{const on=x.dataset.v==k;x.classList.toggle('on',on);$('.kst',x).textContent=kstT(on);if(x!=c)kflip(x,0)});
 mtop();const r=c.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2);kflip(c,1);
 if(first)c._kt=setTimeout(()=>{if(!c.isConnected)return;kflip(c,0);c._kt=setTimeout(()=>{if(c.isConnected&&!$('.nmd'))scrollTo({top:0,behavior:'smooth'})},RM?0:KFLIP)},(RM?0:KFLIP)+KSTAY)}
-function match(keep){window.achCheck&&achCheck();const ord=rank();S.best=ord[0];if(!keep)S.b=ord[0];
-app.innerHTML=nav(1)+`<main class="mtc"><section class="mtop" id="mtop"></section><section class="mbot" id="kbot"><p class="ot9">八位毛孩<small>點卡片認識牠，也可以換一隻。</small></p><p class="kgp">🐾 每隻狗狗都有自己的個性，品種只能幫助我們了解可能的需求，真正照顧時還是要觀察牠。</p><div class="kg">${ord.map(kcard).join('')}</div></section></main>`;mtop();scrollTo(0,0)}
+function match(keep){window.achCheck&&achCheck();const ord=rank();S.best=ord[0];if(!keep)S.b=ord[0];rsave('match');
+app.innerHTML=nav(1)+`<main class="mtc"><section class="mtop" id="mtop"></section><section class="mbot" id="kbot">${c4strip()}<p class="ot9">八位毛孩<small>點卡片認識牠，也可以換一隻。</small></p><p class="kgp">🐾 每隻狗狗都有自己的個性，品種只能幫助我們了解可能的需求，真正照顧時還是要觀察牠。</p><div class="kg">${ord.map(kcard).join('')}</div></section></main>`;mtop();scrollTo(0,0)}
 function nameModal(){if($('.nmd'))return;const k=S.b,b=B[k],m=document.createElement('div');m.className='nmd';m.setAttribute('role','dialog');m.setAttribute('aria-modal','true');
 m.innerHTML=`<div class="nmb n2"><button class="nx" data-a="nmx" aria-label="關閉">×</button><div class="nmp${SVP[b.k]&&SVB.includes(SVP[b.k].face)?' bust':''}" style="--c:${b.ac};background-image:url(${A.home})"><img ${mdog(b,'sit','','face')} alt="${k}"><span class="ntag" aria-hidden="true"><i>🐾</i><b id="ntg">${S.name||'？'}</b></span></div><div class="nmf"><small>NAME · IT</small><h2>幫牠取個名字吧！</h2><p>${k}・和你的合拍度 ${fit(k).pct}%</p><div class="nmrow"><input class="nm2" id="nm2" maxlength="8" placeholder="寫下名字" value="${S.name}" autocomplete="off"><button class="ndice" type="button" data-a="nmdice" aria-label="隨機想一個名字">🎲</button></div><p class="nmn">💛 牠會陪你 ${LS[k]||'10–15'} 年，要好好照顧牠喔！</p><button class="go" data-a="nmgo">帶牠回家，開始 30 天 →</button></div></div>`;
 m.addEventListener('click',e=>{if(e.target===m)m.remove()});app.append(m);const i=$('#nm2'),tg=()=>{$('#ntg').textContent=i.value.trim()||'？';$$('.nmf .chp button').forEach(x=>x.classList.toggle('on',x.dataset.v==i.value.trim()))};tg();i.addEventListener('input',tg);i.addEventListener('keydown',e=>{if(e.key=='Enter'){S.name=i.value.trim()||'小白';play()}else if(e.key=='Escape')m.remove()});setTimeout(()=>i.focus(),250);burst(innerWidth/2,innerHeight/2)}
@@ -374,8 +399,8 @@ const NMS=[
 function stopAll(){$$('.knm').forEach(x=>x.remove());clearInterval(S.iv);clearTimeout(S.at);clearInterval(S.rv);clearTimeout(S.pt);S.pop=0;S.pend=0}
 function init(){const p=S.pf,sm=({1:50,2:60,3:75,4:88}[p.athome]||60)-({low:0,high:12}[p.outing]||0),u={1:12,2:40,3:60,5:72}[p.members]||40;
 buildSeq();Object.assign(S,{pi:0,day:1,happy:70,health:90,trust:35,stress:10,time:sm,family:Math.max(5,u),money:30000,spent:0,bor:0,flags:[],hist:[],ab:{},sud:0,sudT:0,sp:1,sdDays:plan(),sdDone:[],pop:0,pend:0,ps:null,learn:{},qz:{}});lsave();clearInterval(S.iv);clearTimeout(S.at);clearTimeout(S.pt);clearInterval(S.rv);root.style.setProperty('--t',1)}
-function play(){init();S.hold=0;window.achCheck&&achCheck('start');{const k=B[S.b].k;if(NPH[k])Object.keys(NPH[k]).forEach(p=>{new Image().src=A[k+'_'+p]})}app.innerHTML=nav(2)+`<main class="lf"><section class="lf-scene"><div class="scn" id="scn">${['home','park','play','clinic','bath','dine','train','iplay','entry','htrain','walk','hgroom','salon'].map(k=>`<div class="sl" data-s="${k}" style="background-image:url(${A[k]})"></div>`).join('')}<div class="dogw" id="dw"><img class="dog" src="${A[npose(SEQ[0]||{},scene(1))||B[S.b].k]}" alt="${S.b}"></div></div><div class="hud9"><div class="who"><b>${S.name}</b><small>${B[S.b].en}・${S.b}</small></div><div class="age"><b id="sn"></b><u id="su"></u></div><div class="spd" id="spd">${[[0,"⏸"],[1,"1×"],[2,"2×"],[4,"4×"]].map(([v,l])=>`<button class="${v==1?"on":""}" data-a="spd" data-v="${v}" aria-label="${v?"自動翻頁 "+v+" 倍速":"手動翻頁"}">${l}</button>`).join("")}</div></div><div class="sts" id="hud"></div><div class="tkb9"><span>DAY <b id="tkd">01</b>/ 30<em id="tkp">已完成 0%</em></span><div class="tkb" id="tk"></div></div></section><aside class="pad9"><div class="cal"><div class="pile"></div><div class="rg"><i></i><i></i><i></i><i></i></div></div></aside></main>`;
-hud(1);const l=leaf(0);l.classList.add('drop');$('.cal').append(l);nar(1);sched();window.ptStart&&ptStart();scrollTo(0,0)}
+function play(r){if(r){clearInterval(S.iv);clearTimeout(S.at);clearTimeout(S.pt);clearInterval(S.rv);S.pop=0;S.pend=0;S.ps=null;if(S.sp==null)S.sp=1;root.style.setProperty('--t',1/(S.sp||1))}else{init();window.achCheck&&achCheck('start')}S.hold=0;{const k=B[S.b].k;if(NPH[k])Object.keys(NPH[k]).forEach(p=>{new Image().src=A[k+'_'+p]})}app.innerHTML=nav(2)+`<main class="lf"><section class="lf-scene"><div class="scn" id="scn">${['home','park','play','clinic','bath','dine','train','iplay','entry','htrain','walk','hgroom','salon'].map(k=>`<div class="sl" data-s="${k}" style="background-image:url(${A[k]})"></div>`).join('')}<div class="dogw" id="dw"><img class="dog" src="${A[npose(SEQ[S.pi]||{},scene(S.day))||B[S.b].k]}" alt="${S.b}"></div></div><div class="hud9"><div class="who"><b>${S.name}</b><small>${B[S.b].en}・${S.b}</small></div><div class="age"><b id="sn"></b><u id="su"></u></div><div class="spd" id="spd">${[[0,"⏸"],[1,"1×"],[2,"2×"],[4,"4×"]].map(([v,l])=>`<button class="${v==S.sp?"on":""}" data-a="spd" data-v="${v}" aria-label="${v?"自動翻頁 "+v+" 倍速":"手動翻頁"}">${l}</button>`).join("")}</div></div><div class="sts" id="hud"></div><div class="tkb9"><span>DAY <b id="tkd">01</b>/ 30<em id="tkp">已完成 0%</em></span><div class="tkb" id="tk"></div></div></section><aside class="pad9"><div class="cal"><div class="pile"></div><div class="rg"><i></i><i></i><i></i><i></i></div></div></aside></main>`;
+hud(1);const l=leaf(S.pi);l.classList.add('drop');$('.cal').append(l);nar(S.day);sched();window.ptStart&&ptStart();window.ptDay&&ptDay(S.day);rsave(SEQ[S.pi].t=='f'?'end':'play');scrollTo(0,0)}
 /* v106 「一生」狗狗的站位：每個場景在圖上挑一塊空地（u、v＝腳底在原圖的橫、直位置比例，k＝大小倍率），
    盡量不遮到家具和道具，並配合任務（診所站在診療台上、吃飯在碗旁邊、在家睡覺就睡在狗窩）。
    依實際畫面大小換算（背景是 cover、垂直對齊 84%），再夾在畫面內：不切出左右邊、不被上方資訊列和下方數值列、日期列擋住。 */
@@ -435,7 +460,7 @@ say(o.result+(hp&&o.helper?'（'+o.helper+'）':''));hud();burstDog(S.health+S.h
 /* 選完不自動翻頁：先讓玩家看到數值和狗狗表情變化，再跳出知識說明視窗，按「我懂了」才翻到下一天 */
 clearTimeout(S.at);const dv=[S.health,S.happy,S.trust].map((v,i)=>Math.round(v-v0[i]));
 /* 學習紀錄：哪一天學了哪一題、當天有沒有選對；「已閱讀」要等看完小知識按「我懂了」才算 */
-(S.learn=S.learn||{})[e.id]={d:S.day,ok:oi==0?1:0,read:1};lsave();
+(S.learn=S.learn||{})[e.id]={d:S.day,ok:oi==0?1:0,read:1};lsave();rsave('play');
 /* v98：選完在場景右上角的空白處跳出小知識小視窗，約 2.5 秒自動消失；翻頁照原本：停一下就自動翻到下一天 */
 {const k=(D.k||{})[e.id]||{};if(k.why)kTip(oi==0,fill(k.why))}
 setTimeout(()=>{if(!lf.isConnected||lf.classList.contains('tear'))return;tear(lf)},RM?400:Math.round(1800/Math.max(1,S.sp||1)))}
@@ -543,12 +568,12 @@ function ppick(btn,late){clearInterval(S.iv);const m=btn.closest('.pop'),ops=btn
 const e=D.s.find(q=>q.id==m.dataset.id),o=e.options[+btn.dataset.i],h0=S.health+S.happy,hp=apply(e,o,late);S.pop=2;
 $$('.opt',ops).forEach(x=>x.classList.add(x==btn?'on':'off'));
 ops.insertAdjacentHTML('afterend',`<div class="rs"><small>RESULT</small>${late?'<p class="hp2 late">時間到——牠等不及了，你還沒做出決定。</p>':''}<p>${fill(o.result)}</p>${hp?`<p class="hp2">${o.helper}。</p>`:''}</div>`);
-$('.pf',m).hidden=false;$('.pb',m).classList.add('end');hud();burstDog(S.health+S.happy<h0)}
+$('.pf',m).hidden=false;$('.pb',m).classList.add('end');hud();burstDog(S.health+S.happy<h0);rsave('play')}
 function pclose(){clearInterval(S.iv);const m=$('.pop');if(m)m.remove();S.pop=0;S.ps=null;hud();sched()}
 function sched(){clearInterval(S.rv);const l=$('.leaf:not(.tear)');if(!l||l.dataset.k!='t')return;l._p=l._p||0;let last=Date.now();
 S.rv=setInterval(()=>{const n=Date.now();if(S.sp&&!S.hold)l._p+=(n-last)*S.sp;last=n;const z=$('.pz',l);if(z)z.textContent=S.sp?'':'已暫停・按 1× 繼續';if(l._p>=(+l.dataset.du||3600)){clearInterval(S.rv);tear(l)}},80)}
 /* v116 進入高齡期前：先用年齡和身體變化，讓孩子知道狗狗正在慢慢變老（開著時暫停自動翻頁） */ function tear(btn){$$('.knm').forEach(x=>x.remove());const lf=btn.closest('.leaf');if(!lf||lf.classList.contains('tear')||S.pi>=SEQ.length-1)return;clearTimeout(S.at);clearInterval(S.rv);S.pi++;if(SEQ[S.pi].t=='f')setTimeout(()=>farewell(),RM?0:120);const pd=SEQ[S.pi].d;if(pd!=S.day)S.time=cl(S.time+10);S.day=pd;const nx=leaf(S.pi),d=.95/(S.sp||1);
-lf.style.animationDuration=d+'s';lf.classList.add('tear');$('.cal').append(nx);setTimeout(()=>lf.remove(),RM?320:d*1000+40);hud();nar(S.day);sched();window.ptDay&&ptDay(S.day);window.achDay&&achDay(S.day);
+lf.style.animationDuration=d+'s';lf.classList.add('tear');$('.cal').append(nx);setTimeout(()=>lf.remove(),RM?320:d*1000+40);hud();nar(S.day);sched();window.ptDay&&ptDay(S.day);window.achDay&&achDay(S.day);rsave(SEQ[S.pi].t=='f'?'end':'play');
 if(matchMedia('(max-width:900px)').matches)scrollTo({top:0,behavior:'smooth'})}
 function go(fn,x,y){if(RM||S.tr){fn();return}S.tr=1;const c=$('.cover');if(c)c.classList.add('go');root.style.setProperty('--x',x+'px');root.style.setProperty('--y',y+'px');burst(x,y);
 const mk=k=>{const d=document.createElement('div');d.className='tov '+k;document.body.append(d);return d},o=mk('o'),b=mk('b');b.innerHTML='<i>ASSESSMENT</i><strong>01</strong>';
@@ -563,13 +588,13 @@ else if(a=='ex'){const v=b.dataset.v,i=S.ex.indexOf(v);if(i>-1)S.ex.splice(i,1);
 else if(a=='go'){if(s.k=='name'){S.name=$('#nm').value.trim()||'小白';return play()}if(s.multi)return match();S.step++;setup()}
 else if(a=='kflip')kflip(b.closest('.kc'),0)
 else if(a=='kpick')kpick(b)
-else if(a=='mdog'){S.b=b.dataset.v;$$('.mtl').forEach(x=>x.classList.toggle('on',x==b));mtop();$$('.kc').forEach(x=>{const on=x.dataset.v==S.b;x.classList.toggle('on',on);const s=$('.kst',x);if(s)s.textContent=kstT(on)});const r=$('.mdg').getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2)}
+else if(a=='mdog'){S.b=b.dataset.v;rsave('match');$$('.c4s-d button').forEach(x=>x.classList.toggle('on',x.dataset.v==S.b));if(b.closest('.c4s'))setTimeout(()=>{const t=$('#mtop');if(t)t.scrollIntoView({behavior:RM?'auto':'smooth',block:'start'})},0);$$('.mtl').forEach(x=>x.classList.toggle('on',x==b));mtop();$$('.kc').forEach(x=>{const on=x.dataset.v==S.b;x.classList.toggle('on',on);const s=$('.kst',x);if(s)s.textContent=kstT(on)});const r=$('.mdg').getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2)}
 else if(a=='mgo'){window.famStep?famStep(nameModal):nameModal()}else if(a=='nmx'){const m=$('.nmd');if(m)m.remove()}else if(a=='nmchip'||a=='nmdice'){const i=$('#nm2');let v=b.dataset.v;if(a=='nmdice'){const L=NMS.filter(x=>x!=i.value.trim());v=L[Math.random()*L.length|0];b.classList.remove('spin');void b.offsetWidth;b.classList.add('spin')}i.value=v;i.dispatchEvent(new Event('input'));const t=$('.ntag');if(t){t.classList.remove('kpop');void t.offsetWidth;t.classList.add('kpop')}i.focus()}else if(a=='nmgo'){S.name=$('#nm2').value.trim()||'小白';play()}else if(a=='mback'){S.step=4;setup()}
 else if(a=='back'){if(S.step==5)match(1);else if(S.step==0)cover();else{S.step--;setup()}}
 else if(a=='home'){stopAll();cover()}else if(a=='nav'){stopAll();const i=+b.dataset.i,P=S.pf,ks=['home','athome','members','outing','budget'],u=ks.findIndex(k=>!P[k]);if(i==0){S.step=0;setup()}else if(u<0)match();else{S.step=u;setup()}}
 else if(a=='ppick')ppick(b);else if(a=='pclose')pclose();else if(a=='pick')pick(b);else if(a=='tear')tear(b);
 else if(a=='spd'){S.sp=+b.dataset.v;root.style.setProperty('--t',1/(S.sp||1));$$('#spd button').forEach(x=>x.classList.toggle('on',+x.dataset.v==S.sp));sched()}
-else if(a=='swap'){clearInterval(S.iv);clearTimeout(S.at);clearTimeout(S.pt);S.pop=0;S.pend=0;S.step=0;setup()}else if(a=='memo'){memo()}else if(a=='again'){clearInterval(S.iv);clearTimeout(S.at);clearTimeout(S.pt);S.pop=0;S.pend=0;S.pf={};S.ex=[];S.name='';cover()}});
+else if(a=='swap'){clearInterval(S.iv);clearTimeout(S.at);clearTimeout(S.pt);S.pop=0;S.pend=0;S.step=0;setup()}else if(a=='memo'){memo()}else if(a=='resume')resume();else if(a=='again'){rclear();clearInterval(S.iv);clearTimeout(S.at);clearTimeout(S.pt);S.pop=0;S.pend=0;S.pf={};S.ex=[];S.name='';cover()}});
 app.addEventListener('keydown',ev=>{if((ev.key=='Enter'||ev.key==' ')&&ev.target.matches('[role=button]')){ev.preventDefault();ev.target.click()}});
 /* ===== 回憶錄 ===== */
 const QZ=[
@@ -621,6 +646,26 @@ if(a=='w'||a=='g'){const k=a=='w'?'w':'g';st[k]=+t.dataset.i;if(a=='w'){st.own='
 else if(a=='1')sk(0,()=>put(st2()));else if(a=='2')sk(0,()=>put(st3()));else if(a=='3')sk(0,()=>{S.fwMsg=st.w<0?st.own:SAY[st.w];put(st4());if(typeof burst=='function')burst(innerWidth/2,innerHeight*.25)});
 else if(a=='4'){f.remove();document.body.style.overflow='';memo()}});
 }
+/* ===== v128 最後評估＋未來飼養計畫（照顧準備報告第 04 頁） =====
+   準備程度＝開始前的五題評估、30 天的照顧選擇、必修課和親子任務，三項平均；只是幫孩子看清楚還要準備什麼，不判定能不能養狗。
+   準備清單：配對時沒準備好的地方（TALK）＋每個家庭都要做的事（PLAN），打勾紀錄存在這台裝置（localStorage 'mpsPlan'）。 */
+const PLAN=[['p1','全家一起決定：真的要養狗嗎？誰是主要照顧的人？'],['p2','排好每天的照顧分工：餵飯、換水、散步、清便便'],['p3','算一算每個月要花多少錢，再存一筆看醫生的備用金'],['p4','找好家附近的動物醫院，記下夜間急診的電話'],['p5','在家準備一個安全、安靜的休息角落'],['p6','先去認識真正的狗狗：收容所，或朋友家的狗'],['p7','一起訂好家裡的狗狗規則：能不能上沙發、在哪裡吃飯'],['p8','請家長看過這份計畫，一起拍照留下來']];
+const pload=()=>{try{return JSON.parse(localStorage.getItem('mpsPlan')||'{}')||{}}catch(e){return {}}};
+function planHTML(){const H=S.hist||[],good=H.filter(h=>h.o.fx.health>=4).length,tot=H.length,cp=tot?Math.round(good/tot*100):0,r=ready(),f=fit(S.b),
+ls=[0,1,2,3,4,5].filter(c=>{try{return !!qstat(c).g}catch(e){return (((S.qz||{})[c]||{}).n||0)>=5}}).length,
+fd=window.famData?Object.values(famData().t||{}).filter(Boolean).length:0,lp=Math.round((ls/6+fd/4)/2*100),
+rows=[['🏠','生活條件',`開始前的五題評估：家裡的準備度`,r.pct],['🐾','照顧的選擇',`30 天裡，${good} / ${tot} 次選了對狗狗最好的做法`,cp],['📚','學習與家人',`必修課完成 ${ls} / 6 堂、親子任務聊過 ${fd} / 4 個`,lp]],
+all=Math.round(rows.reduce((a,x)=>a+x[3],0)/rows.length),
+lv=all>=75?['準備得不錯','可以和家長一起討論更具體的計畫了。']:all>=50?['準備了一半','還有幾件事要先完成，下面的清單可以一件一件來。']:['剛剛起步','沒關係！先從下面的清單開始，一件一件準備。'],
+P=pload(),items=[...TALK.filter(t=>f[t[0]]<.85).map(t=>['t_'+t[0],t[1]]),...PLAN],dn=items.filter(x=>P[x[0]]).length,ow=S.owner||{};
+return `<div class="sh2"><small>READY CHECK</small><h3>我的飼主準備程度</h3></div>
+<div class="plv"><div class="plv-l"><b>${all}<small>%</small></b><span>${lv[0]}</span></div><div class="plv-r"><p>${lv[1]}</p>${rows.map(([ic,n,d,v])=>`<div class="plr"><i aria-hidden="true">${ic}</i><div><b>${n}</b><small>${d}</small><u><s style="width:${Math.max(3,v)}%"></s></u></div><em>${v}%</em></div>`).join('')}${ls<6?'<p class="pln2">還沒上完的必修課，在下一關就能完成，完成後回來這一頁，分數會更新。</p>':''}</div></div>
+<p class="rwarn">📝 這不是考試，也不是決定你能不能養狗。它只是幫你看清楚：已經準備好什麼、還要準備什麼。</p>
+<div class="sh2"><small>FUTURE PLAN</small><h3>和家長一起完成的準備清單</h3></div>
+<p class="plh">${ow.k===1?'你今天和家長一起玩，現在就可以一起勾勾看！':'把這一頁拿給家長看，一起討論、一起勾選。'}做完一件，就點一下打勾。<b class="pldn">已完成 ${dn} / ${items.length}</b></p>
+<ul class="pll">${items.map(([id,t])=>`<li><button type="button" data-pl="${id}" class="${P[id]?'on':''}" aria-pressed="${!!P[id]}"><i aria-hidden="true">${P[id]?'✓':''}</i><span>${t}</span></button></li>`).join('')}</ul>`}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-pl]');if(!b)return;const P=pload(),id=b.dataset.pl;if(P[id])delete P[id];else P[id]=1;try{localStorage.setItem('mpsPlan',JSON.stringify(P))}catch(x){}
+const on=!!P[id];b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);$('i',b).textContent=on?'✓':'';const l=b.closest('.pll'),w=l&&l.parentNode,c=w&&$('.pldn',w);if(c)c.textContent=`已完成 ${$$('button.on',l).length} / ${$$('button',l).length}`});
 function memo(){
 if(document.querySelector('.mm'))return;
 const H=S.hist||[],gr=h=>h.o.fx.health>=4?2:h.o.fx.health<0?0:1,
@@ -667,7 +712,8 @@ ${(cs=>{const N=cs.length,cx=190,cy=165,R=100,pt=(i,r)=>{const t=-Math.PI/2+i*2*
 <div class="rpn" data-p="2"><div class="rbn" style="background-image:url(${SCI.clinic})"><img src="${A[dk]}" alt=""><div><small>YOUR MATCH</small><b>適合你的牠</b></div></div><div class="sh2"><small>YOUR MATCH</small><h3>綜合你的選擇，推薦這兩隻</h3></div>
 <div class="rcm"><div class="rch"><small>${rec.e}</small><h4>${rec.t}</h4><p>${rec.y}${rec.w}</p></div><div class="rcd">${rec.d.map(n=>`<figure class="rcc"><div class="rci"><img src="${A['ic_'+B[n].k]}" alt="${n}"></div><figcaption><b>${n}</b><span class="rcp">${fit(n).pct}<small>% 合拍</small></span><small>${B[n].tag}</small></figcaption></figure>`).join('')}</div><div class="rco">${GR.slice(1).map(g=>`<span><b>${g.t}</b>${g.d.join('、')}</span>`).join('')}</div></div>
 ${lw?`<div class="nxt"><small>下次可以這樣</small><p>你在「${AB[low.k]}」比較吃力。像「${lw.e.title}」那天，你選了「${fill(lw.o.label)}」；${bst(lw)?'更好的做法是「'+fill(bst(lw).label)+'」。':'值得再想想。'}</p></div>`:`<div class="nxt"><small>做得很好</small><p>六個方面你都照顧到了！真的養狗會更累，但也更值得。</p></div>`}
-<small class="mlg">每個圓點是一次選擇，亮起的是理想做法。</small><div class="btns"><button class="tr2 ol" data-m="bk1">← 回到回憶錄</button><button class="tr2" data-m="l3">下一關：成為飼主的必修課 →</button></div></div>`})()}</section>
+<small class="mlg">每個圓點是一次選擇，亮起的是理想做法。</small></div>
+<div class="rpn" data-p="3"><div class="rbn" style="background-image:url(${SCI.home})"><img src="${A[dk]}" alt=""><div><small>FUTURE PLAN</small><b>未來飼養計畫</b></div></div><div class="plw">${planHTML()}</div><div class="btns"><button class="tr2 ol" data-m="bk1">← 回到回憶錄</button><button class="tr2" data-m="l3">下一關：成為飼主的必修課 →</button></div></div>`})()}</section>
 <section class="m3" id="m3"><div class="rbn" style="background-image:url(${SCI.dine})"><img src="${A[dk]}" alt=""><div><small>CHAPTER 03 · BEFORE YOU ADOPT</small><b>成為飼主的必修課</b></div></div><div class="lh3"><small>BEFORE YOU ADOPT · 養狗須知</small><h2>成為飼主的<br>必修課</h2><p>每一堂都能動手玩。答錯沒關係，牠不會知道，但你會記得。</p></div>
 <nav class="ltb" id="ltb" role="tablist"><button class="on" data-l="0"><b>01</b>牠幾歲？</button><button data-l="1"><b>02</b>能不能吃</button><button data-l="2"><b>03</b>身體語言</button><button data-l="3"><b>04</b>一生花費</button><button data-l="4"><b>05</b>迷思翻翻卡</button></nav>
 <div class="lpn" id="lpn"></div>${window.ptLab?`<div class="ptlw">${ptLab()}</div>`:''}
@@ -696,7 +742,7 @@ $('span',z).animate([{transform:'none',easing:mvE},{transform:`translate(${dx}px
 m._z.push(setTimeout(()=>{show();z.animate([{opacity:1,filter:'blur(0px)',transform:'none'},{opacity:.85,filter:'blur(14px)',transform:'scale(1.08)',offset:.35},{opacity:0,filter:'blur(36px)',transform:'scale(1.25)'}],{duration:T2,easing:'ease-in-out',fill:'both'})},T1),setTimeout(zend,T1+T2+50))},go=(n,top)=>{zend();setSt(n);m.style.scrollBehavior='auto';const t=$('#m2',m);m.scrollTop=0;if(n==1)m._tr=0;if(n==3)labInit()};setSt(1);
 m.addEventListener('keydown',e=>{const x=e.target.closest('.top [data-ms]');if(x&&(e.key=='Enter'||e.key==' ')){e.preventDefault();x.click()}});
 m.addEventListener('click',e=>{const ms=e.target.closest('.top [data-ms]');if(ms){if(ms.dataset.ms!=m.dataset.st)go(+ms.dataset.ms);return}const nv=e.target.closest('.top [data-a]');if(nv){close();const x=document.createElement('button');Object.assign(x.dataset,nv.dataset);x.hidden=true;app.append(x);x.click();x.remove();return}const rt=e.target.closest('[data-r]');if(rt){const r=rt.dataset.r;$$('.m2 .rpn',m).forEach(x=>x.classList.toggle('on',x.dataset.p==r));$$('.rtb button',m).forEach(x=>x.classList.toggle('on',x.dataset.r==r));m.style.scrollBehavior='auto';m.scrollTop=0;return}const t=e.target.closest('[data-m]');if(!t)return;const a=t.dataset.m;
-if(a=='prev'||a=='next'){const wd=$('.pl',m).offsetWidth+22;w.scrollBy({left:(a=='next'?1:-1)*wd*1.5,behavior:'smooth'})}else if(a=='x')close();else if(a=='dn')zoom();else if(a=='l3')go(3);else if(a=='bk1')go(1,1);else if(a=='bk2')go(2);else if(t.dataset.r!=null)0;
+if(a=='prev'||a=='next'){const wd=$('.pl',m).offsetWidth+22;w.scrollBy({left:(a=='next'?1:-1)*wd*1.5,behavior:'smooth'})}else if(a=='x')close();else if(a=='dn')zoom();else if(a=='l3')go(3);else if(a=='bk1')go(1,1);else if(a=='bk2'){const pw=$('.plw',m);if(pw)pw.innerHTML=planHTML();go(2)}else if(t.dataset.r!=null)0;
 else if(a=='q'){const q=t.closest('.qq'),i=+q.dataset.q;if(q.dataset.d)return;q.dataset.d=1;const c=QZ[i][2];$$('button',q).forEach(b=>{b.classList.add(+b.dataset.j==c?'ok':b==t?'no':'dim')});$('.qe',q).hidden=false;ans.push(+t.dataset.j==c);if(ans.length==5){const r=ans.filter(Boolean).length;$('#qr',m).textContent=`養狗須知答對 ${r} / 5。${r==5?'你已經準備好認真考慮了。':'沒有答對也沒關係，這就是領養前要先搞清楚的功課。'}`}}
 else if(a=='swap'){close();const x=document.createElement('button');x.dataset.a='swap';x.hidden=true;app.append(x);x.click();x.remove()}
 else if(a=='again'){close();const x=document.createElement('button');x.dataset.a='again';x.hidden=true;app.append(x);x.click();x.remove()}});
