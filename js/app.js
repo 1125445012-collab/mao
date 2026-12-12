@@ -63,7 +63,7 @@ maltese:{q:{},t:{0:'mtZ',4:'mtW',5:'mtZ',6:'mtZ',7:'mtZ'},d:'mtW',z:'mtZ',low:'m
 mutt:{q:{},t:{0:'mxZ',4:'mxH',5:'mxZ',6:'mxZ',7:'mxZ'},d:'mxS',z:'mxZ',low:'mxT'},
 poodle:{q:{},t:{0:'pdZ',4:'pdR',5:'pdZ',6:'pdZ',7:'pdZ'},d:'pdS',z:'pdZ',low:'pdB'}},
 /* SVG 在「一生」的高度（%）、半身圖（底邊貼齊畫面下緣）、原圖朝左要翻成朝右的 */
-SVH={shZ:22,shP:38,shL:57,shE:54,shA:54,shS:54,cgL:25,cgS:48,cgW:34,cgA:52,cgB:50,cgH:52,pmW:46,pmS:50,pmP:42,pmZ:28,pmH:44,pmA:54,gdS:50,gdT:44,gdR:44,gdK:17,mtW:44,mtA:40,mtZ:18,cgT:42,cgP:38,cgD:32,s2A:46,s2B:42,s2S:52,s2Z:19,mxS:50,mxT:42,mxH:48,mxZ:15,pdS:48,pdB:42,pdR:42,pdZ:16},SVB=['shL','shE','shA','shS','cgA','cgB','cgH','pmA'],SVF=['shZ','shA','shS','cgL','cgS','cgW','cgA','cgB','pmW','pmS','pmP','pmZ','pmH','pmA'];
+SVH={shZ:22,shP:38,shL:57,shE:54,shA:54,shS:54,cgL:25,cgS:48,cgW:34,cgA:52,cgB:50,cgH:52,pmW:46,pmS:50,pmP:42,pmZ:28,pmH:44,pmA:54,gdS:50,gdT:44,gdR:44,gdK:17,mtW:44,mtA:40,mtZ:18,cgT:42,cgP:38,cgD:32,s2A:46,s2B:42,s2S:52,s2Z:19,mxS:50,mxT:42,mxH:48,mxZ:15,pdS:48,pdB:42,pdR:42,pdZ:16,shT:50,shH:34,shR:34},SVB=['shL','shE','shA','shS','cgA','cgB','cgH','pmA'],SVF=['shZ','shA','shS','cgL','cgS','cgW','cgA','cgB','pmW','pmS','pmP','pmZ','pmH','pmA'];
 /* 其他六種狗：NPH 各姿態原圖高度（決定大小比例）、NPQ 題目→姿態、NPT 純文字頁→姿態 */
 const NPH={mutt:{sleep:182,play:414,sad:396,stand:459,sit:463},golden:{sleep:194,play:394,sad:389,stand:444,sit:458},maltese:{sleep:202,play:393,sad:377,stand:407,sit:395},poodle:{sleep:216,play:374,sad:372,stand:449,sit:454},pom:{sleep:267,play:398,sad:394,stand:436,sit:445},husky:{sleep:231,play:391,sad:345,stand:420,sit:422,walk:345}},
 /* 個別犬種多出來的姿態：哈士奇的 walk 散步（跟柴犬牽繩圖用在同樣的題目） */
@@ -79,10 +79,23 @@ const EV=id=>D.q.find(x=>x.id==id);
 const C4K=b=>{const C=D.C4||{};return Object.keys(C).find(k=>C[k].dogs.includes(b))};
 if(D.C4){const PM={s:'stand',i:'sit',p:'play',z:'sleep',w:'stand'},SV={shiba:{s:'s2A',i:'s2S',p:'s2B',z:'s2Z',w:'shL'},mutt:{s:'mxT',i:'mxS',p:'mxH',z:'mxZ',w:'mxH'},poodle:{s:'pdB',i:'pdS',p:'pdR',z:'pdZ',w:'pdR'},corgi:{s:'cgT',i:'cgS',p:'cgP',z:'cgL',w:'cgW'},pom:{s:'pmW',i:'pmS',p:'pmP',z:'pmZ',w:'pmW'},golden:{s:'gdR',i:'gdS',p:'gdT',z:'gdK',w:'gdT'},maltese:{s:'mtW',i:'mtW',p:'mtW',z:'mtZ',w:'mtW'}};
 Object.assign(SCN,D.C4S);Object.entries(D.C4P).forEach(([id,p])=>{NPQ[id]=PM[p];if(p=='w')NPX.husky.q[id]='walk';Object.keys(SV).forEach(k=>{if(SVP[k])SVP[k].q[id]=SV[k][p]})});
-/* 博美：新家第一天、家人分工、身體觀察、最後的約定這幾天用握手圖 */
-['o01','o07','o18','o30'].forEach(id=>{if(SVP.pom.q[id])SVP.pom.q[id]='pmH'});
-/* 馬爾濟斯：眼睛、耳朵、皮膚、毛髮有狀況的那幾天用低落圖；黃金獵犬老了散步變慢那天不用開心吐舌頭 */
-['g05','g06','g21','g24','g25','g28'].forEach(id=>{if(SVP.maltese.q[id])SVP.maltese.q[id]='mtA'});if(SVP.golden.q.a23)SVP.golden.q.a23='gdR'}
+/* v124 依〈網頁四種日曆〉每一天的事件，逐天指定每種狗的插圖（第 1～30 天，用空白隔開）。
+   哈士奇：stand 站、sit 坐、sleep 睡、walk 散步　黃金獵犬：gdR 站著看、gdT 吐舌頭（開心、喘氣）、gdS 坐、gdK 趴睡
+   柴犬：shH 狗屋、s2A 站、s2B 回頭看、s2S 坐、shT 練習指令、shA 警覺、shS 害怕低落、shL 牽繩、shR 追球、shP 趴著等、shE 開心、s2Z 睡
+   柯基：cgT 站、cgS 坐、cgA 警覺、cgB 想一想、cgW 奔跑、cgP 玩、cgD 不安、cgL 趴、cgH 開心
+   貴賓：pdR 站、pdB 回頭看（身上的毛）、pdS 坐、pdZ 睡　馬爾濟斯：mtW 站、mtA 不舒服、mtZ 睡
+   博美：pmH 和家人互動、pmS 坐、pmW 站、pom_stand 正面站、pmP 玩球、pmZ 睡狗床、pom_sleep 趴著、pmA 嚇到
+   米克斯：mxT 歪頭看、mxS 坐、mxH 開心、mxZ 睡 */
+const C4D={
+husky:'stand stand sit walk walk sleep walk sit walk stand walk walk sit sit sleep sit walk walk sit sleep sit sit walk walk stand stand sit sleep sit sleep',
+golden:'gdR gdR gdT gdT gdR gdK gdT gdS gdT gdR gdT gdT gdT gdS gdK gdS gdR gdT gdR gdK gdS gdS gdR gdR gdR gdR gdS gdK gdS gdK',
+shiba:'shH s2B s2A s2S shA shT s2S s2A shL shS shT shR shS shP shE s2A shL s2B shA shS shS shT s2S shL shH shT shP s2A shE s2Z',
+corgi:'cgL cgA cgT cgS cgA cgS cgB cgT cgW cgD cgS cgP cgD cgL cgH cgT cgW cgT cgA cgD cgD cgS cgS cgT cgL cgS cgL cgT cgH cgL',
+poodle:'pdR pdB pdS pdR pdS pdS pdS pdS pdB pdS pdS pdS pdS pdS pdS pdS pdB pdR pdR pdS pdB pdS pdS pdB pdB pdZ pdS pdB pdS pdZ',
+maltese:'mtW mtW mtW mtW mtA mtA mtW mtW mtA mtW mtW mtW mtW mtA mtW mtW mtA mtW mtW mtW mtA mtW mtW mtA mtA mtZ mtW mtA mtW mtZ',
+pom:'pmH pmS pmW pmW pmZ pmP pmH pmS pmS pmW pom_stand pmW pom_sleep pmZ pmS pmS pmP pmH pom_sleep pmS pmA pmS pmW pmW pom_stand pmZ pmS pmZ pmS pmH',
+mutt:'mxT mxS mxT mxT mxZ mxH mxS mxS mxS mxT mxT mxH mxZ mxZ mxS mxS mxH mxT mxZ mxS mxT mxS mxT mxT mxT mxZ mxS mxZ mxS mxZ'};
+Object.entries(C4D).forEach(([k,s])=>{const b=Object.keys(B).find(n=>B[n].k==k),c=b&&D.C4[C4K(b)];if(!c)return;s.split(' ').forEach((p,i)=>{const id=c.ids[i];if(!id)return;if(SVP[k])SVP[k].q[id]=p;else NPX[k].q[id]=p})})}
 let SEQ=[];
 function shuf(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a}
 /* 學習脈絡：PRE 列出「要先學過哪幾件事，才會遇到這件事」。同一階段內仍隨機排序，但一定先教觀念、再出現問題。
