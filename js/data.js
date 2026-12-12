@@ -353,16 +353,16 @@ days:[
 /* 把四種日曆變成一般的事件（加在 D.q 後面，原本 22 題的編號不變，成果小卡的 QR 碼照常能用） */
 (function(){/* v101 行為訓練型的「訓練互動區」用日常訓練區；活動運動型的「居家遊戲區」用室內活動遊戲區 */
 /* v104 行為訓練型在門口發生的任務（第 5 天門鈴、第 17 天出門前等待、第 19 天客人來訪）用居家玄關 */
-const SN=(b,k,d)=>k=='TRAINING'&&(d==9||d==10||d==24)?'walk':k=='GROOMING'&&b=='梳毛美容區'?'hgroom':k=='GROOMING'&&b=='清潔用品收納區'?'htrain':k=='TRAINING'&&(b=='居家玄關'||d==5||d==19)?'entry':k=='TRAINING'&&/訓練/.test(b)?'train':k=='ACTIVE'&&b=='居家遊戲區'?'iplay':/醫院/.test(b)?'clinic':/浴室|美容|梳毛|清潔區|清潔用品/.test(b)?'bath':/遊戲/.test(b)?'play':/飲食/.test(b)?'dine':/公園|步道|戶外/.test(b)?'park':'home';
+const SN=(b,k,d)=>k=='TRAINING'&&(d==9||d==10||d==24)?'walk':k=='GROOMING'&&b=='梳毛美容區'?'hgroom':k=='GROOMING'&&b=='清潔用品收納區'?'htrain':k=='TRAINING'&&(b=='居家玄關'||d==5||d==19)?'entry':k=='TRAINING'&&/訓練/.test(b)?'train':b=='居家遊戲區'?'iplay':k=='GROOMING'&&b=='美容院'?'salon':/步道/.test(b)?'walk':/醫院/.test(b)?'clinic':/浴室|美容|梳毛|清潔區|清潔用品/.test(b)?'bath':/遊戲/.test(b)?'play':/飲食/.test(b)?'dine':/公園|步道|戶外/.test(b)?'park':'home';
 D.k=D.k||{};D.C4S={};D.C4P={};D.C4T={};
 /* v106 跟原本一樣：30 天裡 22 天要選擇，另外 8 天是過場（每個階段 1～2 天，最後兩天是回顧與陪伴）。
    過場用當天的故事＋好的結果寫成一小段，下面附小知識，不用選擇、會自己翻頁。
    行為訓練型的玄關（5、17、19）、訓練區（6、11、15、22、26）和活動型的遊戲區（3、7、14、19、21、26）都保留成任務。 */
 const TR={ACTIVE:[6,11,15,17,18,23,29,30],TRAINING:[2,10,13,16,20,28,29,30],GROOMING:[7,10,15,16,18,26,29,30],OBSERVE:[5,11,14,16,17,26,29,30]};
 Object.entries(D.C4).forEach(([key,c])=>{c.ids=[];c.tr=TR[key]||[];c.days.forEach((x,i)=>{const d=i+1,id=key.slice(0,1).toLowerCase()+String(d).padStart(2,'0'),[t,s,task,bg,po,b,br,m,mr,w,wr,tip,ab,ar,ls]=x,si=d<=8?0:d<=15?1:d<=22?2:3;
-D.q.push({id,title:t,icon:({clinic:'🏥',bath:'🛁',play:'🎾',dine:'🍚',park:'🌳',home:'🏠',train:'🎯',iplay:'🎾',entry:'🚪',htrain:'🎯',walk:'🦮',hgroom:'🪮'})[SN(bg,key,d)],topic:c.st[si][0]+'・'+bg,scene:s,task,bg,kind:'routine',options:[
+D.q.push({id,title:t,icon:({clinic:'🏥',bath:'🛁',play:'🎾',dine:'🍚',park:'🌳',home:'🏠',train:'🎯',iplay:'🎾',entry:'🚪',htrain:'🎯',walk:'🦮',hgroom:'🪮',salon:'✂️'})[SN(bg,key,d)],topic:c.st[si][0]+'・'+bg,scene:s,task,bg,kind:'routine',options:[
 {label:b,result:br,uses:['time'],fx:{health:4,happy:4,stress:-2},ability:ab},
 {label:m,result:mr,uses:[],fx:{health:1,happy:1}},
 {label:w,result:wr,uses:['delay'],fx:{health:-3,happy:-4,stress:3}}]});
 D.k[id]={why:tip,key:tip,rule:tip,next:b,bad:[mr,wr],c:ls,a:ar,ch:''};D.C4S[id]=SN(bg,key,d);D.C4P[id]=po;c.ids.push(id);
-if(c.tr.includes(d))D.C4T[id]={t,tp:bg,b:s+br,ic:({clinic:'🏥',bath:'🛁',play:'🎾',dine:'🍚',park:'🌳',home:'🏠',train:'🎯',iplay:'🎾',entry:'🚪',htrain:'🎯',walk:'🦮',hgroom:'🪮'})[SN(bg,key,d)],sn:SN(bg,key,d),tip}})})})();
+if(c.tr.includes(d))D.C4T[id]={t,tp:bg,b:s+br,ic:({clinic:'🏥',bath:'🛁',play:'🎾',dine:'🍚',park:'🌳',home:'🏠',train:'🎯',iplay:'🎾',entry:'🚪',htrain:'🎯',walk:'🦮',hgroom:'🪮',salon:'✂️'})[SN(bg,key,d)],sn:SN(bg,key,d),tip}})})})();

@@ -52,15 +52,18 @@ const TX={3:['第一個夜晚','陪伴','alone','半夜，{n}在窗邊的墊子�
 /* 柴犬、柯基用 SVG 插圖。q 題目、t 純文字頁（data.js 的 t）、d 其他、z 最後、low 心情或健康低於 40、quiz 評估五題、main／card／face 配對大卡、小卡、背面與取名
    柴犬：shZ 趴睡、shP 趴著抬頭、shL 牽繩、shE 抓臉、shA 警覺、shS 低落　柯基：cgL 趴睡、cgS 坐著、cgW 奔跑、cgA 警覺、cgB 想一想（燈泡）、cgH 開心 */
 const SVP={
-shiba:{q:{r_dinner:'shS',r_safezone:'shA',e_noeat:'shS',r_potty:'shA',r_alone:'shS',e_pee:'shP',r_family:'shP',r_activity:'shP',r_social:'shL',e_chew:'shP',r_groom:'shE',r_overtime:'shL',r_longplan:'shS',r_shop:'shP',e_itch:'shE',r_checkup:'shA',r_appetite:'shS',r_pace:'shL',e_abnormal:'shZ',r_budget:'shP',e_medical:'shS',r_final:'shP',e_outing:'shS',e_supply:'shA'},t:{0:'shZ',4:'shL',5:'shZ',6:'shZ',7:'shZ'},d:'shP',z:'shZ',low:'shS',quiz:['shP','shE','shP','shL','shA','shP'],main:'shP',card:'shP',face:'shE'},
-corgi:{q:{r_alone:'cgL',e_outing:'cgL',r_longplan:'cgB',e_abnormal:'cgL',r_appetite:'cgL',e_medical:'cgL',r_safezone:'cgA',r_potty:'cgA',r_checkup:'cgA',e_supply:'cgA',r_activity:'cgW',r_social:'cgW',r_pace:'cgW',e_chew:'cgW',r_budget:'cgB',r_shop:'cgB',r_final:'cgB',r_family:'cgH',r_groom:'cgH'},t:{0:'cgL',4:'cgW',5:'cgL',6:'cgL',7:'cgL'},d:'cgS',z:'cgL',low:'cgL',quiz:['cgS','cgB','cgS','cgW','cgA','cgB'],main:'cgS',card:'cgS',face:'cgH'},
+shiba:{q:{r_dinner:'shS',r_safezone:'shA',e_noeat:'shS',r_potty:'shA',r_alone:'shS',e_pee:'shP',r_family:'shP',r_activity:'shP',r_social:'shL',e_chew:'shP',r_groom:'shE',r_overtime:'shL',r_longplan:'shS',r_shop:'shP',e_itch:'shE',r_checkup:'shA',r_appetite:'shS',r_pace:'shL',e_abnormal:'shZ',r_budget:'shP',e_medical:'shS',r_final:'shP',e_outing:'shS',e_supply:'shA'},t:{0:'shZ',4:'shL',5:'shZ',6:'shZ',7:'shZ'},d:'s2S',z:'s2Z',low:'shS',quiz:['shP','shE','shP','shL','shA','shP'],main:'shP',card:'shP',face:'shE'},
+corgi:{q:{r_alone:'cgL',e_outing:'cgL',r_longplan:'cgB',e_abnormal:'cgL',r_appetite:'cgL',e_medical:'cgL',r_safezone:'cgA',r_potty:'cgA',r_checkup:'cgA',e_supply:'cgA',r_activity:'cgW',r_social:'cgW',r_pace:'cgW',e_chew:'cgW',r_budget:'cgB',r_shop:'cgB',r_final:'cgB',r_family:'cgH',r_groom:'cgH'},t:{0:'cgL',4:'cgW',5:'cgL',6:'cgL',7:'cgL'},d:'cgS',z:'cgL',low:'cgD',quiz:['cgS','cgB','cgS','cgW','cgA','cgB'],main:'cgS',card:'cgS',face:'cgH'},
 /* v102 博美：pmW 側面站、pmS 坐、pmP 玩球、pmZ 睡床、pmH 握手（和家人互動）、pmA 生氣（心情或健康太低） */
 pom:{q:{r_dinner:'pmA',r_safezone:'pmW',e_noeat:'pmA',r_potty:'pmW',r_alone:'pmA',e_pee:'pmS',r_family:'pmH',r_activity:'pmP',r_social:'pmA',e_chew:'pmP',r_groom:'pmS',r_overtime:'pmS',r_longplan:'pmA',r_shop:'pmW',e_itch:'pmA',r_checkup:'pmS',r_appetite:'pmA',r_pace:'pmS',e_abnormal:'pmZ',r_budget:'pmS',e_medical:'pmA',r_final:'pmS',e_outing:'pmA',e_supply:'pmS'},t:{0:'pmZ',4:'pmW',5:'pmZ',6:'pmZ',7:'pmZ'},d:'pmS',z:'pmZ',low:'pmA',quiz:['pmW','pmS','pmW','pmP','pmS','pmH'],main:'pmW',card:'pmW',face:'pmS'},
 /* v109 黃金獵犬：gdS 坐、gdT 吐舌頭開心站、gdR 站著看、gdK 趴睡　馬爾濟斯：mtW 站、mtA 低落、mtZ 趴睡（只用在「一生」，評估和配對維持原本的圖） */
 golden:{q:{},t:{0:'gdK',4:'gdT',5:'gdK',6:'gdK',7:'gdK'},d:'gdS',z:'gdK',low:'gdR'},
-maltese:{q:{},t:{0:'mtZ',4:'mtW',5:'mtZ',6:'mtZ',7:'mtZ'},d:'mtW',z:'mtZ',low:'mtA'}},
+maltese:{q:{},t:{0:'mtZ',4:'mtW',5:'mtZ',6:'mtZ',7:'mtZ'},d:'mtW',z:'mtZ',low:'mtA'},
+/* v122 米克斯：mxS 坐、mxT 歪頭站、mxH 吐舌頭開心站、mxZ 側躺睡　貴賓犬：pdS 吐舌頭坐、pdB 站著回頭看、pdR 站著抬頭、pdZ 趴睡（只用在「一生」） */
+mutt:{q:{},t:{0:'mxZ',4:'mxH',5:'mxZ',6:'mxZ',7:'mxZ'},d:'mxS',z:'mxZ',low:'mxT'},
+poodle:{q:{},t:{0:'pdZ',4:'pdR',5:'pdZ',6:'pdZ',7:'pdZ'},d:'pdS',z:'pdZ',low:'pdB'}},
 /* SVG 在「一生」的高度（%）、半身圖（底邊貼齊畫面下緣）、原圖朝左要翻成朝右的 */
-SVH={shZ:22,shP:38,shL:57,shE:54,shA:54,shS:54,cgL:25,cgS:48,cgW:34,cgA:52,cgB:50,cgH:52,pmW:46,pmS:50,pmP:42,pmZ:28,pmH:44,pmA:54,gdS:50,gdT:44,gdR:44,gdK:17,mtW:44,mtA:40,mtZ:18},SVB=['shL','shE','shA','shS','cgA','cgB','cgH','pmA'],SVF=['shZ','shA','shS','cgL','cgS','cgW','cgA','cgB','pmW','pmS','pmP','pmZ','pmH','pmA'];
+SVH={shZ:22,shP:38,shL:57,shE:54,shA:54,shS:54,cgL:25,cgS:48,cgW:34,cgA:52,cgB:50,cgH:52,pmW:46,pmS:50,pmP:42,pmZ:28,pmH:44,pmA:54,gdS:50,gdT:44,gdR:44,gdK:17,mtW:44,mtA:40,mtZ:18,cgT:42,cgP:38,cgD:32,s2A:46,s2B:42,s2S:52,s2Z:19,mxS:50,mxT:42,mxH:48,mxZ:15,pdS:48,pdB:42,pdR:42,pdZ:16},SVB=['shL','shE','shA','shS','cgA','cgB','cgH','pmA'],SVF=['shZ','shA','shS','cgL','cgS','cgW','cgA','cgB','pmW','pmS','pmP','pmZ','pmH','pmA'];
 /* 其他六種狗：NPH 各姿態原圖高度（決定大小比例）、NPQ 題目→姿態、NPT 純文字頁→姿態 */
 const NPH={mutt:{sleep:182,play:414,sad:396,stand:459,sit:463},golden:{sleep:194,play:394,sad:389,stand:444,sit:458},maltese:{sleep:202,play:393,sad:377,stand:407,sit:395},poodle:{sleep:216,play:374,sad:372,stand:449,sit:454},pom:{sleep:267,play:398,sad:394,stand:436,sit:445},husky:{sleep:231,play:391,sad:345,stand:420,sit:422,walk:345}},
 /* 個別犬種多出來的姿態：哈士奇的 walk 散步（跟柴犬牽繩圖用在同樣的題目） */
@@ -74,7 +77,7 @@ const SCN={r_dinner:'dine',e_noeat:'dine',r_appetite:'dine',r_shop:'dine',r_groo
 const EV=id=>D.q.find(x=>x.id==id);
 /* v96 四種照顧類型：每種狗對應一套 30 天日曆（js/data.js 的 D.C4）。場景、狗狗動作跟著每一天的內容 */
 const C4K=b=>{const C=D.C4||{};return Object.keys(C).find(k=>C[k].dogs.includes(b))};
-if(D.C4){const PM={s:'stand',i:'sit',p:'play',z:'sleep',w:'stand'},SV={shiba:{s:'shA',i:'shS',p:'shP',z:'shZ',w:'shL'},corgi:{s:'cgA',i:'cgS',p:'cgW',z:'cgL',w:'cgW'},pom:{s:'pmW',i:'pmS',p:'pmP',z:'pmZ',w:'pmW'},golden:{s:'gdR',i:'gdS',p:'gdT',z:'gdK',w:'gdT'},maltese:{s:'mtW',i:'mtW',p:'mtW',z:'mtZ',w:'mtW'}};
+if(D.C4){const PM={s:'stand',i:'sit',p:'play',z:'sleep',w:'stand'},SV={shiba:{s:'s2A',i:'s2S',p:'s2B',z:'s2Z',w:'shL'},mutt:{s:'mxT',i:'mxS',p:'mxH',z:'mxZ',w:'mxH'},poodle:{s:'pdB',i:'pdS',p:'pdR',z:'pdZ',w:'pdR'},corgi:{s:'cgT',i:'cgS',p:'cgP',z:'cgL',w:'cgW'},pom:{s:'pmW',i:'pmS',p:'pmP',z:'pmZ',w:'pmW'},golden:{s:'gdR',i:'gdS',p:'gdT',z:'gdK',w:'gdT'},maltese:{s:'mtW',i:'mtW',p:'mtW',z:'mtZ',w:'mtW'}};
 Object.assign(SCN,D.C4S);Object.entries(D.C4P).forEach(([id,p])=>{NPQ[id]=PM[p];if(p=='w')NPX.husky.q[id]='walk';Object.keys(SV).forEach(k=>{if(SVP[k])SVP[k].q[id]=SV[k][p]})});
 /* 博美：新家第一天、家人分工、身體觀察、最後的約定這幾天用握手圖 */
 ['o01','o07','o18','o30'].forEach(id=>{if(SVP.pom.q[id])SVP.pom.q[id]='pmH'});
@@ -358,13 +361,13 @@ const NMS=[
 function stopAll(){$$('.knm').forEach(x=>x.remove());clearInterval(S.iv);clearTimeout(S.at);clearInterval(S.rv);clearTimeout(S.pt);S.pop=0;S.pend=0}
 function init(){const p=S.pf,sm=({1:50,2:60,3:75,4:88}[p.athome]||60)-({low:0,high:12}[p.outing]||0),u={1:12,2:40,3:60,5:72}[p.members]||40;
 buildSeq();Object.assign(S,{pi:0,day:1,happy:70,health:90,trust:35,stress:10,time:sm,family:Math.max(5,u),money:30000,spent:0,bor:0,flags:[],hist:[],ab:{},sud:0,sudT:0,sp:1,sdDays:plan(),sdDone:[],pop:0,pend:0,ps:null,learn:{},qz:{}});lsave();clearInterval(S.iv);clearTimeout(S.at);clearTimeout(S.pt);clearInterval(S.rv);root.style.setProperty('--t',1)}
-function play(){init();S.hold=0;window.achCheck&&achCheck('start');{const k=B[S.b].k;if(NPH[k])Object.keys(NPH[k]).forEach(p=>{new Image().src=A[k+'_'+p]})}app.innerHTML=nav(2)+`<main class="lf"><section class="lf-scene"><div class="scn" id="scn">${['home','park','play','clinic','bath','dine','train','iplay','entry','htrain','walk','hgroom'].map(k=>`<div class="sl" data-s="${k}" style="background-image:url(${A[k]})"></div>`).join('')}<div class="dogw" id="dw"><img class="dog" src="${A[npose(SEQ[0]||{},scene(1))||B[S.b].k]}" alt="${S.b}"></div></div><div class="hud9"><div class="who"><b>${S.name}</b><small>${B[S.b].en}・${S.b}</small></div><div class="age"><b id="sn"></b><u id="su"></u></div><div class="spd" id="spd">${[[0,"⏸"],[1,"1×"],[2,"2×"],[4,"4×"]].map(([v,l])=>`<button class="${v==1?"on":""}" data-a="spd" data-v="${v}" aria-label="${v?"自動翻頁 "+v+" 倍速":"手動翻頁"}">${l}</button>`).join("")}</div></div><div class="sts" id="hud"></div><div class="tkb9"><span>DAY <b id="tkd">01</b>/ 30<em id="tkp">已完成 0%</em></span><div class="tkb" id="tk"></div></div></section><aside class="pad9"><div class="cal"><div class="pile"></div><div class="rg"><i></i><i></i><i></i><i></i></div></div></aside></main>`;
+function play(){init();S.hold=0;window.achCheck&&achCheck('start');{const k=B[S.b].k;if(NPH[k])Object.keys(NPH[k]).forEach(p=>{new Image().src=A[k+'_'+p]})}app.innerHTML=nav(2)+`<main class="lf"><section class="lf-scene"><div class="scn" id="scn">${['home','park','play','clinic','bath','dine','train','iplay','entry','htrain','walk','hgroom','salon'].map(k=>`<div class="sl" data-s="${k}" style="background-image:url(${A[k]})"></div>`).join('')}<div class="dogw" id="dw"><img class="dog" src="${A[npose(SEQ[0]||{},scene(1))||B[S.b].k]}" alt="${S.b}"></div></div><div class="hud9"><div class="who"><b>${S.name}</b><small>${B[S.b].en}・${S.b}</small></div><div class="age"><b id="sn"></b><u id="su"></u></div><div class="spd" id="spd">${[[0,"⏸"],[1,"1×"],[2,"2×"],[4,"4×"]].map(([v,l])=>`<button class="${v==1?"on":""}" data-a="spd" data-v="${v}" aria-label="${v?"自動翻頁 "+v+" 倍速":"手動翻頁"}">${l}</button>`).join("")}</div></div><div class="sts" id="hud"></div><div class="tkb9"><span>DAY <b id="tkd">01</b>/ 30<em id="tkp">已完成 0%</em></span><div class="tkb" id="tk"></div></div></section><aside class="pad9"><div class="cal"><div class="pile"></div><div class="rg"><i></i><i></i><i></i><i></i></div></div></aside></main>`;
 hud(1);const l=leaf(0);l.classList.add('drop');$('.cal').append(l);nar(1);sched();window.ptStart&&ptStart();scrollTo(0,0)}
 /* v106 「一生」狗狗的站位：每個場景在圖上挑一塊空地（u、v＝腳底在原圖的橫、直位置比例，k＝大小倍率），
    盡量不遮到家具和道具，並配合任務（診所站在診療台上、吃飯在碗旁邊、在家睡覺就睡在狗窩）。
    依實際畫面大小換算（背景是 cover、垂直對齊 84%），再夾在畫面內：不切出左右邊、不被上方資訊列和下方數值列、日期列擋住。 */
-const DPOS={home:[.62,.93,.9],park:[.36,.93,.95],play:[.42,.76,.85],clinic:[.8,.68,.8],bath:[.66,.97,.85],dine:[.33,.84,.85],train:[.36,.97,.9],iplay:[.56,.98,.85],entry:[.66,.92,.9],htrain:[.42,.6,.8],walk:[.36,.9,.9],hgroom:[.42,.6,.8]},
-DPOSZ={home:[.17,.84,1]},SIMG={train:[2000,1761],iplay:[2000,1761],entry:[2000,1761],htrain:[2000,1761],walk:[2000,1761],hgroom:[2000,1761]};
+const DPOS={home:[.62,.93,.9],park:[.36,.93,.95],play:[.42,.76,.85],clinic:[.8,.68,.8],bath:[.66,.97,.85],dine:[.33,.84,.85],train:[.36,.97,.9],iplay:[.56,.98,.85],entry:[.66,.92,.9],htrain:[.42,.6,.8],walk:[.36,.9,.9],hgroom:[.42,.6,.8],salon:[.5,.62,.8]},
+DPOSZ={home:[.17,.84,1]},SIMG={train:[2000,1761],iplay:[2000,1761],entry:[2000,1761],htrain:[2000,1761],walk:[2000,1761],hgroom:[2000,1761],salon:[2000,1761]};
 function placeDog(sn,np){const sc=$('#scn'),dw=$('#dw'),im=dw&&$('img',dw);if(!sc||!im)return;
 const k0=B[S.b].k,z=np==(SVP[k0]&&SVP[k0].z)||/_sleep$/.test(np),[u,v,k]=(z&&DPOSZ[sn])||DPOS[sn]||DPOS.home,bust=dw.dataset.bust=='1';
 dw.style.height=(parseFloat(nph(np,46))*k*(bust?.82:1)).toFixed(1)+'%';
@@ -610,7 +613,7 @@ if(document.querySelector('.mm'))return;
 const H=S.hist||[],gr=h=>h.o.fx.health>=4?2:h.o.fx.health<0?0:1,
 pool=H.map((h,i)=>i).sort(()=>Math.random()-.5).slice(0,10).sort((a,b)=>a-b).map(i=>H[i]),
 dk=B[S.b].k,sc=h=>SCN[h.e.id]||'home',
-SCI={home:A.home,park:A.park,play:A.play,clinic:A.clinic,bath:A.bath,dine:A.dine,train:A.train,iplay:A.iplay,entry:A.entry,htrain:A.htrain,walk:A.walk,hgroom:A.hgroom},
+SCI={home:A.home,park:A.park,play:A.play,clinic:A.clinic,bath:A.bath,dine:A.dine,train:A.train,iplay:A.iplay,entry:A.entry,htrain:A.htrain,walk:A.walk,hgroom:A.hgroom,salon:A.salon},
 n=pool.length,
 bub=h=>{const r=fill(h.o.result||'').split(/[，。]/)[0];return r.length>14?r.slice(0,14)+'…':r},
 agef=h=>AGE[Math.min(h.d,30)-1]+' 歲・'+SH[sg(h.d)],
