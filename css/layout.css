@@ -1353,3 +1353,40 @@ details.lr5c>*:not(summary){margin-top:10px}
 .pll button:hover{border-color:#F09A55}
 .pll button.on{border-color:#3E8E63;background:#EEF6EF}.pll button.on i{background:#3E8E63;border-color:#3E8E63}.pll button.on span{color:#2E5A40}
 @media(max-width:700px){.plv{grid-template-columns:1fr}.plv-l{width:150px;margin:0 auto}.pll{grid-template-columns:1fr}}
+
+/* ===== v128 狗狗跟著階段長大：場景光線、生活用品、階段說明、高齡毛色 ===== */
+.lf .scn .glt{position:absolute;inset:0;z-index:1;pointer-events:none;transition:background 1.4s}
+.lf .scn[data-g="0"] .glt{background:linear-gradient(180deg,rgba(255,250,230,.22),rgba(255,250,230,0) 65%)}
+.lf .scn[data-g="2"] .glt{background:linear-gradient(180deg,rgba(255,196,120,.14),rgba(255,170,90,.06))}
+.lf .scn[data-g="3"] .glt{background:linear-gradient(180deg,rgba(238,138,84,.22),rgba(120,84,130,.14))}
+.lf .scn .gpr{position:absolute;inset:0;z-index:1;pointer-events:none;opacity:0;transition:opacity .6s}
+.lf .scn .gpr.on{opacity:1}
+.lf .scn .gpr img{position:absolute;height:auto;filter:drop-shadow(0 4px 4px rgba(30,52,64,.18))}
+.lf .scn[data-g="3"] .dogw:not(.sad) .dog{filter:saturate(.72) sepia(.14) brightness(1.04) drop-shadow(0 8px 10px rgba(30,52,64,.25))}
+.lf .scn[data-g="3"] .dogw.hp{animation-duration:calc(2.6s*var(--t,1))}
+.lf .scn .gst{position:absolute;left:50%;top:22%;z-index:5;transform:translate(-50%,-8px);opacity:0;pointer-events:none;background:rgba(255,250,242,.95);border-radius:18px;padding:10px 22px;text-align:center;box-shadow:0 8px 24px rgba(30,52,64,.18);transition:opacity .5s,transform .5s;max-width:86%;width:max-content}
+.lf .scn .gst.on{opacity:1;transform:translate(-50%,0)}
+.lf .scn .gst small{display:block;font:800 13px/1.4 var(--sans);color:#C2652A;letter-spacing:.04em}
+.lf .scn .gst b{display:block;font:900 clamp(16px,1.7vw,20px)/1.35 var(--sans);color:#1E3440}
+@media(max-width:900px){.lf .scn .gst{padding:6px 14px;border-radius:14px}.lf .scn .gst small{font-size:11.5px}.lf .scn .gst b{font-size:14.5px}}
+@media(prefers-reduced-motion:reduce){.lf .scn .gst,.lf .scn .gpr,.lf .scn .glt{transition:none}}
+
+/* ===== v128 歡迎回來視窗（只在下次打開網站時出現） ===== */
+.wbk{position:fixed;inset:0;z-index:9000;display:grid;place-items:center;padding:16px;background:rgba(30,52,64,.45);animation:wbkIn .25s both}
+.wbk.out{animation:wbkOut .22s both}
+.wbk-c{position:relative;width:min(460px,100%);max-height:calc(100svh - 32px);overflow:auto;background:#FFF7EC;border-radius:24px;padding:26px 24px 22px;text-align:center;box-shadow:0 20px 50px rgba(30,52,64,.3)}
+.wbk-d{display:block;height:96px;width:auto;margin:-4px auto 6px;filter:drop-shadow(0 6px 8px rgba(30,52,64,.2))}
+.wbk-c>small{display:block;font:800 12px/1.4 var(--sans);letter-spacing:.14em;color:#C2652A}
+.wbk-c h2{margin:4px 0 10px;font:900 24px/1.35 var(--sans);color:#1E3440}
+.wbk-s{margin:0 0 10px;font:600 16px/1.7 var(--sans);color:#1E3440}.wbk-s b{color:#C2652A;white-space:nowrap}
+.wbk-n{margin:0 0 14px;font:500 14.5px/1.7 var(--sans);color:#51636A}
+.wbk-k{margin:0 0 16px;text-align:left;background:#fff;border-radius:14px;padding:4px 14px}
+.wbk-k summary{cursor:pointer;padding:10px 0;font:800 15px/1.4 var(--sans);color:#1E3440;min-height:44px;display:flex;align-items:center}
+.wbk-k ol{margin:0;padding:0 0 10px;list-style:none;max-height:240px;overflow:auto}
+.wbk-k li{padding:8px 0;border-top:1px dashed #E4D9C4}
+.wbk-k li b{display:block;font:800 13.5px/1.5 var(--sans);color:#C2652A}
+.wbk-k li span{display:block;font:500 14px/1.65 var(--sans);color:#1E3440}
+.wbk-b{display:flex;flex-direction:column;gap:10px}
+.wbk-b .tr2{width:100%;min-height:50px;justify-content:center}
+@keyframes wbkIn{from{opacity:0}to{opacity:1}}@keyframes wbkOut{to{opacity:0}}
+@media(prefers-reduced-motion:reduce){.wbk,.wbk.out{animation:none}}
