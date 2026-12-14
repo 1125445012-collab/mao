@@ -297,7 +297,7 @@ const f=$('form',m),err=(id,t)=>{const el=id=='rgok'?$('#rge',m):$('#'+id,m).clo
 const card=()=>{const n=$('#rgn',m).value.trim(),a=$('#rga',m).value.trim(),w=$('#rgw',m).value,p=$('#rgp',m).value;$('#kcN',m).textContent=n||'你的名字';$('#kcA',m).textContent=a?a+' 歲':'？ 歲';$('#kcW',m).innerHTML=`<i class="oc-wi">${RGI[w]||''}</i>${RGL[w]||w}`;$('#kcP',m).innerHTML=p?`<img src="${A['ic_'+B[p].k]}" alt="">`:`<b>${RGQ}</b>`;$('#kcPn',m).textContent=p||'還不確定'};
 const pledge=on=>{$('#rgok',m).checked=on;const b=$('.kpaw',m);b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);$('span',b).textContent=on?'約定完成！':'按一下，蓋上我的爪印';$('#kcS',m).classList.toggle('on',on);if(on){err('rgok','');const r=b.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2)}};
 /* 領取後：先顯示完成畫面（完整證件＋恭喜），按「開始」才照原本流程：第一次打開遊玩說明、進入評估 setup() */
-const go=first=>{if(m._d){m._d.remove();m._d=null}if(first&&window.guideOpen)setTimeout(()=>{if(!$('.gd-m'))guideOpen()},RM?0:450);if(S.step<4){S.b=best();setup()}m.classList.add('out');setTimeout(()=>m.remove(),RM?0:300)};
+const go=first=>{if(m._d){m._d.remove();m._d=null}if(S.step<4){S.b=best();setup()}m.classList.add('out');setTimeout(()=>m.remove(),RM?0:300)};
 const done=first=>{m._done=first?2:1;const d=document.createElement('div');d.className='rgdone';d.setAttribute('role','status');
 d.innerHTML=`<div class="rgd-in">${$('.ocard',m).outerHTML}<h3><i class="rgpop">${RGPOP}</i>恭喜！你正式成為毛²評估所的小飼主見習生！</h3><p>下一關：回答 5 個小問題，找出和你最合拍的狗狗！</p><button type="button" class="rgd-go">出發！開始評估 →</button></div>`;
 document.body.append(d);m._d=d;const g=$('.rgd-go',d);g.addEventListener('click',()=>go(first));setTimeout(()=>g.focus({preventScroll:true}),60);

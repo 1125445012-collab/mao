@@ -1,7 +1,8 @@
 /* ===== 遊玩說明：右上角按鈕＋圖文說明視窗（翻頁式，一頁一件事） =====
    寫給 9–12 歲也看得懂：每頁只講一件事、句子短、少用專有名詞。
    內容跟著目前的操作流程：評估 → 配對 → 30 天一生（選擇 → 小知識視窗 → 翻頁）→ 親子任務 → 離別 → 回憶錄、評估表、必修課。
-   按鈕放在成就按鈕左邊（#sndw .sndr 裡），掃描模式（手機看小卡）時會跟著聲音按鈕一起隱藏。 */
+   按鈕放在成就按鈕左邊（#sndw .sndr 裡），掃描模式（手機看小卡）時會跟著聲音按鈕一起隱藏。
+   v129 不再自動跳出（開始體驗後不會馬上出現），只有點右上角「說明」按鈕才打開；右上叉叉、Esc、點視窗外都能關。 */
 (() => {
   const img = k => (typeof A != 'undefined' && A[k]) || '';
   const ic = {
@@ -19,17 +20,17 @@
 
   const html = () => `<div class="gd-b"><button class="ach-x gd-x" aria-label="關閉">✕</button>
 <small class="ach-e">HOW TO PLAY</small><h2 id="gdt">遊玩說明</h2>
-<p class="gd-lead">一頁一件事，按「下一頁」看完就能開始玩！</p>
+<p class="gd-lead">不用全部看完也能直接玩！有問題時，隨時按右上角的「說明」再打開。</p>
 <div class="gd-book"><div class="gd-pages">
 ${card('01', '為什麼要玩 30 天？',
     `<div class="gd-p1"><img class="a" src="${img('cvCal')}" alt=""><img class="b" src="${img('golden_sit')}" alt=""></div><ol class="gd-age"><li>幼犬</li><li>青年</li><li>成犬</li><li>高齡</li></ol>`,
-    `<p>養一隻狗，要照顧牠<b>十幾年</b>。</p>
-<p>這裡把狗狗的一生變成 <b>30 天</b>，你會陪牠從小狗長成老狗。</p>
-<p>先玩一次，看看自己準備好了沒有！</p>`)}
+    `<p>養一隻狗，要照顧牠<b>十幾年</b>。這裡把狗狗的一生變成 <b>30 天</b>。</p>
+<p>狗狗會慢慢長大，樣子、家裡的東西和光線都會跟著變：</p>
+<ul class="gd-dots"><li><b>幼犬期</b>：剛到家，還在認識環境</li><li><b>青年期</b>：開始建立生活習慣</li><li><b>成犬期</b>：一起學習照顧與健康管理</li><li><b>高齡期</b>：照顧方式也跟著改變</li></ul>`)}
 
 <section class="gd-c gd-pg gd-fl"><div class="gd-tx"><span class="gd-n">02</span><h3>一共有 6 個步驟</h3></div>
 <ol class="gd-flow">${FLOW.map(([n, t, d, k]) => `<li><i class="gd-fi"><img src="${img(k)}" alt=""></i><b>${n}</b><strong>${t}</strong><span>${d}</span></li>`).join('')}</ol>
-<p class="gd-note">開始評估前，先填好<b>「我的第一張小飼主證」</b>：名字、年齡、想一起做的事、想養的狗。</p></section>
+<p class="gd-note">開始評估前，先填好<b>「我的第一張小飼主證」</b>：名字、年齡、想一起做的事、想養的狗。<br>玩到一半可以先離開，<b>進度會自動保存</b>；下次打開網站，就能從上次的地方接著玩，漏掉幾天也不會重來。</p></section>
 
 <section class="gd-c gd-pg gd-fm gd-ty"><div class="gd-tx"><span class="gd-n">03</span><h3>四種狗狗，四種 30 天</h3><p>每隻狗狗都屬於一種類型，<b>每天的任務和場景</b>會跟著不一樣：</p></div>
 <ol class="gd-fam">${TYPE.map(([t, d, ks, dogs]) => `<li><i>${ks.map(k => `<img src="${img(k)}" alt="">`).join('')}</i><span>${t}</span><em>${dogs}</em><b>${d}</b></li>`).join('')}</ol>
@@ -63,11 +64,11 @@ ${card('07', '選擇會影響後面嗎？',
 ${card('09', '最後會得到什麼？',
     `<div class="gd-out"><div class="o1"><span><img src="${img('golden_sleep')}" alt=""></span><b>回憶錄</b></div><div class="o2"><i>78<small>%</small></i><b>我的照顧準備報告</b><s></s><s></s></div><div class="o3"><i></i><b>成果小卡</b></div></div>`,
     `<p>第 30 天，你可以<b>謝謝狗狗陪你走過這段時光</b>，選一句感謝、祝福或回憶的話送給牠。之後可以看到：</p>
-<ul class="gd-dots"><li><b>回憶錄</b>：你們一起經歷的事</li><li><b>我的照顧準備報告</b>：點開「五個學習面向」，看學會了什麼</li><li><b>成果小卡</b>：用手機掃 QR 碼帶回家</li></ul>
+<ul class="gd-dots"><li><b>回憶錄</b>：你們一起經歷的事</li><li><b>我的照顧準備報告</b>：點開「五個學習面向」，看學會了什麼</li><li><b>成果小卡</b>：用手機掃 QR 碼帶回家</li><li><b>必修課</b>：學會養狗要知道的事，最後還有和家長一起完成的準備清單</li></ul>
 <p class="gd-note">照顧準備報告不是考試，是幫你知道還可以學什麼。右上角的<b>「成就收藏」</b>可以看看你解鎖了哪些成就。</p>`)}
 
 </div></div>
-<nav class="gd-nav" aria-label="翻頁"><button class="gd-pv" type="button" aria-label="上一頁">‹ 上一頁</button><span class="gd-dots2"></span><button class="gd-nx" type="button" aria-label="下一頁">下一頁 ›</button><button class="tr2 gd-go" type="button">我知道了，開始吧 →</button></nav></div>`;
+<nav class="gd-nav" aria-label="翻頁"><button class="gd-pv" type="button" aria-label="上一頁">‹ 上一頁</button><span class="gd-dots2"></span><button class="gd-nx" type="button" aria-label="下一頁">下一頁 ›</button><button class="tr2 gd-go" type="button">我知道了 ✓</button></nav></div>`;
 
   window.guideOpen = () => {
     if (document.querySelector('.gd-m')) return;
