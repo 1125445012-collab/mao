@@ -119,6 +119,27 @@ const S={step:0,b:'柴犬',name:'',pf:{},ex:[]};
    開始新的 30 天時會清空上一輪的學習紀錄；家庭任務、成就、聲音設定不會被清掉。 */
 function lsave(){try{localStorage.setItem('mpsLearn',JSON.stringify({learn:S.learn||{},qz:S.qz||{}}))}catch(e){}}
 try{const v=JSON.parse(localStorage.getItem('mpsLearn')||'{}')||{};S.learn=v.learn&&typeof v.learn=='object'?v.learn:{};S.qz=v.qz&&typeof v.qz=='object'?v.qz:{}}catch(e){}
+/* v128 進度保存：小飼主證、五題評估、配對的狗狗和名字、30 天走到哪一天、每一題的選擇、狗狗的狀態數值，
+   都自動存在這台裝置（localStorage 'mpsRun'）。不是用真實日期計算，所以隔幾天再來、漏掉幾天都不會重來。
+   首頁和各階段都不放按鈕：只有下次打開網站時，彈出「歡迎回來」視窗（wbPop），可以接著玩、重新開始，或回頭看學過的小知識。
+   ph：pf 評估中、match 配對中、play 30 天進行中、end 30 天走完 */
+const RK='mpsRun',RUNK=['b','name','pf','ex','owner','reg','best','step','pi','day','happy','health','trust','stress','time','family','money','spent','bor','flags','ab','sud','sudT','sdDays','sdDone','sp'];
+function rsave(ph){try{const o={v:1,ph,at:Date.now()};RUNK.forEach(k=>{o[k]=S[k]});o.hist=(S.hist||[]).map(h=>({d:h.d,id:h.e.id,i:h.e.options.indexOf(h.o)}));localStorage.setItem(RK,JSON.stringify(o))}catch(e){}}
+function rload(){try{const o=JSON.parse(localStorage.getItem(RK)||'null');return o&&o.v==1&&B[o.b]&&o.reg?o:null}catch(e){return null}}
+function rclear(){try{localStorage.removeItem(RK)}catch(e){}}
+const wesc=s=>String(s==null?'':s).replace(/[<>&"']/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;',"'":'&#39;'})[c]);
+function resume(){const o=rload();if(!o)return cover();stopAll();RUNK.forEach(k=>{if(o[k]!==undefined)S[k]=o[k]});S.pf=S.pf||{};S.ex=S.ex||[];
+S.hist=(o.hist||[]).map(h=>{const e=EV(h.id)||(D.s||[]).find(x=>x.id==h.id);return e&&e.options[h.i]?{d:h.d,e,o:e.options[h.i]}:null}).filter(Boolean);
+if(o.ph=='play'||o.ph=='end'){buildSeq();S.pi=Math.max(0,Math.min(S.pi||0,SEQ.length-1));play(1);if(o.ph=='end'||SEQ[S.pi].t=='f')setTimeout(()=>farewell(),RM?0:400)}
+else if(o.ph=='match')match(1);else setup()}
+function wbPop(){const o=rload();if(!o||$('.wbk'))return;const nm=wesc(o.name),ow=wesc((o.owner||{}).n||'小飼主'),d=Math.min(o.day||1,30),
+where=o.ph=='play'?`你和<b>${nm}</b>（${wesc(o.b)}）上次走到 <b>DAY ${String(d).padStart(2,'0')} / 30</b>・${SH[sg(d)]}`:o.ph=='end'?`你已經陪<b>${nm}</b>（${wesc(o.b)}）走完 30 天了，可以接著看回憶錄。`:o.ph=='match'?'上次你做完了評估，正在挑選最合拍的狗狗。':`上次你的評估做到第 ${(o.step||0)+1} 題。`,
+kn=(o.hist||[]).map(h=>{const e=EV(h.id),k=D.k&&D.k[h.id],tx=k&&(k.key||k.why);return e&&tx?{d:h.d,t:String(e.title||'').replace(/\{n\}/g,o.name||'牠'),k:String(tx).replace(/\{n\}/g,o.name||'牠')}:null}).filter(Boolean).sort((x,y)=>x.d-y.d),
+m=document.createElement('div');m.className='wbk';
+m.innerHTML=`<div class="wbk-c" role="dialog" aria-modal="true" aria-labelledby="wbt"><img class="wbk-d" src="${A[B[o.b].k]}" alt=""><small>WELCOME BACK</small><h2 id="wbt">歡迎回來，${ow}！</h2><p class="wbk-s">${where}</p><p class="wbk-n">隔了幾天、漏掉幾天都沒關係，你的進度都幫你存好了。照顧狗狗本來就不會每天都完美，接著慢慢來就好。</p>${kn.length?`<details class="wbk-k"><summary>📖 回頭看看學過的小知識（${kn.length}）</summary><ol>${kn.map(x=>`<li><b>DAY ${String(x.d).padStart(2,'0')}・${wesc(x.t)}</b><span>${wesc(x.k)}</span></li>`).join('')}</ol></details>`:''}<div class="wbk-b"><button class="tr2" data-w="go">接著玩 →</button><button class="tr2 ol" data-w="new">重新開始</button></div></div>`;
+const close=()=>{m.classList.add('out');setTimeout(()=>m.remove(),RM?0:220)};
+m.addEventListener('click',e=>{const b=e.target.closest('[data-w]');if(!b)return;if(b.dataset.w=='go'){close();resume()}else{rclear();close()}});
+m.addEventListener('keydown',e=>{if(e.key=='Escape')close()});document.body.append(m);setTimeout(()=>{const b=$('[data-w="go"]',m);b&&b.focus()},60)}
 const fill=t=>t.replace(/\{n\}/g,S.name);
 /* particles */
 const cv=$('#fx'),cx=cv.getContext('2d');let P=[],W,H;
@@ -128,7 +149,7 @@ function amb(){let x,y;const s=$('.stage,.scn');if(s){const r=s.getBoundingClien
 P.push({x,y,vx:(Math.random()-.5)*.3,vy:-.3-Math.random()*.6,l:1,d:.006,r:.8+Math.random()*2,c:PAL[Math.random()*4|0],g:0})}
 (function loop(){cx.clearRect(0,0,W,H);if(!RM&&P.length<260&&Math.random()<.5*(S.sp||1))amb();P=P.filter(p=>p.l>0);for(const p of P){p.x+=p.vx;p.y+=p.vy;p.vy+=p.g;p.l-=p.d;cx.globalAlpha=Math.max(0,p.l)*.85;cx.fillStyle=p.c;cx.fillRect(p.x,p.y,p.r,p.r)}requestAnimationFrame(loop)})();
 /* screens */
-const app=$('#app'),dogH=()=>`<div class="blob"></div><div class="dogw" id="dw"><img class="dog" src="${A[B[S.b].k]}" alt="${S.b}"></div>`;
+const app=$('#app'),dogH=()=>`<div class="blob"></div><div class="glt" aria-hidden="true"></div><div class="gpr" id="gpr" aria-hidden="true"></div><div class="gst" id="gst" aria-live="polite"></div><div class="dogw" id="dw"><img class="dog" src="${A[B[S.b].k]}" alt="${S.b}"></div>`;
 const trt=()=>{const b=B[S.b];return [['活動量',b.e],['自己在家',b.a],['掉毛',b.s],['美容',b.g]].map(([k,v])=>`<div>${k}<i>${dots(v)}</i></div>`).join('')+`<p>${S.b}・${b.tag}</p>`};
 const COVBG=`<svg class="bgs" viewBox="0 0 2068 1002" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="gs" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FDE2B5"/><stop offset="1" stop-color="#F8C58A"/></linearGradient><linearGradient id="gb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F07F1F"/><stop offset=".6" stop-color="#F39A62"/><stop offset="1" stop-color="#F2A08F"/></linearGradient></defs><rect width="2068" height="1002" fill="url(#gs)"/><polygon points="0,0 700,0 380,520 0,380" fill="#FCD9A2" opacity=".6"/><polygon points="700,0 1500,0 1100,420 760,520" fill="#F9C98C" opacity=".5"/><polygon points="1500,0 2068,0 2068,520 1300,640" fill="#F7BA7C" opacity=".45"/><polygon points="360,360 650,210 1010,185 1290,330 1230,540 930,650 570,620 330,500" fill="url(#gb)"/><polygon points="650,210 1010,185 900,380" fill="#F6A25A" opacity=".5"/><polygon points="360,360 650,210 700,420 330,500" fill="#F07F22" opacity=".4"/><polygon points="1010,185 1290,330 1100,430" fill="#F4A98A" opacity=".5"/><polygon points="1100,720 1380,560 1650,660 1900,520 2068,600 2068,860 1100,860" fill="#B2A858"/><polygon points="1500,760 1800,640 2068,720 2068,900 1500,900" fill="#9CA155"/><polygon points="640,820 900,690 1180,780 1420,700 1500,860 640,900" fill="#A6AC5C"/><polygon points="0,880 2068,740 2068,1002 0,1002" fill="#F7D09B"/><polygon points="400,940 2068,820 2068,1002 300,1002" fill="#F3C48A" opacity=".7"/><polygon points="0,560 140,440 330,600 560,760 0,1002" fill="#A5A956"/><polygon points="0,800 300,660 640,860 460,1002 0,1002" fill="#8D9944"/><polygon points="0,560 140,440 200,640 0,760" fill="#7F8E3C"/><polygon points="20,560 40,560 36,720 24,720" fill="#8B6B3E"/><polygon points="0,470 60,430 100,500 50,560 0,540" fill="#6F8A3A"/></svg>`,CLD=`<svg viewBox="0 0 200 80" aria-hidden="true"><polygon points="10,70 40,34 82,22 112,38 152,28 190,70" fill="#FFF4E2"/><polygon points="40,34 82,22 76,70 10,70" fill="#F8E7CC"/><polygon points="112,38 152,28 190,70 120,70" fill="#EFD9B8"/></svg>`;
 /* 封面物件 [代號, 素材, x, y, 寬, 高, 動態類型]（座標以 2576×1248 的封面為準，位置對照封面設計圖）
@@ -284,7 +305,7 @@ const r=$('.ocard',d).getBoundingClientRect();burst(r.left+r.width/2,r.top+r.hei
 f.addEventListener('submit',ev=>{ev.preventDefault();if(m._done){go(m._done==2);return}const n=$('#rgn',m).value.trim(),a=$('#rga',m).value.trim(),ag=+a,ok=$('#rgok',m).checked;
 err('rgn',n?'':'寫下你的名字吧！');err('rga',!a?'告訴我們你幾歲吧！':(ag>=1&&ag<=120&&Number.isInteger(ag))?'':'年齡要是 1 到 120 的數字喔');err('rgok',ok?'':'記得先蓋上爪印，完成約定喔！');
 const bad=[!n&&'rgn',(!a||!(ag>=1&&ag<=120&&Number.isInteger(ag)))&&'rga',!ok&&'rgok'].find(Boolean);if(bad){const el=bad=='rgok'?$('.kpaw',m):$('#'+bad,m);el.focus();el.scrollIntoView({block:'center',behavior:RM?'auto':'smooth'});if(bad=='rgok'){el.classList.remove('shk');void el.offsetWidth;el.classList.add('shk')}return}
-const first=!S.reg;S.owner={n,a:ag,w:$('#rgw',m).value,p:$('#rgp',m).value,ok:1};S.ex=RGT[S.owner.w]?[RGT[S.owner.w]]:[];S.reg=1;card();done(first)});
+const first=!S.reg;S.owner={n,a:ag,w:$('#rgw',m).value,p:$('#rgp',m).value,ok:1};S.ex=RGT[S.owner.w]?[RGT[S.owner.w]]:[];S.reg=1;rsave('pf');card();done(first)});
 /* 預設選項：點一下就填入；目前的值會亮起；點進欄位時，若還是預設值就整段選取，直接打字就能取代 */
 const rgOn=()=>{$$('.rgc',m).forEach(c=>{const v=$('#'+c.dataset.for,m).value.trim();$$('button',c).forEach(b=>b.classList.toggle('on',b.dataset.v==v))});card()};rgOn();
 $$('.rgc',m).forEach(c=>c.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;e.preventDefault();const i=$('#'+c.dataset.for,m);i.value=b.dataset.v;err(i.id,'');rgOn();if(i.id=='rgn'){i.focus();i.select()}}));
@@ -308,7 +329,7 @@ OWB.classList.toggle('dim',hit)}
 setInterval(owbUpd,300);addEventListener('resize',owbUpd);addEventListener('scroll',owbUpd,true);
 /* 評估題卡上的登記資訊：心願、想養的狗與牠目前的契合度 */
 const qme=()=>{const o=S.owner;if(!o)return'';const p=o.p&&B[o.p]?`<span>想養：<b>${o.p}</b>${S.step>0?`・目前 ${fit(o.p).pct}%`:''}</span>`:'';return `<p class="qz-me"><span>心願：<b>${o.w}</b></span>${p}</p>`};
-function setup(){if(S.step<4)S.b=best();if(S.step==0&&!S.reg)setTimeout(regModal,0);const s=ST[S.step],i=S.step,N=ST.length-1,two=s.o&&s.o.length==2;
+function setup(){if(S.step<4)S.b=best();if(S.step==0&&!S.reg)setTimeout(regModal,0);else if(S.reg)rsave('pf');const s=ST[S.step],i=S.step,N=ST.length-1,two=s.o&&s.o.length==2;
 const cards=s.o?`<div class="cards ${two?'two':''}">${s.o.map((x,j)=>`<button class="cd ${S.pf[s.k]===x[0]?'on':''}" data-a="val" data-v="${x[0]}" aria-pressed="${S.pf[s.k]===x[0]}">${S.pf[s.k]===x[0]?'<span class="op on">✓ 你選了這個</span>':''}${IC[s.k][x[0]]}<b>${x[1]}</b><small>${x[2]}</small></button>`).join('')}</div>`:`<div class="nmw"><input class="nm" id="nm" maxlength="8" placeholder="小白" value="${S.name}" autocomplete="off"><button class="go" data-a="go">下一步 →</button></div>`;
 app.innerHTML=nav(i==5?1:0)+`<main class="qz"><div class="qz-bg" style="background-image:url(${A[QZS[i]]})"></div>${qdog(i)}${i>0?`<span class="qz-mp">${i<5?`目前最合拍<b>${S.b} ${fit(S.b).pct}%</b>`:S.b}</span>`:''}</div><section class="qz-card"><div class="qz-top"><span class="qz-eb">${EB[i]}</span><div class="qz-paws">${ST.slice(0,N).map((_,j)=>`<i class="${j<i?'done':j==i?'now':''}"></i>`).join('')}</div></div><div class="qz-num"><span class="qz-of">第</span><b>${i+1}</b><span>題，共 ${N} 題</span></div><h1>${s.t}</h1><p>${SUBT[i]}</p>${qme()}${cards}<div class="qz-foot"><button class="bk2" data-a="back">← 上一步</button></div></section></main>`;
 root.style.setProperty('--ac',B[S.b].ac);scrollTo(0,0)}
@@ -363,11 +384,11 @@ return `<div class="kc ${on?'on':''}" data-a="kpick" data-v="${k}" role="button"
 const KSTAY=1500,KFLIP=800;
 function kflip(c,on){clearTimeout(c._kt);c.classList.toggle('flip',!!on);c.setAttribute('aria-pressed',!!on)}
 function kpick(c){if(c.classList.contains('flip'))return kflip(c,0);
-const k=c.dataset.v,first=!S.kseen[k];S.kseen[k]=1;S.b=k;
+const k=c.dataset.v,first=!S.kseen[k];S.kseen[k]=1;S.b=k;rsave('match');
 $$('.kc').forEach(x=>{const on=x.dataset.v==k;x.classList.toggle('on',on);$('.kst',x).textContent=kstT(on);if(x!=c)kflip(x,0)});
 mtop();const r=c.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2);kflip(c,1);
 if(first)c._kt=setTimeout(()=>{if(!c.isConnected)return;kflip(c,0);c._kt=setTimeout(()=>{if(c.isConnected&&!$('.nmd'))scrollTo({top:0,behavior:'smooth'})},RM?0:KFLIP)},(RM?0:KFLIP)+KSTAY)}
-function match(keep){window.achCheck&&achCheck();const ord=rank();S.best=ord[0];if(!keep)S.b=ord[0];
+function match(keep){window.achCheck&&achCheck();const ord=rank();S.best=ord[0];if(!keep)S.b=ord[0];rsave('match');
 app.innerHTML=nav(1)+`<main class="mtc"><section class="mtop" id="mtop"></section><section class="mbot" id="kbot"><p class="ot9">八位毛孩<small>點卡片認識牠，也可以換一隻。</small></p><p class="kgp">🐾 每隻狗狗都有自己的個性，品種只能幫助我們了解可能的需求，真正照顧時還是要觀察牠。</p><div class="kg">${ord.map(kcard).join('')}</div></section></main>`;mtop();scrollTo(0,0)}
 function nameModal(){if($('.nmd'))return;const k=S.b,b=B[k],m=document.createElement('div');m.className='nmd';m.setAttribute('role','dialog');m.setAttribute('aria-modal','true');
 m.innerHTML=`<div class="nmb n2"><button class="nx" data-a="nmx" aria-label="關閉">×</button><div class="nmp${SVP[b.k]&&SVB.includes(SVP[b.k].face)?' bust':''}" style="--c:${b.ac};background-image:url(${A.home})"><img ${mdog(b,'sit','','face')} alt="${k}"><span class="ntag" aria-hidden="true"><i>🐾</i><b id="ntg">${S.name||'？'}</b></span></div><div class="nmf"><small>NAME · IT</small><h2>幫牠取個名字吧！</h2><p>${k}・和你的合拍度 ${fit(k).pct}%</p><div class="nmrow"><input class="nm2" id="nm2" maxlength="8" placeholder="寫下名字" value="${S.name}" autocomplete="off"><button class="ndice" type="button" data-a="nmdice" aria-label="隨機想一個名字">🎲</button></div><p class="nmn">💛 牠會陪你 ${LS[k]||'10–15'} 年，要好好照顧牠喔！</p><button class="go" data-a="nmgo">帶牠回家，開始 30 天 →</button></div></div>`;
@@ -384,16 +405,26 @@ const NMS=[
 function stopAll(){$$('.knm').forEach(x=>x.remove());clearInterval(S.iv);clearTimeout(S.at);clearInterval(S.rv);clearTimeout(S.pt);S.pop=0;S.pend=0}
 function init(){const p=S.pf,sm=({1:50,2:60,3:75,4:88}[p.athome]||60)-({low:0,high:12}[p.outing]||0),u={1:12,2:40,3:60,5:72}[p.members]||40;
 buildSeq();Object.assign(S,{pi:0,day:1,happy:70,health:90,trust:35,stress:10,time:sm,family:Math.max(5,u),money:30000,spent:0,bor:0,flags:[],hist:[],ab:{},sud:0,sudT:0,sp:1,sdDays:plan(),sdDone:[],pop:0,pend:0,ps:null,learn:{},qz:{}});lsave();clearInterval(S.iv);clearTimeout(S.at);clearTimeout(S.pt);clearInterval(S.rv);root.style.setProperty('--t',1)}
-function play(){init();S.hold=0;window.achCheck&&achCheck('start');{const k=B[S.b].k;if(NPH[k])Object.keys(NPH[k]).forEach(p=>{new Image().src=A[k+'_'+p]})}app.innerHTML=nav(2)+`<main class="lf"><section class="lf-scene"><div class="scn" id="scn">${['home','park','play','clinic','bath','dine','train','iplay','entry','htrain','walk','hgroom','salon'].map(k=>`<div class="sl" data-s="${k}" style="background-image:url(${A[k]})"></div>`).join('')}<div class="dogw" id="dw"><img class="dog" src="${A[npose(SEQ[0]||{},scene(1))||B[S.b].k]}" alt="${S.b}"></div></div><div class="hud9"><div class="who"><b>${S.name}</b><small>${B[S.b].en}・${S.b}</small></div><div class="age"><b id="sn"></b><u id="su"></u></div><div class="spd" id="spd">${[[0,"⏸"],[1,"1×"],[2,"2×"],[4,"4×"]].map(([v,l])=>`<button class="${v==1?"on":""}" data-a="spd" data-v="${v}" aria-label="${v?"自動翻頁 "+v+" 倍速":"手動翻頁"}">${l}</button>`).join("")}</div></div><div class="sts" id="hud"></div><div class="tkb9"><span>DAY <b id="tkd">01</b>/ 30<em id="tkp">已完成 0%</em></span><div class="tkb" id="tk"></div></div></section><aside class="pad9"><div class="cal"><div class="pile"></div><div class="rg"><i></i><i></i><i></i><i></i></div></div></aside></main>`;
-hud(1);const l=leaf(0);l.classList.add('drop');$('.cal').append(l);nar(1);sched();window.ptStart&&ptStart();scrollTo(0,0)}
+function play(r){if(r){clearInterval(S.iv);clearTimeout(S.at);clearTimeout(S.pt);clearInterval(S.rv);S.pop=0;S.pend=0;S.ps=null;if(S.sp==null)S.sp=1;root.style.setProperty('--t',1/(S.sp||1))}else{init();window.achCheck&&achCheck('start')}S.hold=0;S.gs=null;{const k=B[S.b].k;if(NPH[k])Object.keys(NPH[k]).forEach(p=>{new Image().src=A[k+'_'+p]})}app.innerHTML=nav(2)+`<main class="lf"><section class="lf-scene"><div class="scn" id="scn">${['home','park','play','clinic','bath','dine','train','iplay','entry','htrain','walk','hgroom','salon'].map(k=>`<div class="sl" data-s="${k}" style="background-image:url(${A[k]})"></div>`).join('')}<div class="glt" aria-hidden="true"></div><div class="gpr" id="gpr" aria-hidden="true"></div><div class="gst" id="gst" aria-live="polite"></div><div class="dogw" id="dw"><img class="dog" src="${A[npose(SEQ[S.pi]||{},scene(S.day))||B[S.b].k]}" alt="${S.b}"></div></div><div class="hud9"><div class="who"><b>${S.name}</b><small>${B[S.b].en}・${S.b}</small></div><div class="age"><b id="sn"></b><u id="su"></u></div><div class="spd" id="spd">${[[0,"⏸"],[1,"1×"],[2,"2×"],[4,"4×"]].map(([v,l])=>`<button class="${v==S.sp?"on":""}" data-a="spd" data-v="${v}" aria-label="${v?"自動翻頁 "+v+" 倍速":"手動翻頁"}">${l}</button>`).join("")}</div></div><div class="sts" id="hud"></div><div class="tkb9"><span>DAY <b id="tkd">01</b>/ 30<em id="tkp">已完成 0%</em></span><div class="tkb" id="tk"></div></div></section><aside class="pad9"><div class="cal"><div class="pile"></div><div class="rg"><i></i><i></i><i></i><i></i></div></div></aside></main>`;
+hud(1);const l=leaf(S.pi);l.classList.add('drop');$('.cal').append(l);nar(S.day);sched();window.ptStart&&ptStart();window.ptDay&&ptDay(S.day);rsave(SEQ[S.pi].t=='f'?'end':'play');scrollTo(0,0)}
 /* v106 「一生」狗狗的站位：每個場景在圖上挑一塊空地（u、v＝腳底在原圖的橫、直位置比例，k＝大小倍率），
    盡量不遮到家具和道具，並配合任務（診所站在診療台上、吃飯在碗旁邊、在家睡覺就睡在狗窩）。
    依實際畫面大小換算（背景是 cover、垂直對齊 84%），再夾在畫面內：不切出左右邊、不被上方資訊列和下方數值列、日期列擋住。 */
 const DPOS={home:[.62,.93,.9],park:[.36,.93,.95],play:[.42,.76,.85],clinic:[.8,.68,.8],bath:[.66,.97,.85],dine:[.33,.84,.85],train:[.36,.97,.9],iplay:[.56,.98,.85],entry:[.66,.92,.9],htrain:[.42,.6,.8],walk:[.36,.9,.9],hgroom:[.42,.6,.8],salon:[.5,.62,.8]},
 DPOSZ={home:[.17,.84,1]},SIMG={train:[2000,1761],iplay:[2000,1761],entry:[2000,1761],htrain:[2000,1761],walk:[2000,1761],hgroom:[2000,1761],salon:[2000,1761]};
+/* v128 狗狗跟著四個階段長大：體型（幼犬小一點，長大後正常）、場景光線（早晨→白天→午後→黃昏）、高齡期毛色變淡、動作變慢；
+   客廳（home）出現那個階段會用到的生活用品（assets/props，來自「插圖小物件」）；換階段時，場景上方淡入一行階段說明（不用多按）。 */
+const GROW=[.76,.9,1,1],GSTG=[['STAGE 01','剛到家，還在認識環境','🏠'],['STAGE 02','開始建立生活習慣','⏰'],['STAGE 03','一起學習照顧與健康管理','🩺'],['STAGE 04','進入老年，照顧方式也跟著改變','🌙']],
+GPROP=[[['pad',.42,.885,.16]],[['food',.4,.875,.075]],[['treat',.38,.875,.05],['spray',.445,.875,.03]],[['cushion',.41,.895,.17],['ramp',.86,.77,.15]]];
+function grow(si,sn){const sc=$('#scn'),gp=$('#gpr');if(!sc||!gp)return;sc.dataset.g=si;
+if(gp.dataset.g!=si){gp.dataset.g=si;gp.innerHTML=GPROP[si].map(([n,u,v,w])=>`<img src="${A['gp_'+n]}" data-u="${u}" data-v="${v}" data-w="${w}" alt="">`).join('')}
+gp.classList.toggle('on',sn=='home');gpos();
+if(S.gs!==si){const first=S.gs==null;S.gs=si;const g=$('#gst');if(g){{const hb=$('.hud9'),sr=sc.getBoundingClientRect();if(hb){const r=hb.getBoundingClientRect();g.style.top=Math.round(Math.max(12,r.bottom-sr.top+10))+'px'}}g.innerHTML=`<small>${GSTG[si][2]} ${SH[si]}・${GSTG[si][0]}</small><b>${GSTG[si][1]}</b>`;g.classList.remove('on');void g.offsetWidth;g.classList.add('on');clearTimeout(grow.t);grow.t=setTimeout(()=>g.classList.remove('on'),first?3600:4200)}}}
+function gpos(){const sc=$('#scn'),gp=$('#gpr');if(!sc||!gp)return;const W=sc.clientWidth,H=sc.clientHeight;if(!W||!H)return;const [iw,ih]=SIMG.home||[2079,1831],s=Math.max(W/iw,H/ih),ox=(W-iw*s)/2,oy=(H-ih*s)*.84;
+$$('img',gp).forEach(im=>{const w=+im.dataset.w*iw*s;im.style.width=w.toFixed(1)+'px';im.style.left=(ox+(+im.dataset.u)*iw*s-w/2).toFixed(1)+'px';im.style.bottom=(H-(oy+(+im.dataset.v)*ih*s)).toFixed(1)+'px'})}
 function placeDog(sn,np){const sc=$('#scn'),dw=$('#dw'),im=dw&&$('img',dw);if(!sc||!im)return;
 const k0=B[S.b].k,z=np==(SVP[k0]&&SVP[k0].z)||/_sleep$/.test(np),[u,v,k]=(z&&DPOSZ[sn])||DPOS[sn]||DPOS.home,bust=dw.dataset.bust=='1';
-dw.style.height=(parseFloat(nph(np,46))*k*(bust?.82:1)).toFixed(1)+'%';
+dw.style.height=(parseFloat(nph(np,46))*k*(bust?.82:1)*GROW[sg(S.day)]).toFixed(1)+'%';
 const go=()=>{const W=sc.clientWidth,H=sc.clientHeight;if(!W||!H)return;const [iw,ih]=SIMG[sn]||[2079,1831],s=Math.max(W/iw,H/ih),ox=(W-iw*s)/2,oy=(H-ih*s)*.84,
 sr=sc.getBoundingClientRect(),hb=$('.hud9'),tb=$('.tkb9'),st=$('#hud');
 let top=8,bot=H-8;if(hb){const r=hb.getBoundingClientRect();top=Math.max(top,r.bottom-sr.top+6)}
@@ -405,10 +436,10 @@ if(st){const r=st.getBoundingClientRect(),sb=r.bottom-sr.top,sx=r.right-sr.left;
 dw.style.right='auto';dw.style.width=Math.ceil(iw2)+'px';dw.style.left=Math.round(x)+'px';/* 半身圖（SVB）：切口靠在下方日期列／數值列的上緣、稍微藏在列的後面，看起來像從列後面探出來，不會被列整個蓋住 */
 dw.style.bottom=Math.round(bust?H-bot-2:H-y)+'px'};
 go();if(!im.complete)im.addEventListener('load',go,{once:true});clearTimeout(placeDog.t);placeDog.t=setTimeout(go,350)}
-addEventListener('resize',()=>{if($('#dw')&&$('#scn')&&$('.lf')){const it=SEQ[S.pi]||{},sn=S.ps||scene(S.day),dw=$('#dw');placeDog(sn,dw.dataset.p||npose(it,sn))}});
+addEventListener('resize',()=>{if($('#dw')&&$('#scn')&&$('.lf')){const it=SEQ[S.pi]||{},sn=S.ps||scene(S.day),dw=$('#dw');placeDog(sn,dw.dataset.p||npose(it,sn));gpos()}});
 function hud(first){const si=sg(S.day),sn=S.ps||scene(S.day);$('#sn').textContent=AGE[Math.min(S.day,30)-1];$('#su').textContent=SH[si];
 $('#tk').innerHTML=Array.from({length:30},(_,i)=>`<i class="${i+1<S.day?'d':i+1==S.day?'c':''} ${FS.includes(i+1)?'s':''}">${i+1}</i>`).join('');$('#tkd').textContent=String(Math.min(S.day,30)).padStart(2,'0');{const tp=$('#tkp');if(tp)tp.textContent='已完成 '+Math.round((Math.min(S.day,31)-1)/30*100)+'%'}
-$$('.sl').forEach(x=>x.classList.toggle('on',x.dataset.s==sn));
+$$('.sl').forEach(x=>x.classList.toggle('on',x.dataset.s==sn));grow(si,sn);
 {const dw=$('#dw'),im=dw&&$('img',dw);if(im){let np=npose(SEQ[S.pi]||{},sn);if(S.happy<40||S.health<40)np=npLow(np);const src=A[np];if(im.getAttribute('src')!==src){im.setAttribute('src',src)}dw.style.height=nph(np,46);dw.dataset.bust=SVB.includes(np)?1:'';dw.dataset.p=np;placeDog(sn,np)}}$('#scn').classList.toggle('sd',S.pop==1);{const cur=S.pi==SEQ.length-1?3:2;$$('#app .dk.st').forEach((x,i)=>{x.classList.toggle('on',i==cur);x.classList.toggle('done',i<cur);x.classList.toggle('locked',i>cur)})}
 if(first)$('#hud').innerHTML=[['健康','#7C9A68'],['心情','#DE7228'],['信任感','#E49BB9']].map(([k,c])=>`<div><small>${k}</small><em><i style="background:${c}"></i></em><b></b></div>`).join('')+'<div><small>累計花費</small><b class="mn"></b></div>';
 const c=$$('#hud>div'),vals=[S.health,S.happy,S.trust,S.spent],old=S.dv||vals;S.dv=vals.slice();
@@ -445,7 +476,7 @@ say(o.result+(hp&&o.helper?'（'+o.helper+'）':''));hud();burstDog(S.health+S.h
 /* 選完不自動翻頁：先讓玩家看到數值和狗狗表情變化，再跳出知識說明視窗，按「我懂了」才翻到下一天 */
 clearTimeout(S.at);const dv=[S.health,S.happy,S.trust].map((v,i)=>Math.round(v-v0[i]));
 /* 學習紀錄：哪一天學了哪一題、當天有沒有選對；「已閱讀」要等看完小知識按「我懂了」才算 */
-(S.learn=S.learn||{})[e.id]={d:S.day,ok:oi==0?1:0,read:1};lsave();
+(S.learn=S.learn||{})[e.id]={d:S.day,ok:oi==0?1:0,read:1};lsave();rsave('play');
 /* v98：選完在場景右上角的空白處跳出小知識小視窗，約 2.5 秒自動消失；翻頁照原本：停一下就自動翻到下一天 */
 {const k=(D.k||{})[e.id]||{};if(k.why)kTip(oi==0,fill(k.why))}
 setTimeout(()=>{if(!lf.isConnected||lf.classList.contains('tear'))return;tear(lf)},RM?400:Math.round(1800/Math.max(1,S.sp||1)))}
@@ -553,12 +584,12 @@ function ppick(btn,late){clearInterval(S.iv);const m=btn.closest('.pop'),ops=btn
 const e=D.s.find(q=>q.id==m.dataset.id),o=e.options[+btn.dataset.i],h0=S.health+S.happy,hp=apply(e,o,late);S.pop=2;
 $$('.opt',ops).forEach(x=>x.classList.add(x==btn?'on':'off'));
 ops.insertAdjacentHTML('afterend',`<div class="rs"><small>RESULT</small>${late?'<p class="hp2 late">時間到——牠等不及了，你還沒做出決定。</p>':''}<p>${fill(o.result)}</p>${hp?`<p class="hp2">${o.helper}。</p>`:''}</div>`);
-$('.pf',m).hidden=false;$('.pb',m).classList.add('end');hud();burstDog(S.health+S.happy<h0)}
+$('.pf',m).hidden=false;$('.pb',m).classList.add('end');hud();burstDog(S.health+S.happy<h0);rsave('play')}
 function pclose(){clearInterval(S.iv);const m=$('.pop');if(m)m.remove();S.pop=0;S.ps=null;hud();sched()}
 function sched(){clearInterval(S.rv);const l=$('.leaf:not(.tear)');if(!l||l.dataset.k!='t')return;l._p=l._p||0;let last=Date.now();
 S.rv=setInterval(()=>{const n=Date.now();if(S.sp&&!S.hold)l._p+=(n-last)*S.sp;last=n;const z=$('.pz',l);if(z)z.textContent=S.sp?'':'已暫停・按 1× 繼續';if(l._p>=(+l.dataset.du||3600)){clearInterval(S.rv);tear(l)}},80)}
 /* v116 進入高齡期前：先用年齡和身體變化，讓孩子知道狗狗正在慢慢變老（開著時暫停自動翻頁） */ function tear(btn){$$('.knm').forEach(x=>x.remove());const lf=btn.closest('.leaf');if(!lf||lf.classList.contains('tear')||S.pi>=SEQ.length-1)return;clearTimeout(S.at);clearInterval(S.rv);S.pi++;if(SEQ[S.pi].t=='f')setTimeout(()=>farewell(),RM?0:120);const pd=SEQ[S.pi].d;if(pd!=S.day)S.time=cl(S.time+10);S.day=pd;const nx=leaf(S.pi),d=.95/(S.sp||1);
-lf.style.animationDuration=d+'s';lf.classList.add('tear');$('.cal').append(nx);setTimeout(()=>lf.remove(),RM?320:d*1000+40);hud();nar(S.day);sched();window.ptDay&&ptDay(S.day);window.achDay&&achDay(S.day);
+lf.style.animationDuration=d+'s';lf.classList.add('tear');$('.cal').append(nx);setTimeout(()=>lf.remove(),RM?320:d*1000+40);hud();nar(S.day);sched();window.ptDay&&ptDay(S.day);window.achDay&&achDay(S.day);rsave(SEQ[S.pi].t=='f'?'end':'play');
 if(matchMedia('(max-width:900px)').matches)scrollTo({top:0,behavior:'smooth'})}
 function go(fn,x,y){if(RM||S.tr){fn();return}S.tr=1;const c=$('.cover');if(c)c.classList.add('go');root.style.setProperty('--x',x+'px');root.style.setProperty('--y',y+'px');burst(x,y);
 const mk=k=>{const d=document.createElement('div');d.className='tov '+k;document.body.append(d);return d},o=mk('o'),b=mk('b');b.innerHTML='<i>ASSESSMENT</i><strong>01</strong>';
@@ -573,13 +604,13 @@ else if(a=='ex'){const v=b.dataset.v,i=S.ex.indexOf(v);if(i>-1)S.ex.splice(i,1);
 else if(a=='go'){if(s.k=='name'){S.name=$('#nm').value.trim()||'小白';return play()}if(s.multi)return match();S.step++;setup()}
 else if(a=='kflip')kflip(b.closest('.kc'),0)
 else if(a=='kpick')kpick(b)
-else if(a=='mdog'){S.b=b.dataset.v;$$('.mtl').forEach(x=>x.classList.toggle('on',x==b));mtop();$$('.kc').forEach(x=>{const on=x.dataset.v==S.b;x.classList.toggle('on',on);const s=$('.kst',x);if(s)s.textContent=kstT(on)});const r=$('.mdg').getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2)}
+else if(a=='mdog'){S.b=b.dataset.v;rsave('match');$$('.mtl').forEach(x=>x.classList.toggle('on',x==b));mtop();$$('.kc').forEach(x=>{const on=x.dataset.v==S.b;x.classList.toggle('on',on);const s=$('.kst',x);if(s)s.textContent=kstT(on)});const r=$('.mdg').getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2)}
 else if(a=='mgo'){window.famStep?famStep(nameModal):nameModal()}else if(a=='nmx'){const m=$('.nmd');if(m)m.remove()}else if(a=='nmchip'||a=='nmdice'){const i=$('#nm2');let v=b.dataset.v;if(a=='nmdice'){const L=NMS.filter(x=>x!=i.value.trim());v=L[Math.random()*L.length|0];b.classList.remove('spin');void b.offsetWidth;b.classList.add('spin')}i.value=v;i.dispatchEvent(new Event('input'));const t=$('.ntag');if(t){t.classList.remove('kpop');void t.offsetWidth;t.classList.add('kpop')}i.focus()}else if(a=='nmgo'){S.name=$('#nm2').value.trim()||'小白';play()}else if(a=='mback'){S.step=4;setup()}
 else if(a=='back'){if(S.step==5)match(1);else if(S.step==0)cover();else{S.step--;setup()}}
 else if(a=='home'){stopAll();cover()}else if(a=='nav'){stopAll();const i=+b.dataset.i,P=S.pf,ks=['home','athome','members','outing','budget'],u=ks.findIndex(k=>!P[k]);if(i==0){S.step=0;setup()}else if(u<0)match();else{S.step=u;setup()}}
 else if(a=='ppick')ppick(b);else if(a=='pclose')pclose();else if(a=='pick')pick(b);else if(a=='tear')tear(b);
 else if(a=='spd'){S.sp=+b.dataset.v;root.style.setProperty('--t',1/(S.sp||1));$$('#spd button').forEach(x=>x.classList.toggle('on',+x.dataset.v==S.sp));sched()}
-else if(a=='swap'){clearInterval(S.iv);clearTimeout(S.at);clearTimeout(S.pt);S.pop=0;S.pend=0;S.step=0;setup()}else if(a=='memo'){memo()}else if(a=='again'){clearInterval(S.iv);clearTimeout(S.at);clearTimeout(S.pt);S.pop=0;S.pend=0;S.pf={};S.ex=[];S.name='';cover()}});
+else if(a=='swap'){clearInterval(S.iv);clearTimeout(S.at);clearTimeout(S.pt);S.pop=0;S.pend=0;S.step=0;setup()}else if(a=='memo'){memo()}else if(a=='again'){rclear();clearInterval(S.iv);clearTimeout(S.at);clearTimeout(S.pt);S.pop=0;S.pend=0;S.pf={};S.ex=[];S.name='';cover()}});
 app.addEventListener('keydown',ev=>{if((ev.key=='Enter'||ev.key==' ')&&ev.target.matches('[role=button]')){ev.preventDefault();ev.target.click()}});
 /* ===== 回憶錄 ===== */
 const QZ=[
@@ -852,4 +883,4 @@ else if(t.dataset.ma!=null){const c=t.closest('.mc'),i=+c.dataset.i;R.md=R.md||{
 else if(t.dataset.lr=='f'){FD=pg(FDa,8,{1:4,0:4});R.fd={};R.fs=0;R.fn=0;show(1)}else if(t.dataset.lr=='m'){MY=pg(MYa,6,{1:3,0:2});R.md={};R.my=0;R.mn=0;show(4)}});
 show(0)};
 labInit();m.focus();}
-cover();
+cover();setTimeout(wbPop,RM?0:700);
