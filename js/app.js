@@ -86,16 +86,18 @@ Object.assign(SCN,D.C4S);Object.entries(D.C4P).forEach(([id,p])=>{NPQ[id]=PM[p];
    柯基：cgT 站、cgS 坐、cgA 警覺、cgB 想一想、cgW 奔跑、cgP 玩、cgD 不安、cgL 趴、cgH 開心
    貴賓：pdR 站、pdB 回頭看（身上的毛）、pdS 坐、pdZ 睡　馬爾濟斯：mtW 站、mtA 不舒服、mtZ 睡
    博美：pmH 和家人互動、pmS 坐、pmW 站、pom_stand 正面站、pmP 玩球、pmZ 睡狗床、pom_sleep 趴著、pmA 嚇到
-   米克斯：mxT 歪頭看、mxS 坐、mxH 開心、mxZ 睡 */
+   米克斯：mxT 歪頭看、mxS 坐、mxH 開心、mxZ 睡
+   v130 再對一次文件（120 天的事件名稱、敘述、背景都一致），調整 8 天的動作：黃金 D4 新環境、D14 在家找零食改站著看；哈士奇 D14 改站；
+   貴賓 D11 外出回來、D15 整理好改站；馬爾濟斯 D6 例行看耳朵改站、D23 高齡不耐久站改不舒服；米克斯 D12 觀察便便改歪頭看 */
 const C4D={
-husky:'stand stand sit walk walk sleep walk sit walk stand walk walk sit sit sleep sit walk walk sit sleep sit sit walk walk stand stand sit sleep sit sleep',
-golden:'gdR gdR gdT gdT gdR gdK gdT gdS gdT gdR gdT gdT gdT gdS gdK gdS gdR gdT gdR gdK gdS gdS gdR gdR gdR gdR gdS gdK gdS gdK',
+husky:'stand stand sit walk walk sleep walk sit walk stand walk walk sit stand sleep sit walk walk sit sleep sit sit walk walk stand stand sit sleep sit sleep',
+golden:'gdR gdR gdT gdR gdR gdK gdT gdS gdT gdR gdT gdT gdT gdR gdK gdS gdR gdT gdR gdK gdS gdS gdR gdR gdR gdR gdS gdK gdS gdK',
 shiba:'shH s2B s2A s2S shA shT s2S s2A shL shS shT shR shS shP shE s2A shL s2B shA shS shS shT s2S shL shH shT shP s2A shE s2Z',
 corgi:'cgL cgA cgT cgS cgA cgS cgB cgT cgW cgD cgS cgP cgD cgL cgH cgT cgW cgT cgA cgD cgD cgS cgS cgT cgL cgS cgL cgT cgH cgL',
-poodle:'pdR pdB pdS pdR pdS pdS pdS pdS pdB pdS pdS pdS pdS pdS pdS pdS pdB pdR pdR pdS pdB pdS pdS pdB pdB pdZ pdS pdB pdS pdZ',
-maltese:'mtW mtW mtW mtW mtA mtA mtW mtW mtA mtW mtW mtW mtW mtA mtW mtW mtA mtW mtW mtW mtA mtW mtW mtA mtA mtZ mtW mtA mtW mtZ',
+poodle:'pdR pdB pdS pdR pdS pdS pdS pdS pdB pdS pdR pdS pdS pdS pdR pdS pdB pdR pdR pdS pdB pdS pdS pdB pdB pdZ pdS pdB pdS pdZ',
+maltese:'mtW mtW mtW mtW mtA mtW mtW mtW mtA mtW mtW mtW mtW mtA mtW mtW mtA mtW mtW mtW mtA mtW mtA mtA mtA mtZ mtW mtA mtW mtZ',
 pom:'pmH pmS pmW pmW pmZ pmP pmH pmS pmS pmW pom_stand pmW pom_sleep pmZ pmS pmS pmP pmH pom_sleep pmS pmA pmS pmW pmW pom_stand pmZ pmS pmZ pmS pmH',
-mutt:'mxT mxS mxT mxT mxZ mxH mxS mxS mxS mxT mxT mxH mxZ mxZ mxS mxS mxH mxT mxZ mxS mxT mxS mxT mxT mxT mxZ mxS mxZ mxS mxZ'};
+mutt:'mxT mxS mxT mxT mxZ mxH mxS mxS mxS mxT mxT mxT mxZ mxZ mxS mxS mxH mxT mxZ mxS mxT mxS mxT mxT mxT mxZ mxS mxZ mxS mxZ'};
 Object.entries(C4D).forEach(([k,s])=>{const b=Object.keys(B).find(n=>B[n].k==k),c=b&&D.C4[C4K(b)];if(!c)return;s.split(' ').forEach((p,i)=>{const id=c.ids[i];if(!id)return;if(SVP[k])SVP[k].q[id]=p;else NPX[k].q[id]=p})})}
 let SEQ=[];
 function shuf(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a}
