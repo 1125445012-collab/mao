@@ -1390,3 +1390,6 @@ details.lr5c>*:not(summary){margin-top:10px}
 .wbk-b .tr2{width:100%;min-height:50px;justify-content:center}
 @keyframes wbkIn{from{opacity:0}to{opacity:1}}@keyframes wbkOut{to{opacity:0}}
 @media(prefers-reduced-motion:reduce){.wbk,.wbk.out{animation:none}}
+/* v131 必修課的「未來飼養計畫／我的飼主準備程度」區塊和重新開始按鈕同名（.rpl），拿掉按鈕的游標與滑過放大，視窗固定不動 */
+.m3 .rpl,.m3 .rpl:hover{transform:none;transition:none;cursor:default}
+.m3 .rpl:hover svg{transform:none}
