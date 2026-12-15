@@ -34,7 +34,7 @@
   /* 照顧情境：飲食、清潔、活動、陪伴、居家安全（照顧能力 A–E） */
   const careKinds = () => [...new Set(H().filter(h => ideal(h) && 'ABCDE'.includes(h.o.ability || '-')).map(h => h.o.ability))];
   const careTotal = () => H().filter(h => ideal(h) && 'ABCDE'.includes(h.o.ability || '-')).length;
-  /* 必修課：六堂都完成（動手練習、測驗做滿 5 題、家庭分工完成 3 個親子任務） */
+  /* 必修課：六堂都完成（動手練習、測驗做滿 5 題、家庭分工排好 4 項以上） */
   const lessonDone = c => { try { if (qstat(c).g) return true } catch (e) { return false } const q = (S.qz || {})[c] || {}; return (q.n || 0) >= 5 };
   const lessonsDone = () => [0, 1, 2, 3, 4, 5].filter(lessonDone).length;
   const ASSESS = ['home', 'athome', 'members', 'outing', 'budget'];
@@ -70,7 +70,7 @@
   const AC = [
     { id: 'start', tier: 1, cat: '入門成就', n: '新手小飼主', k: '完成', how: '在首頁完成「小飼主登記」，再回答完五題基本評估（住家、在家時間、家人、外出、預算）。',
       test: () => !!S.reg && ASSESS.every(k => S.pf && S.pf[k]), why: () => '你完成了小飼主登記，也誠實回答了基本評估，認識了自己的生活。' },
-    { id: 'know', tier: 1, cat: '知識成就', n: '狗狗知識小博士', k: '完成', how: '把「成為飼主的必修課」6 堂都上完：牠幾歲、一生花費要動手練習；能不能吃、身體語言、迷思翻翻卡各做 5 題；家庭分工完成 3 個親子任務。',
+    { id: 'know', tier: 1, cat: '知識成就', n: '狗狗知識小博士', k: '完成', how: '把「成為飼主的必修課」6 堂都上完：牠幾歲、一生花費要動手練習；能不能吃、身體語言、迷思翻翻卡各做 5 題；配對後的家庭分工排好 4 項以上。',
       prog: () => `${lessonsDone()} / 6 堂`,
       test: () => lessonsDone() >= 6, why: () => '你把 6 堂必修課都上完了，學會了照顧狗狗需要知道的事。' },
     { id: 'care', tier: 1, cat: '照顧成就', n: '貼心照護小達人', k: '累積', how: '在 30 天裡，在至少 3 種不同的照顧情境（像吃飯喝水、清潔、散步活動、陪伴、居家安全）做出適當的選擇，總共 5 次以上。',

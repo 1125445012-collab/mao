@@ -4,10 +4,12 @@
       ・真實遊玩（30 天日曆）：走到那一天才開放，第一次到達時自動跳出；左側「親子任務」按鈕可隨時回來完成
       ・快速瀏覽（必修課「家庭分工」分頁）：四個任務全部可以查看、勾選
    3. 模擬評估表的「家人的支持」區塊：依調查回答與任務完成紀錄產生，不影響分數，也不判定適不適合養狗
-   紀錄存在這台裝置的瀏覽器（localStorage 'mpsFam'），重新整理或重新進入網站都會保留。                    */
+   紀錄存在這台裝置的瀏覽器（localStorage 'mpsFam'），重新整理或重新進入網站都會保留。
+   v131 拿掉第 2 項「親子任務」：「一生」不再有左側按鈕，必修課也不再列出任務（程式留著但不顯示）。
+   必修課學習地圖的「06 家庭分工」改看配對後「家庭分工」排好幾項工作（存在 F.fa）。                    */
 (() => {
   const KEY = 'mpsFam';
-  const load = () => { let v = {}; try { v = JSON.parse(localStorage.getItem(KEY) || '{}') || {} } catch (e) {} return { q1: v.q1 || '', q2: Array.isArray(v.q2) ? v.q2 : [], sAt: v.sAt || 0, t: v.t && typeof v.t == 'object' ? v.t : {}, tq: v.tq && typeof v.tq == 'object' ? v.tq : {}, ts: v.ts && typeof v.ts == 'object' ? v.ts : {}, tn: v.tn && typeof v.tn == 'object' ? v.tn : {} } };
+  const load = () => { let v = {}; try { v = JSON.parse(localStorage.getItem(KEY) || '{}') || {} } catch (e) {} return { q1: v.q1 || '', q2: Array.isArray(v.q2) ? v.q2 : [], sAt: v.sAt || 0, t: v.t && typeof v.t == 'object' ? v.t : {}, tq: v.tq && typeof v.tq == 'object' ? v.tq : {}, ts: v.ts && typeof v.ts == 'object' ? v.ts : {}, tn: v.tn && typeof v.tn == 'object' ? v.tn : {}, fa: +v.fa || 0 } };
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(F)) } catch (e) {} };
   let F = load();
   const run = { ps: 0 };
@@ -172,6 +174,7 @@ ${pn ? `<p class="ptn">${pn}</p>` : ''}
   /* 左側的「親子任務」按鈕（只在 30 天日曆裡） */
   const pillHTML = () => { const pend = PT.some(t => open(t) && !done(t.id)); return `${IC.talk}<span>親子任務</span><b>${nDone()}/${PT.length}</b>${pend ? '<i class="ptd" aria-label="有任務還沒完成"></i>' : ''}` };
   window.ptStart = () => {
+    return; /* v131 「一生」不再顯示「親子任務」按鈕 */
     const h = document.querySelector('#hud'); if (!h || document.querySelector('#ptp')) return;
     const b = document.createElement('button'); b.id = 'ptp'; b.type = 'button'; b.dataset.pt = 'list'; b.innerHTML = pillHTML();
     h.append(b);
@@ -183,7 +186,8 @@ ${pn ? `<p class="ptn">${pn}</p>` : ''}
   };
 
   /* 必修課「家庭分工」分頁裡的親子任務清單（快速瀏覽：四個都能看） */
-  window.ptLab = () => `<div class="ptlab"><div class="ftop"><h3>${IC.talk}和家人一起聊的任務</h3><span class="sc3">已經聊過 ${nDone()} / ${PT.length}</span></div><p class="lx">排好分工之後，和家長真的坐下來聊一聊。點任務看討論問題，聊完記下結果。</p>${listHTML()}</div>`;
+  window.ptLab = () => ''; /* v131 必修課不再列出親子任務 */
+  const ptLabOld = () => `<div class="ptlab"><div class="ftop"><h3>${IC.talk}和家人一起聊的任務</h3><span class="sc3">已經聊過 ${nDone()} / ${PT.length}</span></div><p class="lx">排好分工之後，和家長真的坐下來聊一聊。點任務看討論問題，聊完記下結果。</p>${listHTML()}</div>`;
 
   const refresh = () => {
     const p = document.querySelector('#ptp'); if (p) p.innerHTML = pillHTML();
@@ -292,7 +296,7 @@ ${pn ? `<p class="ptn">${pn}</p>` : ''}
     draw();
     m.addEventListener('click', e => {
       const fd = e.target.closest('[data-fd]');
-      if (fd) { if (fd.dataset.fd == 'go') { window.achLab && achLab('fam', famDone()); m.remove(); next && next() } else m.remove(); return }
+      if (fd) { if (fd.dataset.fd == 'go') { window.achLab && achLab('fam', famDone()); F.fa = famDone(); save(); m.remove(); next && next() } else m.remove(); return }
       const sl = e.target.closest('.fsl'); if (sl && FD.sel && !e.target.closest('button')) { famPut(sl.dataset.t, FD.sel); FD.sel = null; draw(); return }
       const fb = e.target.closest('[data-fa]'); if (!fb) return; const o = fb.dataset.fa;
       if (o == 'add') { const v = (m.querySelector('#fadd').value || '').trim().slice(0, 4); if (v && FD.mem.length < 6) FD.mem.push({ id: 'm' + FD.nx++, n: v }) }

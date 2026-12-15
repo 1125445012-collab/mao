@@ -1,6 +1,6 @@
 /* ===== 遊玩說明：右上角按鈕＋圖文說明視窗（翻頁式，一頁一件事） =====
    寫給 9–12 歲也看得懂：每頁只講一件事、句子短、少用專有名詞。
-   內容跟著目前的操作流程：評估 → 配對 → 30 天一生（選擇 → 小知識視窗 → 翻頁）→ 親子任務 → 離別 → 回憶錄、評估表、必修課。
+   內容跟著目前的操作流程：評估 → 配對 → 30 天一生（選擇 → 小知識視窗 → 翻頁）→ 離別 → 回憶錄、評估表、必修課。
    按鈕放在成就按鈕左邊（#sndw .sndr 裡），掃描模式（手機看小卡）時會跟著聲音按鈕一起隱藏。
    v129 不再自動跳出（開始體驗後不會馬上出現），只有點右上角「說明」按鈕才打開；右上叉叉、Esc、點視窗外都能關。 */
 (() => {
@@ -9,10 +9,8 @@
     q: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9.4 9.3a2.7 2.7 0 1 1 3.8 2.5c-.8.4-1.2.9-1.2 1.8v.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="17" r="1.25" fill="currentColor"/></svg>'
   };
   /* 流程六站，跟上方導覽列一致；每站配一張小插圖 */
-  const FLOW = [['01', '評估', '領小飼主證，回答 5 個問題', 'cgB'], ['02', '配對', '認識最合拍的狗狗，幫牠取名', 'ic_shiba'], ['03', '一生', '陪牠過 30 天', 'cvCal'], ['04', '回憶錄', '看看你們的回憶', 'golden_play'], ['05', '我的照顧準備報告', '看看你照顧得怎麼樣', 'cvDog'], ['06', '必修課', '學會養狗要知道的事', 'cvBag']];
-  const STAT = [['#7C9A68', '健康', '身體好不好。吃飯、運動、看醫生都會影響。', 'cvBowl'], ['#DE7228', '心情', '開不開心。常陪牠玩，牠就會很開心。', 'golden_play'], ['#E49BB9', '信任感', '狗狗有多信任你。用心照顧，信任感會越來越高。', 'cgH']];
-  /* 第 7、14、21、28 天的親子任務（同 js/family.js） */
-  const FAM = [['07', '家庭照顧分工', 'cvHouse'], ['14', '養狗需要多少錢？', 'cvBag'], ['21', '如果狗狗生病了', 'cgA'], ['28', '未來生活的改變', 'cvCal']];
+  const FLOW = [['01', '評估', '領小飼主證，回答 5 個問題', 'cgB'], ['02', '配對', '認識最合拍的狗狗，幫牠取名', 'ic_shiba'], ['03', '一生', '陪牠過 30 天', 'cvCal'], ['04', '回憶錄', '看看你們的回憶', 'gdT'], ['05', '我的照顧準備報告', '看看你照顧得怎麼樣', 'cvDog'], ['06', '必修課', '學會養狗要知道的事', 'cvBag']];
+  const STAT = [['#7C9A68', '健康', '身體好不好。吃飯、運動、看醫生都會影響。', 'cvBowl'], ['#DE7228', '心情', '開不開心。常陪牠玩，牠就會很開心。', 'gdT'], ['#E49BB9', '信任感', '狗狗有多信任你。用心照顧，信任感會越來越高。', 'cgH']];
   /* v105 四種狗狗類型（同 js/data.js 的 D.C4）：每種類型的 30 天任務和場景都不一樣 */
   const TYPE = [['活動與運動需求型', '散步、聞一聞、動腦遊戲', ['ic_husky', 'ic_golden'], '哈士奇・黃金獵犬'], ['行為訓練與生活規律型', '練習規矩、規律的生活', ['ic_shiba', 'ic_corgi'], '柴犬・柯基犬'], ['毛髮與日常清潔型', '梳毛、洗澡、照顧皮膚', ['ic_poodle', 'ic_maltese'], '貴賓犬・馬爾濟斯'], ['個別觀察與日常照護型', '吃飯、健康、每天記錄', ['ic_pom', 'ic_mutt'], '博美犬・米克斯']];
   /* 一張插圖＋文字的卡片；rev 讓插圖換到右邊，版面有變化 */
@@ -53,16 +51,13 @@ ${card('05', '選完看看狗狗的變化',
 <p class="gd-note">數字掉到 40 以下，狗狗會沒精神喔。左邊的<b>「累計花費」</b>會記下你一共花了多少錢。</p></section>
 
 ${card('07', '選擇會影響後面嗎？',
-    `<div class="gd-vs"><figure><img src="${img('golden_play')}" alt=""><figcaption class="up">用心照顧<em>數字一起變高 ↑</em></figcaption></figure><figure><img src="${img('golden_sad')}" alt=""><figcaption class="dn">一直「晚點再說」<em>牠會越來越不開心 ↓</em></figcaption></figure></div>`,
+    `<div class="gd-vs"><figure><img src="${img('cgP')}" alt=""><figcaption class="up">用心照顧<em>數字一起變高 ↑</em></figcaption></figure><figure><img src="${img('cgD')}" alt=""><figcaption class="dn">一直「晚點再說」<em>牠會越來越不開心 ↓</em></figcaption></figure></div>`,
     `<p><b>會！</b>每次的選擇都會一直累積到最後。</p>
 <p>選項下面會寫要<b>「花時間」</b>、<b>「花照顧狗狗的錢」</b>，還是<b>「晚點再說」</b>。想一想，哪個對狗狗最好？</p>`, 1)}
 
-<section class="gd-c gd-pg gd-fm"><div class="gd-tx"><span class="gd-n">08</span><h3>和家人一起完成任務</h3><p>每到這幾天，點左邊的<b>「親子任務」</b>按鈕，和家人聊一聊：</p></div>
-<ol class="gd-fam">${FAM.map(([d, t, k]) => `<li><i><img src="${img(k)}" alt=""></i><b>DAY ${d}</b><span>${t}</span></li>`).join('')}</ol>
-<p class="gd-note">① 拿問題問家人　② 點選「聊得怎麼樣」　③ 記下結果（可以不寫）。還沒聊的可以先保留，之後再回來。</p></section>
 
-${card('09', '最後會得到什麼？',
-    `<div class="gd-out"><div class="o1"><span><img src="${img('golden_sleep')}" alt=""></span><b>回憶錄</b></div><div class="o2"><i>78<small>%</small></i><b>我的照顧準備報告</b><s></s><s></s></div><div class="o3"><i></i><b>成果小卡</b></div></div>`,
+${card('08', '最後會得到什麼？',
+    `<div class="gd-out"><div class="o1"><span><img src="${img('gdK')}" alt=""></span><b>回憶錄</b></div><div class="o2"><i>78<small>%</small></i><b>我的照顧準備報告</b><s></s><s></s></div><div class="o3"><i></i><b>成果小卡</b></div></div>`,
     `<p>第 30 天，你可以<b>謝謝狗狗陪你走過這段時光</b>，選一句感謝、祝福或回憶的話送給牠。之後可以看到：</p>
 <ul class="gd-dots"><li><b>回憶錄</b>：你們一起經歷的事</li><li><b>我的照顧準備報告</b>：點開「五個學習面向」，看學會了什麼</li><li><b>成果小卡</b>：用手機掃 QR 碼帶回家</li><li><b>必修課</b>：學會養狗要知道的事，最後還有和家長一起完成的準備清單</li></ul>
 <p class="gd-note">照顧準備報告不是考試，是幫你知道還可以學什麼。右上角的<b>「成就收藏」</b>可以看看你解鎖了哪些成就。</p>`)}
