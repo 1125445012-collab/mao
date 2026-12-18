@@ -1393,3 +1393,5 @@ details.lr5c>*:not(summary){margin-top:10px}
 /* v131 必修課的「未來飼養計畫／我的飼主準備程度」區塊和重新開始按鈕同名（.rpl），拿掉按鈕的游標與滑過放大，視窗固定不動 */
 .m3 .rpl,.m3 .rpl:hover{transform:none;transition:none;cursor:default}
 .m3 .rpl:hover svg{transform:none}
+/* v133 首頁哈士奇面向右、抬頭看日曆和時鐘（與〈動態海報-2〉相同） */
+.cvo[data-k=dog] img{scale:-1 1}
