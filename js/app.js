@@ -154,16 +154,15 @@ P.push({x,y,vx:(Math.random()-.5)*.3,vy:-.3-Math.random()*.6,l:1,d:.006,r:.8+Mat
 const app=$('#app'),dogH=()=>`<div class="blob"></div><div class="glt" aria-hidden="true"></div><div class="gst" id="gst" aria-live="polite"></div><div class="dogw" id="dw"><img class="dog" src="${A[B[S.b].k]}" alt="${S.b}"></div>`;
 const trt=()=>{const b=B[S.b];return [['活動量',b.e],['自己在家',b.a],['掉毛',b.s],['美容',b.g]].map(([k,v])=>`<div>${k}<i>${dots(v)}</i></div>`).join('')+`<p>${S.b}・${b.tag}</p>`};
 const COVBG=`<svg class="bgs" viewBox="0 0 2068 1002" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="gs" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FDE2B5"/><stop offset="1" stop-color="#F8C58A"/></linearGradient><linearGradient id="gb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F07F1F"/><stop offset=".6" stop-color="#F39A62"/><stop offset="1" stop-color="#F2A08F"/></linearGradient></defs><rect width="2068" height="1002" fill="url(#gs)"/><polygon points="0,0 700,0 380,520 0,380" fill="#FCD9A2" opacity=".6"/><polygon points="700,0 1500,0 1100,420 760,520" fill="#F9C98C" opacity=".5"/><polygon points="1500,0 2068,0 2068,520 1300,640" fill="#F7BA7C" opacity=".45"/><polygon points="360,360 650,210 1010,185 1290,330 1230,540 930,650 570,620 330,500" fill="url(#gb)"/><polygon points="650,210 1010,185 900,380" fill="#F6A25A" opacity=".5"/><polygon points="360,360 650,210 700,420 330,500" fill="#F07F22" opacity=".4"/><polygon points="1010,185 1290,330 1100,430" fill="#F4A98A" opacity=".5"/><polygon points="1100,720 1380,560 1650,660 1900,520 2068,600 2068,860 1100,860" fill="#B2A858"/><polygon points="1500,760 1800,640 2068,720 2068,900 1500,900" fill="#9CA155"/><polygon points="640,820 900,690 1180,780 1420,700 1500,860 640,900" fill="#A6AC5C"/><polygon points="0,880 2068,740 2068,1002 0,1002" fill="#F7D09B"/><polygon points="400,940 2068,820 2068,1002 300,1002" fill="#F3C48A" opacity=".7"/><polygon points="0,560 140,440 330,600 560,760 0,1002" fill="#A5A956"/><polygon points="0,800 300,660 640,860 460,1002 0,1002" fill="#8D9944"/><polygon points="0,560 140,440 200,640 0,760" fill="#7F8E3C"/><polygon points="20,560 40,560 36,720 24,720" fill="#8B6B3E"/><polygon points="0,470 60,430 100,500 50,560 0,540" fill="#6F8A3A"/></svg>`,CLD=`<svg viewBox="0 0 200 80" aria-hidden="true"><polygon points="10,70 40,34 82,22 112,38 152,28 190,70" fill="#FFF4E2"/><polygon points="40,34 82,22 76,70 10,70" fill="#F8E7CC"/><polygon points="112,38 152,28 190,70 120,70" fill="#EFD9B8"/></svg>`;
-/* 封面物件 [代號, 素材, x, y, 寬, 高, 動態類型]（座標以 2576×1248 的封面為準，位置對照封面設計圖）
-   五個小物件沿著一條「由遠到近」的路線平均排開：水碗（左上最遠）→ 飼料袋 → 睡墊 → 項圈（最下面）→ 房子（前景），避開標題、開始按鈕、哈士奇和日曆。
-   近大遠小：越上面＝越遠＝越小（水碗、掛在遠處的日曆），越下面＝越近＝越大（項圈、房子、最前面的哈士奇）；只改大小，中心點不變（房子、哈士奇底部貼地，日曆上緣不變） */
-const CVO=[['bowl','cvBowl',166,139,334,139,'fl'],['bag','cvBag',92,483,262,283,'fl'],['bed','cvBed',318,776,320,192,'fl'],['collar','cvCollar',255,1051,204,152,'fl'],['house','cvHouse',610,895,381,274,'hse'],['ttK','cvTK',499,394,1153,321,'ttl'],['ttG','cvTG',499,394,1153,321,'ttl'],['pgC','cvC',1762,219,176,178,'fl'],['pgB','cvB',1921,108,169,86,'fl'],['pgA','cvA',1553,-44,322,172,'fl'],['dog','cvDog',1706,133,832,1115,'dgo'],['cal','cvCal',2103,-48,524,513,'calo']];
-/* 每個物件的「距離」：0＝很遠、1＝最近（目前只記錄在 --dp，動態幅度維持原本的樣子） */
-const CVD={bowl:.3,bag:.55,bed:.75,collar:1,house:.9,ttK:.18,ttG:.22,pgA:.45,pgB:.5,pgC:.4,dog:.85,cal:.3};
+/* 封面物件 [代號, 素材, x, y, 寬, 高, 動態類型]（座標以 2576×1248 的封面為準）
+   v133 依〈動態海報-2〉排版：左邊一列項圈→飼料袋→水碗；右上時鐘、下面日曆（紙頁飛在哈士奇頭上）；右下房子＋睡墊；哈士奇在中間偏右抬頭看日曆和時鐘；標題維持在中間 */
+const CVO=[['collar','cvCollar',120,230,300,224,'fl'],['bag','cvBag',125,510,290,313,'fl'],['bowl','cvBowl',100,920,340,142,'fl'],['house','cvHouse',2200,740,340,245,'hse'],['bed','cvBed',2225,985,300,180,'fl'],['ttK','cvTK',499,394,1153,321,'ttl'],['ttG','cvTG',499,394,1153,321,'ttl'],['pgA','cvA',1880,150,260,139,'fl'],['pgB','cvB',2120,110,150,76,'fl'],['pgC','cvC',2140,290,130,131,'fl'],['clock','cvClock',2370,150,150,170,'fl'],['cal','cvCal',2300,345,250,245,'calo'],['dog','cvDog',1700,470,580,778,'dgo']];
+/* 每個物件的「距離」：0＝很遠、1＝最近（目前只記錄在 --dp） */
+const CVD={bowl:.6,bag:.55,bed:.8,collar:.5,house:.75,ttK:.18,ttG:.22,pgA:.45,pgB:.5,pgC:.4,dog:.9,cal:.35,clock:.3};
 let CVA=[],CVT=[];
 function cvStop(){CVA.forEach(a=>{try{a.cancel()}catch(e){}});CVA=[];CVT.forEach(clearTimeout);CVT=[]}
 /* 封面物件的對齊點 [左右,上下]：背景鋪滿視窗時，狗和房子貼地、日曆貼上緣，其他以中心對齊 */
-const CVX=k=>k=='dog'||k=='house'?[.5,1]:k=='cal'?[.5,0]:k=='pgC'?[.1,0]:[.5,.5];
+const CVX=k=>k=='dog'||k=='house'||k=='bed'?[.5,1]:k=='cal'||k=='clock'?[.5,0]:[.5,.5];
 function cover(){S.step=0;S.reg=0;S.owner=null;const rg=$('.rgm');if(rg)rg.remove();S.kseen={};S.b='柴犬';cvStop();window.bgmRestart&&bgmRestart();
 const cvh=CVO.map(([k,a,x,y,w,h,c],i)=>`<div class="cvo ${c} ${k=='dog'?'':''}" data-k="${k}" style="left:calc(${x+w*CVX(k)[0]}/2576*100cqw - ${w*CVX(k)[0]}*var(--s));top:calc(${y+h*CVX(k)[1]}/1248*100cqh - ${h*CVX(k)[1]}*var(--s));width:calc(${w}*var(--s));--s:var(${c=='ttl'?'--k':'--u'});--t:${(4.4+i*.37%2.6).toFixed(2)}s;--l:${(-i*.7).toFixed(1)}s;--dy:${i%2?-2.4:-3.2}%;--r0:${i%2?-1.2:1}deg;--r1:${i%2?1:-1.2}deg;--dp:${CVD[k]||.5}"><div class="cvi"><img src="${A[a]}" alt="" draggable="false"></div></div>`).join('');
 app.innerHTML=`<section class="cvf" id="cv">${nav(-1)}<div class="hs" id="hs"><div class="cam" id="cam"><img class="hbg" src="${A.cvBg}" alt="毛²評估所">${cvh}</div></div><div class="cmf"><h1 class="cmh2">領養前，<br>先過 <em>30</em> 天。</h1><p class="cms2"><b>30 DAYS</b>先認識自己，再找到最合拍的狗狗，<br>陪牠過 30 天。你準備好當小飼主了嗎？</p><div class="cmb"><button class="go" data-a="start">開始體驗</button></div></div><p class="chint"><i></i>這 30 天，會帶你走過狗狗從小狗到老狗的一生。<br>每一天都是一件重要的照顧小事，等你來幫牠決定！</p><div class="rwf">${Object.values(B).map(b=>`<img src="${A[b.k]}" alt="">`).join('')}</div></section>`;scrollTo(0,0);cvPlay()}
@@ -173,34 +172,33 @@ if(RM||matchMedia('(prefers-reduced-motion:reduce)').matches){fin();return}
 const kx=hs.clientWidth/2576,ky=hs.clientHeight/1248,k=Math.min((kx+ky)/2,1.1*Math.min(kx,ky)),q=n=>hs.querySelector('[data-k="'+n+'"]'),I=n=>q(n).firstElementChild;
 const an=(el,kf,o)=>{const a=el.animate(kf,Object.assign({fill:'both',easing:'linear'},o));CVA.push(a);return a};
 const OUT=t=>1-Math.pow(1-t,3),px=v=>(v*k).toFixed(1)+'px';
-// camera: start zoomed on the house, then pull back
-const S0=2.4,cx=.32,cy=.78;
-an(cam,[{transform:`translate(${(.5-S0*cx)*100}%,${(.5-S0*cy)*100}%) scale(${S0})`},{transform:'translate(0,0) scale(1)'}],{delay:1500,duration:2900,easing:'cubic-bezier(.5,0,.15,1)'});
-// house pops in, then squashes before each spit
-an(q('house'),[{transform:'scale(.4)',opacity:0},{transform:'scale(1.1,.94)',opacity:1,offset:.55},{transform:'scale(.97,1.04)',offset:.78},{transform:'scale(1)',opacity:1}],{duration:800,easing:'ease-out'});
-[800,1400,2000,2600].forEach(t=>an(q('house'),[{transform:'scale(1)'},{transform:'scale(1.07,.9)',offset:.4},{transform:'scale(.95,1.08)',offset:.72},{transform:'scale(1)'}],{delay:t,duration:520,easing:'ease-in-out'}));
-// spit out items from the door (hero px 867,1075)
-const HS=CVO.find(c=>c[0]=='house'),DX=HS[2]+HS[4]*.675,DY=HS[3]+HS[5]*.653,fly=(n,t0,dur,arc,rot)=>{const [x,y,w,h]=CVO.find(c=>c[0]==n).slice(2,6),fx=(DX-(x+w/2))*kx/k,fy=(DY-(y+h/2))*ky/k,kf=[];
-for(let i=0;i<=18;i++){const t=i/18,e=OUT(t),sc=Math.min(1,.12+.88*Math.min(1,e*1.35));
-kf.push({offset:t,opacity:t<.04?0:1,transform:`translate(${px(fx*(1-e))},${px(fy*(1-e)-arc*4*e*(1-e))}) rotate(${(rot*(1-e)).toFixed(1)}deg) scale(${sc.toFixed(3)})`})}
-an(q(n),kf,{delay:t0,duration:dur,easing:'cubic-bezier(.3,.1,.5,1)'});
-an(q(n),[{transform:'scale(1,1)'},{transform:'scale(1.1,.88)',offset:.35},{transform:'scale(.97,1.05)',offset:.7},{transform:'scale(1,1)'}],{delay:t0+dur,duration:420,easing:'ease-out'})};
-fly('collar',900,1000,260,-300);fly('bed',1500,1150,320,260);fly('bag',2100,1250,380,-240);fly('bowl',2700,1400,420,220);
-// title: black strokes drop in, grey strokes rise in
-an(q('ttK'),[{opacity:0,transform:`translateY(${px(-150)}) scale(1.04)`},{opacity:1,transform:`translateY(${px(12)})`,offset:.7},{opacity:1,transform:'translateY(0)'}],{delay:3700,duration:900,easing:'cubic-bezier(.2,.8,.3,1)'});
-an(q('ttG'),[{opacity:0,transform:`translateY(${px(150)}) scale(.96)`},{opacity:1,transform:`translateY(${px(-12)})`,offset:.7},{opacity:1,transform:'translateY(0)'}],{delay:3900,duration:900,easing:'cubic-bezier(.2,.8,.3,1)'});
-// calendar drops from above and swings to rest
-an(q('cal'),[{transform:`translateY(${px(-760)}) rotate(-14deg)`},{transform:`translateY(${px(24)}) rotate(5deg)`,offset:.55,easing:'ease-in'},{transform:'translateY(-1.5%) rotate(-2.8deg)',offset:.72},{transform:'translateY(.6%) rotate(1.2deg)',offset:.86},{transform:'translateY(0) rotate(0)'}],{delay:3300,duration:1300,easing:'cubic-bezier(.4,0,.8,.6)'});
-// loose sheets flip out of the calendar (page-turn)
-const flip=(n,t0,rx,ry)=>{const [x,y,w,h]=CVO.find(c=>c[0]==n).slice(2,6),fx=(2330-(x+w/2))*kx/k,fy=(220-(y+h/2))*ky/k;
-an(q(n),[{opacity:0,transform:`translate(${px(fx)},${px(fy)}) perspective(800px) rotateX(0) rotateY(0) rotate(0) scale(.25)`},{opacity:1,offset:.12},{opacity:1,transform:`translate(${px(fx*.35)},${px(fy*.35-70)}) perspective(800px) rotateX(${rx*.5}deg) rotateY(${ry*.5}deg) rotate(-90deg) scale(.7)`,offset:.5},{opacity:1,transform:'translate(0,0) perspective(800px) rotateX(0) rotateY(0) rotate(0) scale(1)'}],{delay:t0,duration:1200,easing:'cubic-bezier(.25,.6,.3,1)'})};
-flip('pgB',4500,-540,180);flip('pgA',4650,540,-200);flip('pgC',4800,-360,360);
-// dog runs in from beyond the right edge
-const dg=[],N=44;for(let i=0;i<=N;i++){const t=i/N;dg.push({offset:t,transform:`translateY(${px(-30*Math.abs(Math.sin(Math.PI*6*t))*(1-t*.55))}) rotate(${(-4*(1-t)).toFixed(2)}deg)`})}
-an(q('dog'),[{transform:`translateX(${px(2576-1706+60)})`},{transform:'translateX(0)'}],{delay:5000,duration:1500,easing:'cubic-bezier(.12,.6,.28,1)'});
-an(I('dog'),dg,{delay:5000,duration:1500});
-an(q('dog'),[{transform:'scale(1,1)'},{transform:'scale(1.03,.96)',offset:.4},{transform:'scale(.995,1.015)',offset:.75},{transform:'scale(1,1)'}],{delay:6500,duration:450,easing:'ease-out'});
-CVT.push(setTimeout(()=>cv.classList.add('cta'),6300),setTimeout(fin,7100));
+// v133〈動態海報-2〉: camera starts close on the house + bed, then pulls back
+const S0=2.3,cx=.78,cy=.74;
+an(cam,[{transform:`translate(${(.5-S0*cx)*100}%,${(.5-S0*cy)*100}%) scale(${S0})`},{transform:'translate(0,0) scale(1)'}],{delay:1100,duration:3100,easing:'cubic-bezier(.5,0,.15,1)'});
+// house and bed are already there; they settle in
+an(q('house'),[{transform:'scale(.9)',opacity:0},{transform:'scale(1.04,.97)',opacity:1,offset:.6},{transform:'scale(1)',opacity:1}],{duration:650,easing:'ease-out'});
+an(q('bed'),[{transform:'scale(.9)',opacity:0},{transform:'scale(1.04,.97)',opacity:1,offset:.6},{transform:'scale(1)',opacity:1}],{delay:150,duration:650,easing:'ease-out'});
+// items slide in from outside the frame, turning as they come, then land with a small squash
+const pos=n=>CVO.find(c=>c[0]==n).slice(2,6),land=(n,t)=>an(q(n),[{transform:'scale(1,1)'},{transform:'scale(1.08,.9)',offset:.35},{transform:'scale(.97,1.04)',offset:.7},{transform:'scale(1,1)'}],{delay:t,duration:380,easing:'ease-out',fill:'none'}),
+slide=(n,t0,dur,side,dy,rot)=>{const [x,y,w,h]=pos(n),fx=(side<0?-(x+w+120):2576-x+120)*kx/k,fy=dy*ky/k,kf=[];
+for(let i=0;i<=16;i++){const t=i/16,e=OUT(t);kf.push({offset:t,opacity:1,transform:`translate(${px(fx*(1-e))},${px(fy*(1-e))}) rotate(${(rot*(1-e)).toFixed(1)}deg)`})}
+an(q(n),kf,{delay:t0,duration:dur});land(n,t0+dur)};
+slide('bag',1400,900,-1,260,-35);slide('collar',1850,900,-1,-160,-220);slide('bowl',2300,900,-1,200,30);slide('cal',2700,950,1,-260,28);
+// clock swings in from the top-right corner
+an(q('clock'),[{opacity:1,transform:`translate(${px(260*kx/k)},${px(-300*ky/k)}) rotate(40deg) scale(.6)`},{opacity:1,transform:`translate(${px(-10)},${px(8)}) rotate(-6deg) scale(1.05)`,offset:.7},{opacity:1,transform:'translate(0,0) rotate(0) scale(1)'}],{delay:3000,duration:800,easing:'cubic-bezier(.25,.7,.3,1)'});
+// loose sheets flip out of the calendar
+const CC=pos('cal'),CX0=CC[0]+CC[2]*.45,CY0=CC[1]+CC[3]*.45,flip=(n,t0,rx,ry)=>{const [x,y,w,h]=pos(n),fx=(CX0-(x+w/2))*kx/k,fy=(CY0-(y+h/2))*ky/k;
+an(q(n),[{opacity:0,transform:`translate(${px(fx)},${px(fy)}) perspective(800px) rotateX(0) rotateY(0) rotate(0) scale(.25)`},{opacity:1,offset:.12},{opacity:1,transform:`translate(${px(fx*.35)},${px(fy*.35-60)}) perspective(800px) rotateX(${rx*.5}deg) rotateY(${ry*.5}deg) rotate(-90deg) scale(.7)`,offset:.5},{opacity:1,transform:'translate(0,0) perspective(800px) rotateX(0) rotateY(0) rotate(0) scale(1)'}],{delay:t0,duration:1100,easing:'cubic-bezier(.25,.6,.3,1)'})};
+flip('pgC',3350,-360,360);flip('pgB',3500,-540,180);flip('pgA',3650,540,-200);
+// husky trots in from the left and stops to look up at the calendar and clock
+const dg=[],N=40;for(let i=0;i<=N;i++){const t=i/N;dg.push({offset:t,transform:`translateY(${px(-22*Math.abs(Math.sin(Math.PI*5*t))*(1-t))}) rotate(${(3*(1-t)).toFixed(2)}deg)`})}
+an(q('dog'),[{transform:`translateX(${px(-(1700+580+80)*kx/k)})`},{transform:'translateX(0)'}],{delay:4300,duration:1500,easing:'cubic-bezier(.2,.6,.3,1)'});
+an(I('dog'),dg,{delay:4300,duration:1500});
+an(q('dog'),[{transform:'scale(1,1)'},{transform:'scale(1.03,.96)',offset:.4},{transform:'scale(.995,1.015)',offset:.75},{transform:'scale(1,1)'}],{delay:5800,duration:450,easing:'ease-out',fill:'none'});
+// title appears one character at a time: 毛² → 評 → 估 → 所
+const CL=['100%','69.7%','48.6%','23.1%','0%'].map((r,i)=>({offset:i/5,clipPath:`inset(-30% ${r} -30% -5%)`,easing:'step-end'}));CL.push({offset:1,clipPath:'inset(-30% 0% -30% -5%)'});
+['ttK','ttG'].forEach(n=>an(q(n),CL,{delay:6300,duration:1300}));
+CVT.push(setTimeout(()=>cv.classList.add('cta'),7500),setTimeout(fin,8100));
 hs.onclick=()=>{if(!cv.classList.contains('idle'))fin()}}
 let ITM=[];
 function intro(x,y){if($('.intro'))return;if(RM)return setup();ITM.forEach(clearTimeout);ITM=[];const T=[1900,2600,1500],o=document.createElement('div');o.className='intro';o.style.cssText=`--x:${x}px;--y:${y}px`;
