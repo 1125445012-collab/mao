@@ -25,7 +25,8 @@ function decode(s){try{
 let inlineP=null;
 const inline=()=>location.protocol!='file:'?Promise.resolve({}):inlineP||(inlineP=new Promise(r=>{const s=document.createElement('script');s.src='js/card-inline.js';s.onload=()=>r(window.CARD_INLINE||{});s.onerror=()=>r({});document.head.append(s)}));
 const load=async src=>{const m=await inline();return new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=m[src]||src})};
-const dogSrc=(k,p)=>`assets/card/${k}-${p}.webp`;
+/* v137 換成自己的狗狗插圖：sit 坐下、happy 邀玩（狗狗姿態_去背）、jump 跑步的第一張（SVG） */
+const dogSrc=(k,p)=>`assets/card/${k}-${p}.${p=='jump'?'svg':'webp'}`;
 
 /* ---------- 畫卡片 ---------- */
 const W=618,H=1092,MX=14,MY=14,CW=590,CH=1064,K=2;

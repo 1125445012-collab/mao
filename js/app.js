@@ -420,7 +420,22 @@ hud(1);const l=leaf(S.pi);l.classList.add('drop');$('.cal').append(l);nar(S.day)
    盡量不遮到家具和道具，並配合任務（診所站在診療台上、吃飯在碗旁邊、在家睡覺就睡在狗窩）。
    依實際畫面大小換算（背景是 cover、垂直對齊 84%），再夾在畫面內：不切出左右邊、不被上方資訊列和下方數值列、日期列擋住。 */
 const DPOS={home:[.62,.93,.9],park:[.36,.93,.95],play:[.42,.76,.85],clinic:[.8,.68,.8],bath:[.66,.97,.85],dine:[.33,.84,.85],train:[.36,.97,.9],iplay:[.56,.98,.85],entry:[.66,.92,.9],htrain:[.42,.6,.8],walk:[.36,.9,.9],hgroom:[.42,.6,.8],salon:[.5,.62,.8]},
-DPOSZ={home:[.17,.84,1]},SIMG={train:[2000,1761],iplay:[2000,1761],entry:[2000,1761],htrain:[2000,1761],walk:[2000,1761],hgroom:[2000,1761],salon:[2000,1761]};
+DPOSZ={home:[.17,.84,1]},
+/* v137 依每天的任務內容，把狗狗放到場景裡對應的地方（沒列的用上面場景預設位置）：
+   [x, 腳的位置 y, 大小, 第 4 個數字＝從這條線以下遮住（站在浴缸裡）]；B＝客廳狗床 */
+TPOS=(()=>{const B=[.19,.86,1],P={bed:'a06 a28 t14 t25 t28 g30 o05 o13 o14 o26',
+'.45,.96,.9':'a02 a29 a30 t23 t30 o06 o25 o30','.5,.94,.9':'t02 t07 t29 g21 g25 o18 o29','.3,.96,.9':'t03 o04','.8,.83,.85':'a25 o28','.5,.73,.72':'t13',
+'.57,.9,.85':'o02 o09 o16 o19 o23','.74,.9,.85':'o03 o10 o24','.72,.95,.85':'t04','.28,.94,.85':'a15',
+'.25,.9,.95':'a05 a10 t18','.45,.93,.95':'a09 a12 o17','.68,.92,.9':'a24',
+'.56,.88,.85':'a11','.62,.93,.85':'a18',
+'.6,.66,.8':'o11','.48,.96,.85':'a27',
+'.42,.8,.85,.63':'g12','.82,.97,.85':'g13','.5,.97,.85':'g05 g06 g11 g14 g19 g20','.62,.97,.85':'g28',
+'.45,.9,.85':'a07 t12','.7,.93,.85':'a14 a26','.42,.96,.85':'a03 a19 a21',
+'.42,.96,.9':'t06','.52,.96,.9':'t11 t15','.56,.9,.85':'t22','.72,.95,.9':'t26',
+'.6,.89,.9':'t05 t17','.48,.95,.9':'t19',
+'.26,.88,.9':'a13 t10','.5,.9,.9':'a17 a23 t09 t24 o12',
+'.36,.97,.9':'g07 g26 g29','.28,.95,.85':'g08 g27'},o={};
+Object.entries(P).forEach(([p,ids])=>{const v=p=='bed'?B:p.split(',').map(Number);ids.split(' ').forEach(i=>o[i]=v)});return o})(),SIMG={train:[2000,1761],iplay:[2000,1761],entry:[2000,1761],htrain:[2000,1761],walk:[2000,1761],hgroom:[2000,1761],salon:[2000,1761]};
 /* v128 狗狗跟著四個階段長大：體型（幼犬小一點，長大後正常）、場景光線（早晨→白天→午後→黃昏）、高齡期毛色變淡、動作變慢；
    客廳（home）出現那個階段會用到的生活用品（assets/props，來自「插圖小物件」）；換階段時，場景上方淡入一行階段說明（不用多按）。 */
 const GROW=[.76,.9,1,1],GSTG=[['STAGE 01','剛到家，還在認識環境','🏠'],['STAGE 02','開始建立生活習慣','⏰'],['STAGE 03','一起學習照顧與健康管理','🩺'],['STAGE 04','進入老年，照顧方式也跟著改變','🌙']],
@@ -429,7 +444,7 @@ function grow(si,sn){const sc=$('#scn');if(!sc)return;sc.dataset.g=si;
 
 if(S.gs!==si){const first=S.gs==null;S.gs=si;const g=$('#gst');if(g){{const hb=$('.hud9'),sr=sc.getBoundingClientRect();if(hb){const r=hb.getBoundingClientRect();g.style.top=Math.round(Math.max(12,r.bottom-sr.top+10))+'px'}}g.innerHTML=`<small>${GSTG[si][2]} ${SH[si]}・${GSTG[si][0]}</small><b>${GSTG[si][1]}</b>`;g.classList.remove('on');void g.offsetWidth;g.classList.add('on');clearTimeout(grow.t);grow.t=setTimeout(()=>g.classList.remove('on'),first?3600:4200)}}}
 function placeDog(sn,np){const sc=$('#scn'),dw=$('#dw'),im=dw&&$('img',dw);if(!sc||!im)return;
-const k0=B[S.b].k,z=np==(SVP[k0]&&SVP[k0].z)||/_sleep$/.test(np),[u,v,k]=(z&&DPOSZ[sn])||DPOS[sn]||DPOS.home,bust=dw.dataset.bust=='1';
+const k0=B[S.b].k,z=np==(SVP[k0]&&SVP[k0].z)||/_sleep$/.test(np),tid=(SEQ[S.pi]||{}).id,tp=tid&&D.C4S&&D.C4S[tid]==sn&&TPOS[tid],[u,v,k,cl]=(z&&DPOSZ[sn])||tp||DPOS[sn]||DPOS.home,bust=dw.dataset.bust=='1';
 dw.style.height=(parseFloat(nph(np,46))*k*(bust?.82:1)*GROW[sg(S.day)]).toFixed(1)+'%';
 const go=()=>{const W=sc.clientWidth,H=sc.clientHeight;if(!W||!H)return;const [iw,ih]=SIMG[sn]||[2079,1831],s=Math.max(W/iw,H/ih),ox=(W-iw*s)/2,oy=(H-ih*s)*.84,
 sr=sc.getBoundingClientRect(),hb=$('.hud9'),tb=$('.tkb9'),st=$('#hud');
@@ -440,7 +455,9 @@ let x=ox+u*iw*s-iw2/2,y=oy+v*ih*s;x=Math.max(8,Math.min(W-iw2-8,x));y=Math.min(b
 /* 桌機的健康／心情數值卡在左上：狗狗頭太高、又太靠左時往右挪，不被數值卡蓋住 */
 if(st){const r=st.getBoundingClientRect(),sb=r.bottom-sr.top,sx=r.right-sr.left;if(r.width&&r.top-sr.top<H*.5&&(bust?H-bot-ih2:y-ih2)<sb&&x<sx+6)x=Math.min(W-iw2-8,sx+6)}
 dw.style.right='auto';dw.style.width=Math.ceil(iw2)+'px';dw.style.left=Math.round(x)+'px';/* 半身圖（SVB）：切口靠在下方日期列／數值列的上緣、稍微藏在列的後面，看起來像從列後面探出來，不會被列整個蓋住 */
-dw.style.bottom=Math.round(bust?H-bot-2:H-y)+'px'};
+dw.style.bottom=Math.round(bust?H-bot-2:H-y)+'px';
+/* v137 站在浴缸裡：浴缸邊緣以下的身體藏起來 */
+dw.style.clipPath=cl&&!bust?`inset(0 0 ${Math.max(0,Math.round(y-(oy+cl*ih*s)))}px 0)`:''};
 go();if(!im.complete)im.addEventListener('load',go,{once:true});clearTimeout(placeDog.t);placeDog.t=setTimeout(go,350)}
 addEventListener('resize',()=>{if($('#dw')&&$('#scn')&&$('.lf')){const it=SEQ[S.pi]||{},sn=S.ps||scene(S.day),dw=$('#dw');placeDog(sn,dw.dataset.p||npose(it,sn))}});
 function hud(first){const si=sg(S.day),sn=S.ps||scene(S.day);$('#sn').textContent=AGE[Math.min(S.day,30)-1];$('#su').textContent=SH[si];
