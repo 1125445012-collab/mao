@@ -909,22 +909,4 @@ else if(t.dataset.ma!=null){const c=t.closest('.mc'),i=+c.dataset.i;R.md=R.md||{
 else if(t.dataset.lr=='f'){FD=pg(FDa,8,{1:4,0:4});R.fd={};R.fs=0;R.fn=0;show(1)}else if(t.dataset.lr=='m'){MY=pg(MYa,6,{1:3,0:2});R.md={};R.my=0;R.mn=0;show(4)}});
 show(0)};
 labInit();m.focus();}
-/* v140 實體月曆的 QR 碼：index.html?day=a05（a 活動、t 訓練、g 清潔、o 觀察＋第幾天）→ 打開那一天的詳細說明；關掉後一切照常（有存檔才跳歡迎回來） */
-const LFN=['日常照顧','陪伴與活動','行為與訓練','健康與花費','家庭與長期責任'];
-function dayPop(id){const key=Object.keys(D.C4||{}).find(k=>(D.C4[k].ids||[]).includes(id)),q=key&&D.q.find(x=>x.id==id);if(!q)return 0;
-const c=D.C4[key],d=c.ids.indexOf(id)+1,si=d<=8?0:d<=15?1:d<=22?2:3,k=D.k[id]||{},t=s=>String(s||'').replace(/\{n\}/g,'狗狗'),o=q.options,ab=o[0].ability,
-L=[['🌟','最好的做法','v0'],['👍','還可以更好','v1'],['🔧','需要調整','v2']],m=document.createElement('div');
-m.className='knm dqm';m.setAttribute('role','dialog');m.setAttribute('aria-modal','true');m.setAttribute('aria-label','月曆 DAY '+d+' 詳細說明');
-m.innerHTML=`<div class="kn kid dq"><button class="dq-x" data-dq="x" aria-label="關閉">×</button>
-<div class="dq-hero" style="background-image:url(${A[D.C4S[id]]||A.home})"><span>${c.ic} ${c.n}</span></div>
-<div class="kn-top"><small class="dq-sub">月曆 DAY ${String(d).padStart(2,'0')}・${c.st[si][0]}・${c.st[si][1]}</small><h3 class="kn-t"><span>${q.icon||''}</span>${t(q.title)}</h3></div>
-<section class="kn-s"><h4>📖 今天發生了什麼事？</h4><p>${t(q.scene)}</p><p class="dq-task">🎯 今天的任務：${t(q.task)}</p></section>
-<section class="kn-s"><h4>🤔 三種做法，結果不一樣</h4><ol class="dq-op">${o.map((x,i)=>`<li class="${L[i][2]}"><b>${L[i][0]} ${L[i][1]}</b><span>${t(x.label)}</span><em>→ ${t(x.result)}</em></li>`).join('')}</ol></section>
-<section class="kn-next kn-k1"><h4>⭐ 今天記住</h4><b class="kn-key">${t(k.why)}</b></section>
-<section class="kn-s"><h4>🏠 和家人聊聊</h4><p>如果是我們家，會選哪一種做法？這件事要由誰負責？</p></section>
-<p class="dq-tag">照顧能力：${AB[ab]||'—'}・學習面向：${LFN[k.a]||'—'}${D.cs&&D.cs[k.c]?'・必修課：'+D.cs[k.c]:''}<br>這一天屬於「${c.n}」（${c.dogs.join('、')}）。這 30 天代表狗狗一生中的片段，不是真的 30 天就長大。</p>
-<button class="tr2 kn-go" data-dq="x">到網頁陪狗狗走一次 30 天 →</button></div>`;
-const close=()=>{m.remove();try{history.replaceState(null,'',location.pathname)}catch(e){}setTimeout(wbPop,RM?0:300)};
-m.addEventListener('click',e=>{if(e.target===m||e.target.closest('[data-dq]'))close()});m.addEventListener('keydown',e=>{if(e.key=='Escape')close()});
-document.body.append(m);const g=$('.kn-go',m);g&&g.focus({preventScroll:true});return 1}
-cover();{const qd=(new URLSearchParams(location.search).get('day')||'').trim().toLowerCase();if(!(qd&&dayPop(qd)))setTimeout(wbPop,RM?0:700)}
+cover();setTimeout(wbPop,RM?0:700);
