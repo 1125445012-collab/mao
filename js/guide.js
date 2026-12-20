@@ -22,7 +22,7 @@
 <div class="gd-book"><div class="gd-pages">
 ${card('01', '為什麼要玩 30 天？',
     `<div class="gd-p1"><img class="a" src="${img('cvCal')}" alt=""><img class="b" src="${img('golden_sit')}" alt=""></div><ol class="gd-age"><li>幼犬</li><li>青年</li><li>成犬</li><li>高齡</li></ol>`,
-    `<p>養一隻狗，要照顧牠<b>十幾年</b>。這裡把狗狗的一生變成 <b>30 天</b>。</p>
+    `<p>養一隻狗，要照顧牠<b>十幾年</b>。這裡把狗狗的一生變成 <b>30 天</b>：每一天代表牠一生中的一個片段，不是真的 30 天就長大喔！</p>
 <p>狗狗會慢慢長大，樣子、家裡的東西和光線都會跟著變：</p>
 <ul class="gd-dots"><li><b>幼犬期</b>：剛到家，還在認識環境</li><li><b>青年期</b>：開始建立生活習慣</li><li><b>成犬期</b>：一起學習照顧與健康管理</li><li><b>高齡期</b>：照顧方式也跟著改變</li></ul>`)}
 
@@ -38,7 +38,7 @@ ${card('04', '每天怎麼玩？',
     `<div class="gd-leaf"><small>DAY 01 · 幼犬期</small><b>新家第一天</b><i class="gd-op on"><em>A</em>在安靜角落放好睡墊</i><i class="gd-op"><em>B</em>每天換地方給牠睡</i><i class="gd-op"><em>C</em>一直抱著牠不放</i></div><img class="gd-p2" src="${img('cvBed')}" alt="">`,
     `<ul class="gd-list"><li><b>1</b><span>讀一讀，<strong>今天發生了什麼事</strong>。</span></li>
 <li><b>2</b><span>看<strong>🎯 今天的任務</strong>，從 <strong>A、B、C</strong> 選一個。</span></li>
-<li><b>3</b><span>畫面角落會跳出<strong>💡 小知識</strong>，看完就會<strong>翻到下一天</strong>。</span></li></ul>
+<li><b>3</b><span>畫面角落會跳出<strong>💡 小知識</strong>，沒選到最好的做法時，也會告訴你<strong>更好的做法</strong>，然後<strong>翻到下一天</strong>。</span></li></ul>
 <p class="gd-note">30 天裡有 22 天要選擇，另外 8 天是一小段故事，會自己翻頁。可以用上方的 ⏸、1×、2×、4× 暫停或加快。</p>`, 1)}
 
 ${card('05', '選完看看狗狗的變化',
