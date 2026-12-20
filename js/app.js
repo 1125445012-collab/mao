@@ -64,9 +64,9 @@ maltese:{q:{},t:{0:'mtZ',4:'mtW',5:'mtZ',6:'mtZ',7:'mtZ'},d:'mtW',z:'mtZ',low:'m
 mutt:{q:{},t:{0:'mxZ',4:'mxH',5:'mxZ',6:'mxZ',7:'mxZ'},d:'mxS',z:'mxZ',low:'mxT',quiz:['mxT','mxS','mxT','mxH','mxS','mxS']},
 poodle:{q:{},t:{0:'pdZ',4:'pdR',5:'pdZ',6:'pdZ',7:'pdZ'},d:'pdS',z:'pdZ',low:'pdB',quiz:['pdR','pdS','pdB','pdR','pdS','pdS']}},
 /* SVG 在「一生」的高度（%）、半身圖（底邊貼齊畫面下緣）、原圖朝左要翻成朝右的 */
-SVH={shZ:22,shP:38,shL:57,shE:54,shA:54,shS:54,cgL:25,cgS:48,cgW:34,cgA:52,cgB:50,cgH:52,pmW:46,pmS:50,pmP:42,pmZ:28,pmH:44,pmA:54,gdS:50,gdT:44,gdR:44,gdK:17,mtW:44,mtA:40,mtZ:18,cgT:42,cgP:38,cgD:32,s2A:46,s2B:42,s2S:52,s2Z:19,mxS:50,mxT:42,mxH:48,mxZ:15,pdS:48,pdB:42,pdR:42,pdZ:16,shT:50,shH:34,shR:34},SVB=['shL','shE','shA','shS','cgA','cgB','cgH','pmA'],SVF=['shZ','shA','shS','cgL','cgS','cgW','cgA','cgB','pmW','pmS','pmP','pmZ','pmH','pmA'];
+SVH={shZ:22,shP:38,shL:57,shE:54,shA:54,shS:54,cgL:25,cgS:48,cgW:34,cgA:52,cgB:50,cgH:52,pmW:46,pmS:50,pmP:42,pmZ:28,pmH:44,pmA:54,gdS:50,gdT:44,gdR:44,gdK:17,mtW:44,mtA:40,mtZ:18,cgT:42,cgP:38,cgD:32,s2A:46,s2B:42,s2S:52,s2Z:19,mxS:50,mxT:42,mxH:48,mxZ:15,pdS:48,pdB:42,pdR:42,pdZ:16,shT:50,shH:34,shR:34,shRun:40,cgRun:36,pmRun:38,gdRun:42,mtRun:36,mxRun:37,pdRun:40},SVB=['shL','shE','shA','shS','cgA','cgB','cgH','pmA'],SVF=['shZ','shA','shS','cgL','cgS','cgW','cgA','cgB','pmW','pmS','pmP','pmZ','pmH','pmA'];
 /* 其他六種狗：NPH 各姿態原圖高度（決定大小比例）、NPQ 題目→姿態、NPT 純文字頁→姿態 */
-const NPH={mutt:{sleep:182,play:414,sad:396,stand:459,sit:463},golden:{sleep:194,play:394,sad:389,stand:444,sit:458},maltese:{sleep:202,play:393,sad:377,stand:407,sit:395},poodle:{sleep:216,play:374,sad:372,stand:449,sit:454},pom:{sleep:267,play:398,sad:394,stand:436,sit:445},husky:{sleep:231,stand:420,sit:422,walk:345}},
+const NPH={mutt:{sleep:182,play:414,sad:396,stand:459,sit:463},golden:{sleep:194,play:394,sad:389,stand:444,sit:458},maltese:{sleep:202,play:393,sad:377,stand:407,sit:395},poodle:{sleep:216,play:374,sad:372,stand:449,sit:454},pom:{sleep:267,play:398,sad:394,stand:436,sit:445},husky:{sleep:231,stand:420,sit:422,walk:345,run:360}},
 /* 個別犬種多出來的姿態：哈士奇的 walk 散步（跟柴犬牽繩圖用在同樣的題目） */
 NPX={husky:{q:{r_social:'walk',r_overtime:'walk',r_pace:'walk'},t:{4:'walk'}}},
 NPQ={r_dinner:'sad',r_safezone:'stand',e_noeat:'sad',r_potty:'stand',r_alone:'sad',e_pee:'sit',r_family:'sit',r_activity:'play',r_social:'sad',e_chew:'play',r_groom:'sit',r_overtime:'sit',r_longplan:'sad',r_shop:'stand',e_itch:'sad',r_checkup:'sit',r_appetite:'sad',r_pace:'sit',e_abnormal:'sleep',r_budget:'sit',e_medical:'sad',r_final:'sit',e_outing:'sad',e_supply:'sit'},
@@ -99,6 +99,10 @@ maltese:'mtW mtW mtW mtW mtA mtW mtW mtW mtA mtW mtW mtW mtW mtA mtW mtW mtA mtW
 pom:'pmH pmS pmW pmW pmZ pmP pmH pmS pmS pmW pom_stand pmW pom_sleep pmZ pmS pmS pmP pmH pom_sleep pmS pmA pmS pmW pmW pom_stand pmZ pmS pmZ pmS pmH',
 mutt:'mxT mxS mxT mxT mxZ mxH mxS mxS mxS mxT mxT mxT mxZ mxZ mxS mxS mxH mxT mxZ mxS mxT mxS mxT mxT mxT mxZ mxS mxZ mxS mxZ'};
 Object.entries(C4D).forEach(([k,s])=>{const b=Object.keys(B).find(n=>B[n].k==k),c=b&&D.C4[C4K(b)];if(!c)return;s.split(' ').forEach((p,i)=>{const id=c.ids[i];if(!id)return;if(SVP[k])SVP[k].q[id]=p;else NPX[k].q[id]=p})})}
+/* v136 跑步插圖：用在狗狗會跑起來的那幾天（追球、接球、精力滿滿、到戶外、遇見其他狗狗、活動量），和評估第 4 題（遊戲區） */
+{const RUN={husky:'run',golden:'gdRun',shiba:'shRun',corgi:'cgRun',pom:'pmRun',mutt:'mxRun',maltese:'mtRun',poodle:'pdRun'},
+RUND={husky:[11,12,18],golden:[11,12,18],corgi:[8,18],shiba:[18],pom:[17],mutt:[17]};
+Object.entries(RUN).forEach(([k,p])=>{if(SVP[k])SVP[k].quiz[3]=p;const b=Object.keys(B).find(n=>B[n].k==k),c=b&&D.C4&&D.C4[C4K(b)];if(c)(RUND[k]||[]).forEach(d=>{const id=c.ids[d-1];if(!id)return;if(SVP[k])SVP[k].q[id]=p;else NPX[k].q[id]=p})})}
 let SEQ=[];
 function shuf(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a}
 /* 學習脈絡：PRE 列出「要先學過哪幾件事，才會遇到這件事」。同一階段內仍隨機排序，但一定先教觀念、再出現問題。
@@ -240,10 +244,10 @@ const QZS=['home','dine','park','play','clinic','home'];
 /* 評估每題的姿態 */
 const QZP=['stand','sit','stand','play','sit','sit'];
 /* v131 評估的狗狗全部用「插圖小物件」裡的圖；原圖朝左的在評估畫面翻成朝右（面向題目卡），不影響「一生」 */
-const QMIR=['gdR','gdS','gdT','mtW','mxT','mxS','mxH','pdR','pdS','pdB'];
+const QMIR=['gdR','gdS','gdT','mtW','mxT','mxS','mxH','pdR','pdS','pdB','shRun','cgRun','pmRun','gdRun','mtRun','mxRun','pdRun'];
 /* v131 每天小知識視窗裡的狗狗：做得很好／還可以／需要調整，都用插圖資料夾的圖 */
 const KDOG={shiba:['shE','s2S','shS'],corgi:['cgH','cgS','cgD'],pom:['pmP','pmS','pmA'],golden:['gdT','gdS','gdR'],maltese:['mtW','mtW','mtA'],mutt:['mxH','mxS','mxT'],poodle:['pdS','pdR','pdB'],husky:['husky_walk','husky_stand','husky_sit']};
-function qdog(i){const k=B[S.b].k,h=NPH[k],p=QZP[i]=='play'?'walk':QZP[i];
+function qdog(i){const k=B[S.b].k,h=NPH[k],p=QZP[i]=='play'?(h&&h.run?'run':'walk'):QZP[i];
 const v=SVP[k];if(v&&v.quiz){const s=v.quiz[i];return `<div class="qz-dog sv${SVB.includes(s)?' bust':''}${SVF.includes(s)||QMIR.includes(s)?' mir':''} ${s}" id="qzd"><img src="${A[s]}" alt="${S.b}">`}
 return h?`<div class="qz-dog np ${p}" id="qzd"><img src="${A[k+'_'+p]}" style="height:${Math.min(112,104*h[p]/h.stand).toFixed(1)}%" alt="${S.b}">`:`<div class="qz-dog" id="qzd"><img src="${A[k]}" alt="${S.b}">`}
 /* 小飼主登記表：進入評估第 1 題前填寫一次（回首頁後重新填） */
