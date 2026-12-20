@@ -103,6 +103,12 @@ Object.entries(C4D).forEach(([k,s])=>{const b=Object.keys(B).find(n=>B[n].k==k),
 {const RUN={husky:'run',golden:'gdRun',shiba:'shRun',corgi:'cgRun',pom:'pmRun',mutt:'mxRun',maltese:'mtRun',poodle:'pdRun'},
 RUND={husky:[11,12,18],golden:[11,12,18],corgi:[8,18],shiba:[18],pom:[17],mutt:[17]};
 Object.entries(RUN).forEach(([k,p])=>{if(SVP[k])SVP[k].quiz[3]=p;const b=Object.keys(B).find(n=>B[n].k==k),c=b&&D.C4&&D.C4[C4K(b)];if(c)(RUND[k]||[]).forEach(d=>{const id=c.ids[d-1];if(!id)return;if(SVP[k])SVP[k].q[id]=p;else NPX[k].q[id]=p})})}
+/* v138「一生」不用半身圖（只有頭和胸口、像飄在日期列上），全部換成同一隻狗的全身插圖：
+   先依當天任務指定，其餘（心情低落、其他事件）用 BFULL 對照。評估題、取名卡的半身圖不變。 */
+{const BFULL={shA:'s2A',shL:'s2B',shS:'s2S',shE:'s2S',shF:'s2S',cgA:'cgT',cgB:'cgS',cgH:'cgP',pmA:'pmS'},
+BDAY={shiba:{t05:'s2A',t09:'s2B',t10:'s2A',t13:'shZ',t15:'shT',t17:'s2S',t19:'s2A',t20:'s2S',t21:'s2A',t24:'s2B',t29:'s2S'},
+corgi:{t02:'cgS',t05:'cgT',t07:'cgS',t15:'cgP',t19:'cgT',t29:'cgS'},pom:{o21:'pmW'}},F=p=>BFULL[p]||p;
+Object.entries(SVP).forEach(([k,v])=>{Object.assign(v.q,BDAY[k]||{});Object.keys(v.q).forEach(i=>v.q[i]=F(v.q[i]));Object.keys(v.t).forEach(i=>v.t[i]=F(v.t[i]));v.d=F(v.d);v.z=F(v.z);v.low=F(v.low)})}
 let SEQ=[];
 function shuf(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a}
 /* 學習脈絡：PRE 列出「要先學過哪幾件事，才會遇到這件事」。同一階段內仍隨機排序，但一定先教觀念、再出現問題。
@@ -422,14 +428,14 @@ hud(1);const l=leaf(S.pi);l.classList.add('drop');$('.cal').append(l);nar(S.day)
 const DPOS={home:[.62,.93,.9],park:[.36,.93,.95],play:[.42,.76,.85],clinic:[.8,.68,.8],bath:[.66,.97,.85],dine:[.33,.84,.85],train:[.36,.97,.9],iplay:[.56,.98,.85],entry:[.66,.92,.9],htrain:[.42,.6,.8],walk:[.36,.9,.9],hgroom:[.42,.6,.8],salon:[.5,.62,.8]},
 DPOSZ={home:[.17,.84,1]},
 /* v137 依每天的任務內容，把狗狗放到場景裡對應的地方（沒列的用上面場景預設位置）：
-   [x, 腳的位置 y, 大小, 第 4 個數字＝從這條線以下遮住（站在浴缸裡）]；B＝客廳狗床 */
+   [x, 腳的位置 y, 大小]；B＝客廳狗床。v138 不裁切插圖：洗澡日站在浴缸旁的地墊上，整隻狗都看得到 */
 TPOS=(()=>{const B=[.19,.86,1],P={bed:'a06 a28 t14 t25 t28 g30 o05 o13 o14 o26',
 '.45,.96,.9':'a02 a29 a30 t23 t30 o06 o25 o30','.5,.94,.9':'t02 t07 t29 g21 g25 o18 o29','.3,.96,.9':'t03 o04','.8,.83,.85':'a25 o28','.5,.73,.72':'t13',
 '.57,.9,.85':'o02 o09 o16 o19 o23','.74,.9,.85':'o03 o10 o24','.72,.95,.85':'t04','.28,.94,.85':'a15',
 '.25,.9,.95':'a05 a10 t18','.45,.93,.95':'a09 a12 o17','.68,.92,.9':'a24',
 '.56,.88,.85':'a11','.62,.93,.85':'a18',
 '.6,.66,.8':'o11','.48,.96,.85':'a27',
-'.42,.8,.85,.63':'g12','.82,.97,.85':'g13','.5,.97,.85':'g05 g06 g11 g14 g19 g20','.62,.97,.85':'g28',
+'.82,.97,.85':'g13','.5,.97,.85':'g05 g06 g11 g12 g14 g19 g20','.62,.97,.85':'g28',
 '.45,.9,.85':'a07 t12','.7,.93,.85':'a14 a26','.42,.96,.85':'a03 a19 a21',
 '.42,.96,.9':'t06','.52,.96,.9':'t11 t15','.56,.9,.85':'t22','.72,.95,.9':'t26',
 '.6,.89,.9':'t05 t17','.48,.95,.9':'t19',
@@ -444,7 +450,7 @@ function grow(si,sn){const sc=$('#scn');if(!sc)return;sc.dataset.g=si;
 
 if(S.gs!==si){const first=S.gs==null;S.gs=si;const g=$('#gst');if(g){{const hb=$('.hud9'),sr=sc.getBoundingClientRect();if(hb){const r=hb.getBoundingClientRect();g.style.top=Math.round(Math.max(12,r.bottom-sr.top+10))+'px'}}g.innerHTML=`<small>${GSTG[si][2]} ${SH[si]}・${GSTG[si][0]}</small><b>${GSTG[si][1]}</b>`;g.classList.remove('on');void g.offsetWidth;g.classList.add('on');clearTimeout(grow.t);grow.t=setTimeout(()=>g.classList.remove('on'),first?3600:4200)}}}
 function placeDog(sn,np){const sc=$('#scn'),dw=$('#dw'),im=dw&&$('img',dw);if(!sc||!im)return;
-const k0=B[S.b].k,z=np==(SVP[k0]&&SVP[k0].z)||/_sleep$/.test(np),tid=(SEQ[S.pi]||{}).id,tp=tid&&D.C4S&&D.C4S[tid]==sn&&TPOS[tid],[u,v,k,cl]=(z&&DPOSZ[sn])||tp||DPOS[sn]||DPOS.home,bust=dw.dataset.bust=='1';
+const k0=B[S.b].k,z=np==(SVP[k0]&&SVP[k0].z)||/_sleep$/.test(np),tid=(SEQ[S.pi]||{}).id,tp=tid&&D.C4S&&D.C4S[tid]==sn&&TPOS[tid],[u,v,k]=(z&&DPOSZ[sn])||tp||DPOS[sn]||DPOS.home,bust=dw.dataset.bust=='1';
 dw.style.height=(parseFloat(nph(np,46))*k*(bust?.82:1)*GROW[sg(S.day)]).toFixed(1)+'%';
 const go=()=>{const W=sc.clientWidth,H=sc.clientHeight;if(!W||!H)return;const [iw,ih]=SIMG[sn]||[2079,1831],s=Math.max(W/iw,H/ih),ox=(W-iw*s)/2,oy=(H-ih*s)*.84,
 sr=sc.getBoundingClientRect(),hb=$('.hud9'),tb=$('.tkb9'),st=$('#hud');
@@ -455,9 +461,7 @@ let x=ox+u*iw*s-iw2/2,y=oy+v*ih*s;x=Math.max(8,Math.min(W-iw2-8,x));y=Math.min(b
 /* 桌機的健康／心情數值卡在左上：狗狗頭太高、又太靠左時往右挪，不被數值卡蓋住 */
 if(st){const r=st.getBoundingClientRect(),sb=r.bottom-sr.top,sx=r.right-sr.left;if(r.width&&r.top-sr.top<H*.5&&(bust?H-bot-ih2:y-ih2)<sb&&x<sx+6)x=Math.min(W-iw2-8,sx+6)}
 dw.style.right='auto';dw.style.width=Math.ceil(iw2)+'px';dw.style.left=Math.round(x)+'px';/* 半身圖（SVB）：切口靠在下方日期列／數值列的上緣、稍微藏在列的後面，看起來像從列後面探出來，不會被列整個蓋住 */
-dw.style.bottom=Math.round(bust?H-bot-2:H-y)+'px';
-/* v137 站在浴缸裡：浴缸邊緣以下的身體藏起來 */
-dw.style.clipPath=cl&&!bust?`inset(0 0 ${Math.max(0,Math.round(y-(oy+cl*ih*s)))}px 0)`:''};
+dw.style.bottom=Math.round(bust?H-bot-2:H-y)+'px'};
 go();if(!im.complete)im.addEventListener('load',go,{once:true});clearTimeout(placeDog.t);placeDog.t=setTimeout(go,350)}
 addEventListener('resize',()=>{if($('#dw')&&$('#scn')&&$('.lf')){const it=SEQ[S.pi]||{},sn=S.ps||scene(S.day),dw=$('#dw');placeDog(sn,dw.dataset.p||npose(it,sn))}});
 function hud(first){const si=sg(S.day),sn=S.ps||scene(S.day);$('#sn').textContent=AGE[Math.min(S.day,30)-1];$('#su').textContent=SH[si];
