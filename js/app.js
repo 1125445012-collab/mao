@@ -182,7 +182,7 @@ const SP=[['bag',900],['collar',1450],['bowl',2000],['cal',2550],['bed',3100]];
 SP.forEach(([n,t])=>an(q('house'),[{transform:'scale(1)'},{transform:'scale(1.07,.9)',offset:.4},{transform:'scale(.95,1.08)',offset:.72},{transform:'scale(1)'}],{delay:t-250,duration:520,easing:'ease-in-out',fill:'none'}));
 // spit out items from the door, each flies in an arc to its place in the reference picture
 const pos=n=>CVO.find(c=>c[0]==n).slice(2,6),HS=pos('house'),DX=HS[0]+HS[2]*.675,DY=HS[1]+HS[3]*.653,fly=(n,t0,dur,arc,rot)=>{const [x,y,w,h]=pos(n),fx=(DX-(x+w/2))*kx/k,fy=(DY-(y+h/2))*ky/k,kf=[];
-for(let i=0;i<=18;i++){const t=i/18,e=OUT(t),sc=Math.min(1,.12+.88*Math.min(1,e*1.35));
+for(let i=0;i<=18;i++){const t=i/18,e=OUT(t),sc=e<.55?.4+.85*(e/.55):1.25-.25*((e-.55)/.45);
 kf.push({offset:t,opacity:t<.04?0:1,transform:`translate(${px(fx*(1-e))},${px(fy*(1-e)-arc*4*e*(1-e))}) rotate(${(rot*(1-e)).toFixed(1)}deg) scale(${sc.toFixed(3)})`})}
 an(q(n),kf,{delay:t0,duration:dur,easing:'cubic-bezier(.3,.1,.5,1)'});
 an(q(n),[{transform:'scale(1,1)'},{transform:'scale(1.1,.88)',offset:.35},{transform:'scale(.97,1.05)',offset:.7},{transform:'scale(1,1)'}],{delay:t0+dur,duration:420,easing:'ease-out',fill:'none'})};
@@ -196,9 +196,9 @@ const dg=[],N=44;for(let i=0;i<=N;i++){const t=i/N;dg.push({offset:t,transform:`
 an(q('dog'),[{transform:`translateX(${px((2576-1706+60)*kx/k)})`},{transform:'translateX(0)'}],{delay:4900,duration:1600,easing:'cubic-bezier(.15,.55,.3,1)'});
 an(I('dog'),dg,{delay:4900,duration:1600});
 an(q('dog'),[{transform:'scale(1,1)'},{transform:'scale(1.03,.96)',offset:.4},{transform:'scale(.995,1.015)',offset:.75},{transform:'scale(1,1)'}],{delay:6500,duration:450,easing:'ease-out',fill:'none'});
-// once everything is in place, the title appears one character at a time, left to right: 毛² → 評 → 估 → 所
-const CL=['100%','69.7%','48.6%','23.1%','0%'].map((r,i)=>({offset:i/5,clipPath:`inset(-30% ${r} -30% -5%)`,easing:'step-end'}));CL.push({offset:1,clipPath:'inset(-30% 0% -30% -5%)'});
-['ttK','ttG'].forEach(n=>an(q(n),CL,{delay:6900,duration:1300}));
+// once everything is in place, the title glides in from the left and is revealed smoothly left to right
+const CL=[{opacity:0,clipPath:'inset(-30% 100% -30% -5%)',transform:`translateX(${px(-160*kx/k)})`},{opacity:1,offset:.25},{opacity:1,clipPath:'inset(-30% 0% -30% -5%)',transform:'translateX(0)'}];
+['ttK','ttG'].forEach(n=>an(q(n),CL,{delay:6900,duration:1200,easing:'cubic-bezier(.22,.8,.3,1)'}));
 CVT.push(setTimeout(()=>cv.classList.add('cta'),8100),setTimeout(fin,8700));
 hs.onclick=()=>{if(!cv.classList.contains('idle'))fin()}}
 let ITM=[];
