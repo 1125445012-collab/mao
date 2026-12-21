@@ -10,7 +10,7 @@
   };
   /* 流程六站，跟上方導覽列一致；每站配一張小插圖 */
   const FLOW = [['01', '評估', '領小飼主證，回答 5 個問題', 'cgB'], ['02', '配對', '認識最合拍的狗狗，幫牠取名', 'ic_shiba'], ['03', '一生', '陪牠過 30 天', 'cvCal'], ['04', '回憶錄', '看看你們的回憶', 'gdT'], ['05', '我的照顧準備報告', '看看你照顧得怎麼樣', 'cvDog'], ['06', '必修課', '學會養狗要知道的事', 'cvBag']];
-  const STAT = [['#7C9A68', '健康', '身體好不好。吃飯、運動、看醫生都會影響。', 'cvBowl'], ['#DE7228', '心情', '開不開心。常陪牠玩，牠就會很開心。', 'gdT'], ['#E49BB9', '信任感', '狗狗有多信任你。用心照顧，信任感會越來越高。', 'cgH']];
+  const STAT = [['#7C9A68', '健康', '模擬吃飯、運動和看醫生照顧得怎麼樣。真的狗狗有沒有生病，要由獸醫檢查。', 'cvBowl'], ['#DE7228', '心情', '模擬牠開不開心。陪牠玩、讓牠好好休息，都有幫助。', 'gdT'], ['#E49BB9', '信任感', '模擬牠有多信任你。溫柔又有耐心，信任感會慢慢增加。', 'cgH']];
   /* v105 四種狗狗類型（同 js/data.js 的 D.C4）：每種類型的 30 天任務和場景都不一樣 */
   const TYPE = [['活動與運動需求型', '散步、聞一聞、動腦遊戲', ['ic_husky', 'ic_golden'], '哈士奇・黃金獵犬'], ['行為訓練與生活規律型', '練習規矩、規律的生活', ['ic_shiba', 'ic_corgi'], '柴犬・柯基犬'], ['毛髮與日常清潔型', '梳毛、洗澡、照顧皮膚', ['ic_poodle', 'ic_maltese'], '貴賓犬・馬爾濟斯'], ['個別觀察與日常照護型', '吃飯、健康、每天記錄', ['ic_pom', 'ic_mutt'], '博美犬・米克斯']];
   /* 一張插圖＋文字的卡片；rev 讓插圖換到右邊，版面有變化 */
@@ -38,22 +38,22 @@ ${card('04', '每天怎麼玩？',
     `<div class="gd-leaf"><small>DAY 01 · 幼犬期</small><b>新家第一天</b><i class="gd-op on"><em>A</em>在安靜角落放好睡墊</i><i class="gd-op"><em>B</em>每天換地方給牠睡</i><i class="gd-op"><em>C</em>一直抱著牠不放</i></div><img class="gd-p2" src="${img('cvBed')}" alt="">`,
     `<ul class="gd-list"><li><b>1</b><span>讀一讀，<strong>今天發生了什麼事</strong>。</span></li>
 <li><b>2</b><span>看<strong>🎯 今天的任務</strong>，從 <strong>A、B、C</strong> 選一個。</span></li>
-<li><b>3</b><span>畫面角落會跳出<strong>💡 小知識</strong>，沒選到最好的做法時，也會告訴你<strong>更好的做法</strong>，然後<strong>翻到下一天</strong>。</span></li></ul>
+<li><b>3</b><span>畫面會跳出<strong>💡 小知識</strong>和數字的變化，也會告訴你<strong>更好的做法</strong>，然後<strong>翻到下一天</strong>。想看久一點，可以先按 <strong>⏸</strong>。</span></li></ul>
 <p class="gd-note">30 天裡有 22 天要選擇，另外 8 天是一小段故事，會自己翻頁。可以用上方的 ⏸、1×、2×、4× 暫停或加快。</p>`, 1)}
 
 ${card('05', '選完看看狗狗的變化',
-    `<div class="gd-kn"><span class="gd-kv">🌟 做得很好！</span><ol><li>❤️ 健康 +4</li><li>😊 心情 +4</li><li>🤝 信任感 +2</li></ol><i>自動翻到下一天 →</i></div>`,
+    `<div class="gd-kn"><span class="gd-kv">🌟 做得很好！</span><ol><li>❤️ 健康 +2</li><li>😊 心情 +3</li><li>🤝 信任感 +5</li></ol><i>自動翻到下一天 →</i></div>`,
     `<p>選完後，<b>健康、心情、信任感</b>的數字會跟著變，狗狗的樣子也會不一樣。</p>
-<p class="gd-note">選錯也沒關係！小知識會告訴你為什麼，最後的照顧準備報告也會告訴你哪裡可以做得更好。</p>`)}
+<p class="gd-note">每天學的事不一樣，變化的數字也不一樣。選錯只會少一點點，後面可以慢慢補回來！小知識會告訴你為什麼，最後的照顧準備報告也會告訴你哪裡可以做得更好。</p>`)}
 
 <section class="gd-c gd-pg gd-st"><div class="gd-tx"><span class="gd-n">06</span><h3>健康、心情、信任感是什麼？</h3></div>
 <div class="gd-stat">${STAT.map(([c, t, d, k]) => `<div style="--c:${c}"><i class="gd-si"><img src="${img(k)}" alt=""></i><b>${t}</b><span class="gd-bar"><i></i></span><p>${d}</p></div>`).join('')}</div>
-<p class="gd-note">數字掉到 40 以下，狗狗會沒精神喔。左邊的<b>「累計花費」</b>會記下你一共花了多少錢。</p></section>
+<p class="gd-note">數字只是提醒，不是分數，也不是越高就代表照顧得完美。左邊的<b>「累計花費」</b>會記下你一共花了多少錢。</p></section>
 
 ${card('07', '選擇會影響後面嗎？',
-    `<div class="gd-vs"><figure><img src="${img('cgP')}" alt=""><figcaption class="up">用心照顧<em>數字一起變高 ↑</em></figcaption></figure><figure><img src="${img('cgD')}" alt=""><figcaption class="dn">一直「晚點再說」<em>牠會越來越不開心 ↓</em></figcaption></figure></div>`,
+    `<div class="gd-vs"><figure><img src="${img('cgP')}" alt=""><figcaption class="up">用心照顧<em>數字一起變高 ↑</em></figcaption></figure><figure><img src="${img('cgD')}" alt=""><figcaption class="dn">沒注意牠的需要<em>牠可能會不安心 ↓</em></figcaption></figure></div>`,
     `<p><b>會！</b>每次的選擇都會一直累積到最後。</p>
-<p>選項下面會寫要<b>「花時間」</b>、<b>「花照顧狗狗的錢」</b>，還是<b>「晚點再說」</b>。想一想，哪個對狗狗最好？</p>`, 1)}
+<p>不過，一次沒選好<b>沒關係</b>，之後還有很多機會好好照顧牠。有些選項下面會寫<b>「會花照顧狗狗的錢」</b>，像是看醫生和美容。</p>`, 1)}
 
 
 ${card('08', '最後會得到什麼？',

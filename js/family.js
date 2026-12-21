@@ -266,7 +266,7 @@ ${pn ? `<p class="ptn">${pn}</p>` : ''}
   const FTa = [['feed', '每日餵食'], ['water', '更換飲水'], ['walk', '每天散步'], ['play', '陪伴與遊戲'], ['groom', '梳毛與清潔'], ['env', '環境整理'], ['vet', '安排看醫生']], FCc = ['#F09A55', '#6FA0C0', '#8FB59A', '#C99A3B', '#B58BC0', '#D9564A'];
   const FD = { mem: [{ id: 'm0', n: '我' }, { id: 'm1', n: '爸爸' }, { id: 'm2', n: '媽媽' }, { id: 'm3', n: '其他家人' }], nx: 4, as: {}, sel: null, warn: null, cp: 0 };
   /* 小朋友版：每項工作配一個圖示、每位家人配一個頭像 */
-  const FTE = { feed: '🍚', water: '💧', walk: '🦮', play: '🎾', groom: '🛁', env: '🧹', vet: '🏥' }, FME = { m0: '🧒', m1: '👨', m2: '👩', m3: '👵' }, famE = id => FME[id] || '🙂';
+  const /* v146 每項工作寫清楚：小朋友可以幫什麼、哪裡要大人負責 */ FTH = { feed: '你可以幫忙裝飯，種類和份量請大人確認', water: '你可以每天洗碗、換乾淨的水', walk: '你可以一起走，牽繩和安全由大人負責', play: '你可以陪牠玩，也要讓牠休息', groom: '你可以幫忙梳毛，洗澡、剪指甲找大人', env: '你可以收玩具，清潔劑由大人使用', vet: '由大人帶牠去，你可以幫忙記錄' }, FTB = ['feed', 'walk', 'groom', 'vet'], FTE = { feed: '🍚', water: '💧', walk: '🦮', play: '🎾', groom: '🛁', env: '🧹', vet: '🏥' }, FME = { m0: '🧒', m1: '👨', m2: '👩', m3: '👵' }, famE = id => FME[id] || '🙂';
   const FSL = 2, famMax = id => id == 'm0' ? Infinity : 2, famAt = t => FD.as[t] || [], famCnt = id => FTa.filter(t => famAt(t[0]).includes(id)).length,
     famN = id => (FD.mem.find(m => m.id == id) || { n: '?' }).n, famC = id => FCc[Math.max(0, FD.mem.findIndex(m => m.id == id)) % FCc.length],
     famDone = () => FTa.filter(t => famAt(t[0]).length).length;
@@ -280,11 +280,11 @@ ${pn ? `<p class="ptn">${pn}</p>` : ''}
   const famBody = () => {
     const n = famDone(), cnt = {}; FTa.forEach(t => famAt(t[0]).forEach(a => { cnt[a] = (cnt[a] || 0) + 1 }));
     const mx = Object.entries(cnt).sort((a, b) => b[1] - a[1])[0];
-    const note = n == 0 ? '👉 把家人卡片拖到工作格子裡（也可以先點卡片，再點格子）。' : n < 7 ? `加油！還有 ${7 - n} 項工作沒有人負責。` : (mx && mx[1] >= 4 ? `${famN(mx[0])}負責了 ${mx[1]} 項，好辛苦！找家人分擔一下吧。` : '🎉 7 項工作都有人負責了！記得和家人一起確認喔。');
-    return `<div class="ftop"><p class="lx">照顧狗狗是全家人的事！把每項工作交給家人吧。</p><span class="sc3">完成 ${n} / 7</span></div><div class="kprog" aria-hidden="true"><i style="width:${n / 7 * 100}%"></i></div>
+    const note = n == 0 ? '👉 把家人卡片拖到工作格子裡（也可以先點卡片，再點格子）。' : n < 7 ? `加油！還有 ${7 - n} 項工作沒有人負責。` : (mx && mx[1] >= 4 ? `${famN(mx[0])}負責了 ${mx[1]} 項，好辛苦！找家人分擔一下吧。` : FTB.some(t => famAt(t).every(x => x == 'm0')) ? `「${FTa.filter(t => FTB.includes(t[0]) && famAt(t[0]).every(x => x == 'm0')).map(t => t[1]).join('、')}」只有你一個人，記得再加一位大人喔！` : '🎉 7 項工作都有人負責了！記得和家人一起確認喔。');
+    return `<div class="ftop"><p class="lx">照顧狗狗是全家人的事！你可以幫忙，但不用一個人做完。養狗的錢、看醫生這些大事，要由大人負責。</p><span class="sc3">完成 ${n} / 7</span></div><div class="kprog" aria-hidden="true"><i style="width:${n / 7 * 100}%"></i></div>
 <div class="fadd"><input id="fadd" maxlength="4" placeholder="還有誰？例如：姊姊"><button class="tr2 sm" data-fa="add">加入</button></div>
 <div class="ftray">${FD.mem.map(m => `<div class="fcd ${FD.sel == m.id ? 'sel' : ''} ${famCnt(m.id) >= famMax(m.id) ? 'full' : ''}" data-mid="${m.id}" style="--c:${famC(m.id)}"><i class="fce">${famE(m.id)}</i><b>${m.n}</b><em class="fct">${m.id == 'm0' ? famCnt(m.id) + ' 項' : famCnt(m.id) + '/2'}</em>${m.id == 'm0' ? '' : `<button class="fx" data-fa="rm" data-id="${m.id}" aria-label="移除${m.n}">×</button>`}</div>`).join('')}</div>
-<div class="fgrid">${FTa.map((t, i) => { const a = famAt(t[0]); return `<div class="fsl ${a.length ? 'ok' : ''}" data-t="${t[0]}"><i class="fte">${FTE[t[0]]}</i><b>${t[1]}</b><div class="fdp">${a.map(x => `<span class="fas" style="--c:${famC(x)}">${famE(x)} ${famN(x)}<button data-fa="clr" data-t="${t[0]}" data-id="${x}" aria-label="取消${famN(x)}">×</button></span>`).join('')}${a.length ? a.length < FSL ? '<em>還能再放 1 人</em>' : '' : '<em>誰來負責？</em>'}</div></div>` }).join('')}</div>
+<div class="fgrid">${FTa.map((t, i) => { const a = famAt(t[0]); return `<div class="fsl ${a.length ? 'ok' : ''}" data-t="${t[0]}"><i class="fte">${FTE[t[0]]}</i><b>${t[1]}</b><small class="fth">${FTH[t[0]]}</small><div class="fdp">${a.map(x => `<span class="fas" style="--c:${famC(x)}">${famE(x)} ${famN(x)}<button data-fa="clr" data-t="${t[0]}" data-id="${x}" aria-label="取消${famN(x)}">×</button></span>`).join('')}${a.length ? a.length < FSL ? '<em>還能再放 1 人</em>' : '' : '<em>誰來負責？</em>'}</div></div>` }).join('')}</div>
 <p class="fnote ${FD.warn ? 'w' : ''}">${FD.warn || note}</p><div class="fbt"><button class="lk" data-fa="reset">重新分配</button><button class="lk" data-fa="copy">${FD.cp ? '已複製 ✓' : '複製分工表'}</button></div>`;
   };
   window.famStep = next => {
