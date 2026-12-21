@@ -1394,7 +1394,6 @@ details.lr5c>*:not(summary){margin-top:10px}
 /* v131 必修課的「未來飼養計畫／我的飼主準備程度」區塊和重新開始按鈕同名（.rpl），拿掉按鈕的游標與滑過放大，視窗固定不動 */
 .m3 .rpl,.m3 .rpl:hover{transform:none;transition:none;cursor:default}
 .m3 .rpl:hover svg{transform:none}
-/* v143 首頁房子圖層在所有物件後面：靠 app.js CVO 的順序（房子排第一個） */
 
 /* ===== v142 每一天的鏡頭與光線 ===== */
 .lf .scn .sl{transition:opacity .7s,background-size .9s ease,background-position .9s ease}
@@ -1424,5 +1423,6 @@ body{text-wrap:balance;line-break:strict}
 .m3 .pll button{border-radius:12px;border-width:1.5px;align-items:center;font:400 15px/1.55 var(--sans)}
 @media(max-width:700px){.m3 .plv{grid-template-columns:1fr}}.m3 .plr small{word-break:keep-all;overflow-wrap:anywhere}
 .ach-tb b{word-break:keep-all}
+/* v143 首頁房子圖層在所有物件後面：靠 app.js CVO 的順序（房子排第一個） */
 /* v143 還沒取名時，淡淡顯示預設名字 */
 .nm2::placeholder,.nm::placeholder{color:#16262F;opacity:.28;font-weight:500}
