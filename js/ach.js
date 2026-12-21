@@ -172,6 +172,8 @@
     const close = () => m.remove();
     m.addEventListener('click', e => { const t = e.target.closest('[data-ai]'); if (t) { const a = ALL.find(x => x.id == t.dataset.ai); m.querySelectorAll('[data-ai]').forEach(x => { x.classList.toggle('sel', x == t); x.setAttribute('aria-expanded', x == t) }); m.querySelector('.ach-dw').innerHTML = detail(a); return } });
     m.addEventListener('click', e => { if (e.target === m || e.target.closest('.ach-x')) close() });
+    /* 手機：說明浮在下方，點一下就收起來 */
+    m.querySelector('.ach-dw').addEventListener('click', () => { if (innerWidth <= 760) m.querySelectorAll('.sel').forEach(x => { x.classList.remove('sel'); x.setAttribute('aria-expanded', false) }) });
     m.querySelector('.ach-r').addEventListener('click', () => { if (confirm('要清除這台裝置上的所有徽章和階段收藏嗎？清除後就找不回來了喔。')) { got = {}; save(got); run.ids = []; badge(); close(); window.achOpen() } });
     m.addEventListener('keydown', e => { if (e.key == 'Escape') close() });
     document.body.append(m); m.querySelector('.ach-x').focus();

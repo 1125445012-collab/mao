@@ -68,7 +68,7 @@ ${card('08', '最後會得到什麼？',
   window.guideOpen = () => {
     if (document.querySelector('.gd-m')) return;
     const m = document.createElement('div'); m.className = 'ach-m gd-m'; m.setAttribute('role', 'dialog'); m.setAttribute('aria-modal', 'true'); m.setAttribute('aria-labelledby', 'gdt');
-    m.innerHTML = html();
+    m.innerHTML = html().replace(/ (\d+) (?=[\u4e00-\u9fff])/g, '\u00a0$1\u00a0'); /* 數字和單位不分兩行 */
     /* 看說明時暫停 30 天的日曆，關掉再恢復原本的速度 */
     const sp0 = typeof S != 'undefined' ? S.sp : null; if (sp0) S.sp = 0;
     const close = () => { m.remove(); if (sp0 && typeof S != 'undefined' && S.sp === 0) S.sp = sp0; btn.focus() };
@@ -78,7 +78,7 @@ ${card('08', '最後會得到什麼？',
     dots.innerHTML = pgs.map((_, i) => `<button type="button" aria-label="第 ${i + 1} 頁"></button>`).join('');
     let cur = 0, busy = 0;
     /* 翻頁：先讓目前這一頁完整翻過去（或淡出），翻完才顯示下一頁，不會先看到下一頁 */
-    const show = (i, dir) => { pgs[i].classList.add('on'); if (dir) pgs[i].classList.add(dir == 'nx' ? 'in-fd' : 'in-pv') };
+    const show = (i, dir) => { pgs[i].classList.add('on'); if (dir) pgs[i].classList.add(dir == 'nx' ? 'in-fd' : 'in-pv'); if (innerWidth <= 900 && window.fitPopups) fitPopups() };
     const go = (i, anim) => {
       if (i < 0 || i >= N || busy) return;
       const dir = i > cur ? 'nx' : 'pv', old = pgs[cur];
