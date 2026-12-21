@@ -64,7 +64,7 @@ maltese:{q:{},t:{0:'mtZ',4:'mtW',5:'mtZ',6:'mtZ',7:'mtZ'},d:'mtW',z:'mtZ',low:'m
 mutt:{q:{},t:{0:'mxZ',4:'mxH',5:'mxZ',6:'mxZ',7:'mxZ'},d:'mxS',z:'mxZ',low:'mxT',quiz:['mxT','mxS','mxT','mxH','mxS','mxS']},
 poodle:{q:{},t:{0:'pdZ',4:'pdR',5:'pdZ',6:'pdZ',7:'pdZ'},d:'pdS',z:'pdZ',low:'pdB',quiz:['pdR','pdS','pdB','pdR','pdS','pdS']}},
 /* SVG 在「一生」的高度（%）、半身圖（底邊貼齊畫面下緣）、原圖朝左要翻成朝右的 */
-SVH={shZ:22,shP:38,shL:57,shE:54,shA:54,shS:54,cgL:25,cgS:48,cgW:34,cgA:52,cgB:50,cgH:52,pmW:46,pmS:50,pmP:42,pmZ:28,pmH:44,pmA:54,gdS:50,gdT:44,gdR:44,gdK:17,mtW:44,mtA:40,mtZ:18,cgT:42,cgP:38,cgD:32,s2A:46,s2B:42,s2S:52,s2Z:19,mxS:50,mxT:42,mxH:48,mxZ:15,pdS:48,pdB:42,pdR:42,pdZ:16,shT:50,shH:34,shR:34,shRun:40,cgRun:36,pmRun:38,gdRun:42,mtRun:36,mxRun:37,pdRun:40},SVB=['shL','shE','shA','shS','cgA','cgB','cgH','pmA'],SVF=['shZ','shA','shS','cgL','cgS','cgW','cgA','cgB','pmW','pmS','pmP','pmZ','pmH','pmA'];
+SVH={shiba_play:41,corgi_play:38,corgi_sleep:20,husky_play:43,shZ:22,shP:38,shL:57,shE:54,shA:54,shS:54,cgL:25,cgS:48,cgW:34,cgA:52,cgB:50,cgH:52,pmW:46,pmS:50,pmP:42,pmZ:28,pmH:44,pmA:54,gdS:50,gdT:44,gdR:44,gdK:17,mtW:44,mtA:40,mtZ:18,cgT:42,cgP:38,cgD:32,s2A:46,s2B:42,s2S:52,s2Z:19,mxS:50,mxT:42,mxH:48,mxZ:15,pdS:48,pdB:42,pdR:42,pdZ:16,shT:50,shH:34,shR:34,shRun:40,cgRun:36,pmRun:38,gdRun:42,mtRun:36,mxRun:37,pdRun:40},SVB=['shL','shE','shA','shS','cgA','cgB','cgH','pmA'],SVF=['shZ','shA','shS','cgL','cgS','cgW','cgA','cgB','pmW','pmS','pmP','pmZ','pmH','pmA'];
 /* 其他六種狗：NPH 各姿態原圖高度（決定大小比例）、NPQ 題目→姿態、NPT 純文字頁→姿態 */
 const NPH={mutt:{sleep:182,play:414,sad:396,stand:459,sit:463},golden:{sleep:194,play:394,sad:389,stand:444,sit:458},maltese:{sleep:202,play:393,sad:377,stand:407,sit:395},poodle:{sleep:216,play:374,sad:372,stand:449,sit:454},pom:{sleep:267,play:398,sad:394,stand:436,sit:445},husky:{sleep:231,stand:420,sit:422,walk:345,run:360}},
 /* 個別犬種多出來的姿態：哈士奇的 walk 散步（跟柴犬牽繩圖用在同樣的題目） */
@@ -87,28 +87,27 @@ Object.assign(SCN,D.C4S);Object.entries(D.C4P).forEach(([id,p])=>{NPQ[id]=PM[p];
    貴賓：pdR 站、pdB 回頭看（身上的毛）、pdS 坐、pdZ 睡　馬爾濟斯：mtW 站、mtA 不舒服、mtZ 睡
    博美：pmH 和家人互動、pmS 坐、pmW 站、pom_stand 正面站、pmP 玩球、pmZ 睡狗床、pom_sleep 趴著、pmA 嚇到
    米克斯：mxT 歪頭看、mxS 坐、mxH 開心、mxZ 睡
+   v142 同一種狗不連續兩天用同一張圖；柴犬、馬爾濟斯等缺少的動作（邀玩、坐、低落）用「狗狗姿態_去背」的同犬種插圖補上。
    v130 再對一次文件（120 天的事件名稱、敘述、背景都一致），調整 8 天的動作：黃金 D4 新環境、D14 在家找零食改站著看；哈士奇 D14 改站；
    貴賓 D11 外出回來、D15 整理好改站；馬爾濟斯 D6 例行看耳朵改站、D23 高齡不耐久站改不舒服；米克斯 D12 觀察便便改歪頭看 */
 const C4D={
-husky:'stand stand sit walk walk sleep walk sit walk stand walk walk sit stand sleep sit walk walk sit sleep sit sit walk walk stand stand sit sleep sit sleep',
-golden:'gdR gdR gdT gdR gdR gdK gdT gdS gdT gdR gdT gdT gdT gdR gdK gdS gdR gdT gdR gdK gdS gdS gdR gdR gdR gdR gdS gdK gdS gdK',
-shiba:'shH s2B s2A s2S shA shT s2S s2A shL shS shT shR shS shP shE s2A shL s2B shA shS shS shT s2S shL shH shT shP s2A shE s2Z',
-corgi:'cgL cgA cgT cgS cgA cgS cgB cgT cgW cgD cgS cgP cgD cgL cgH cgT cgW cgT cgA cgD cgD cgS cgS cgT cgL cgS cgL cgT cgH cgL',
-poodle:'pdR pdB pdS pdR pdS pdS pdS pdS pdB pdS pdR pdS pdS pdS pdR pdS pdB pdR pdR pdS pdB pdS pdS pdB pdB pdZ pdS pdB pdS pdZ',
-maltese:'mtW mtW mtW mtW mtA mtW mtW mtW mtA mtW mtW mtW mtW mtA mtW mtW mtA mtW mtW mtW mtA mtW mtA mtA mtA mtZ mtW mtA mtW mtZ',
-pom:'pmH pmS pmW pmW pmZ pmP pmH pmS pmS pmW pom_stand pmW pom_sleep pmZ pmS pmS pmP pmH pom_sleep pmS pmA pmS pmW pmW pom_stand pmZ pmS pmZ pmS pmH',
-mutt:'mxT mxS mxT mxT mxZ mxH mxS mxS mxS mxT mxT mxT mxZ mxZ mxS mxS mxH mxT mxZ mxS mxT mxS mxT mxT mxT mxZ mxS mxZ mxS mxZ'};
+husky:'stand walk play stand walk sleep play sit walk stand run play walk stand sit stand walk run play sleep stand sit walk stand sit walk sit sleep stand sleep',
+golden:'gdS gdR golden_play gdT gdR gdK golden_play gdS gdT gdR gdRun golden_play gdT gdR gdS gdT gdR gdRun golden_play gdK gdR gdS gdR gdT gdS gdR gdS gdK gdT gdK',
+shiba:'shH s2B s2A s2S s2A shT shP s2B shRun s2A s2S shiba_play shZ shP shT s2A s2S s2B s2A shP s2B shT s2S s2A shH shT shZ s2B s2S s2Z',
+corgi:'cgL cgT cgD cgS cgT cgS cgP cgT cgRun cgD cgS corgi_play cgD cgL cgP cgT cgP cgT cgRun cgD cgL cgS cgT cgD cgL cgS corgi_sleep cgT cgP cgL',
+poodle:'pdR pdB pdS pdR pdS pdB pdR pdS pdB pdS pdR pdS pdB pdS poodle_play pdS pdB pdR pdB pdS pdR pdS pdZ pdB poodle_sad pdZ pdS pdB pdS pdZ',
+maltese:'mtW maltese_sit mtW maltese_stand mtA maltese_sit mtW maltese_sit mtA maltese_sit maltese_stand maltese_sit mtW maltese_sit maltese_play mtW mtA maltese_sit mtW maltese_sit mtA maltese_sit mtZ mtW mtA mtZ maltese_sit mtA mtW mtZ',
+pom:'pmH pmW pmS pom_stand pmZ pom_play pmH pmS pmW pmS pom_stand pmW pom_sleep pmZ pmS pmW pmRun pmH pom_sleep pmS pmW pmH pom_stand pmS pmW pmZ pmS pom_sleep pmH pmZ',
+mutt:'mxT mxH mxS mxT mxZ mutt_play mxS mxT mxS mxH mxS mxT mutt_sad mxZ mxS mxH mxRun mxT mutt_sad mxS mxT mxS mxH mxS mxT mxZ mxS mxZ mxH mxZ'};
 Object.entries(C4D).forEach(([k,s])=>{const b=Object.keys(B).find(n=>B[n].k==k),c=b&&D.C4[C4K(b)];if(!c)return;s.split(' ').forEach((p,i)=>{const id=c.ids[i];if(!id)return;if(SVP[k])SVP[k].q[id]=p;else NPX[k].q[id]=p})})}
 /* v136 跑步插圖：用在狗狗會跑起來的那幾天（追球、接球、精力滿滿、到戶外、遇見其他狗狗、活動量），和評估第 4 題（遊戲區） */
-{const RUN={husky:'run',golden:'gdRun',shiba:'shRun',corgi:'cgRun',pom:'pmRun',mutt:'mxRun',maltese:'mtRun',poodle:'pdRun'},
-RUND={husky:[11,12,18],golden:[11,12,18],corgi:[8,18],shiba:[18],pom:[17],mutt:[17]};
-Object.entries(RUN).forEach(([k,p])=>{if(SVP[k])SVP[k].quiz[3]=p;const b=Object.keys(B).find(n=>B[n].k==k),c=b&&D.C4&&D.C4[C4K(b)];if(c)(RUND[k]||[]).forEach(d=>{const id=c.ids[d-1];if(!id)return;if(SVP[k])SVP[k].q[id]=p;else NPX[k].q[id]=p})})}
+{const RUN={husky:'run',golden:'gdRun',shiba:'shRun',corgi:'cgRun',pom:'pmRun',mutt:'mxRun',maltese:'mtRun',poodle:'pdRun'};
+Object.entries(RUN).forEach(([k,p])=>{if(SVP[k])SVP[k].quiz[3]=p})}
 /* v138「一生」不用半身圖（只有頭和胸口、像飄在日期列上），全部換成同一隻狗的全身插圖：
    先依當天任務指定，其餘（心情低落、其他事件）用 BFULL 對照。評估題、取名卡的半身圖不變。 */
 {const BFULL={shA:'s2A',shL:'s2B',shS:'s2S',shE:'s2S',shF:'s2S',cgA:'cgT',cgB:'cgS',cgH:'cgP',pmA:'pmS'},
-BDAY={shiba:{t05:'s2A',t09:'s2B',t10:'s2A',t13:'shZ',t15:'shT',t17:'s2S',t19:'s2A',t20:'s2S',t21:'s2A',t24:'s2B',t29:'s2S'},
-corgi:{t02:'cgS',t05:'cgT',t07:'cgS',t15:'cgP',t19:'cgT',t29:'cgS'},pom:{o21:'pmW'}},F=p=>BFULL[p]||p;
-Object.entries(SVP).forEach(([k,v])=>{Object.assign(v.q,BDAY[k]||{});Object.keys(v.q).forEach(i=>v.q[i]=F(v.q[i]));Object.keys(v.t).forEach(i=>v.t[i]=F(v.t[i]));v.d=F(v.d);v.z=F(v.z);v.low=F(v.low)})}
+F=p=>BFULL[p]||p;
+Object.entries(SVP).forEach(([k,v])=>{Object.keys(v.q).forEach(i=>v.q[i]=F(v.q[i]));Object.keys(v.t).forEach(i=>v.t[i]=F(v.t[i]));v.d=F(v.d);v.z=F(v.z);v.low=F(v.low)})}
 let SEQ=[];
 function shuf(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a}
 /* 學習脈絡：PRE 列出「要先學過哪幾件事，才會遇到這件事」。同一階段內仍隨機排序，但一定先教觀念、再出現問題。
@@ -234,9 +233,9 @@ const SUN=`<circle cx="99" cy="21" r="9" fill="#F3B15E"/>${Array.from({length:8}
 DUSK='<path d="M84 28A14 14 0 0 1 112 28Z" fill="#E07A2E"/><rect x="80" y="28" width="36" height="4" rx="2" fill="#C65A1E"/>',
 MOON='<circle cx="99" cy="21" r="16" fill="#1E3440"/><circle cx="97" cy="22" r="9" fill="#F6C46E"/><circle cx="102" cy="18" r="8" fill="#1E3440"/>';
 const CASE='<rect x="16" y="46" width="66" height="54" rx="9" fill="#DE7228"/><rect x="35" y="33" width="28" height="16" rx="6" fill="none" stroke="#16262F" stroke-width="5"/><rect x="16" y="64" width="66" height="7" fill="#C2652A"/><circle cx="30" cy="102" r="4" fill="#16262F"/><circle cx="68" cy="102" r="4" fill="#16262F"/>',
-QM=(x,y,c)=>`<circle cx="${x}" cy="${y}" r="17" fill="${c}"/><text x="${x}" y="${y+9}" text-anchor="middle" font-size="26" font-weight="900" fill="#fff" font-family="sans-serif">?</text>`,
+QM=(x,y,c)=>`<circle cx="${x}" cy="${y}" r="17" fill="${c}"/><text x="${x}" y="${y+9}" text-anchor="middle" font-size="26" font-weight="700" fill="#fff" font-family="sans-serif">?</text>`,
 OK='<circle cx="94" cy="88" r="17" fill="#4A8659"/><path d="M85 88l6 7 12-13" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>',
-COIN=(x,y)=>`<circle cx="${x}" cy="${y}" r="12" fill="#F3B15E" stroke="#CF8F50" stroke-width="3"/><text x="${x}" y="${y+5}" text-anchor="middle" font-size="14" font-weight="900" fill="#9A5A1E" font-family="sans-serif">$</text>`,
+COIN=(x,y)=>`<circle cx="${x}" cy="${y}" r="12" fill="#F3B15E" stroke="#CF8F50" stroke-width="3"/><text x="${x}" y="${y+5}" text-anchor="middle" font-size="14" font-weight="700" fill="#9A5A1E" font-family="sans-serif">$</text>`,
 TREE=(x,y)=>`<rect x="${x-2}" y="${y}" width="5" height="14" fill="#5F7A3A"/><circle cx="${x}" cy="${y-4}" r="11" fill="#7C9A68"/>`;
 const IC={budget:{1:svg('<path d="M14 22h80a10 10 0 0 1 10 10v42a10 10 0 0 1-10 10H50L30 102V84H14A10 10 0 0 1 4 74V32a10 10 0 0 1 10-10z" fill="#E4D9C4"/>'+QM(54,53,'#8E9EA3')),2:svg('<ellipse cx="56" cy="76" rx="40" ry="27" fill="#E8A3A0"/><polygon points="30,56 36,38 48,52" fill="#D9837F"/><ellipse cx="96" cy="74" rx="8" ry="10" fill="#D9837F"/><circle cx="76" cy="66" r="3.5" fill="#16262F"/><rect x="44" y="49" width="22" height="5" rx="2.5" fill="#9E5A57"/><rect x="30" y="96" width="9" height="12" fill="#D9837F"/><rect x="70" y="96" width="9" height="12" fill="#D9837F"/>'+COIN(55,26)),3:svg(pp(36,1.15,...OR)+pp(72,1.15,...SL)+COIN(96,34)),4:svg('<rect x="14" y="20" width="62" height="86" rx="6" fill="#F0C48C"/><rect x="32" y="14" width="26" height="12" rx="4" fill="#62767E"/>'+[44,64,84].map(y=>`<path d="M23 ${y}l5 5 9-10" stroke="#4A8659" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="42" y="${y-2}" width="26" height="5" rx="2.5" fill="#CF8F50"/>`).join('')+BC(2).replace(/(\d+),(\d+)/g,(m,x,y)=>`${+x*.6+48},${+y*.6+44}`))},share:{1:svg(SQ(['#DE7228','#DE7228','#DE7228','#DE7228'])),2:svg(SQ(['#DE7228','#62767E','#DE7228','#62767E'])),3:svg(SQ(['#DE7228','#62767E','#E8A058','#DE7228'])),4:svg(SQ(['#DE7228','#62767E','#E8A058',null]))},home:{small:svg('<polygon points="20,58 62,58 62,106 20,106" fill="#E8A058"/><polygon points="62,58 98,44 98,92 62,106" fill="#D9722A"/><polygon points="20,58 56,44 98,44 62,58" fill="#F0C48C"/><rect x="42" y="84" width="12" height="22" fill="#16262F"/><rect x="26" y="66" width="11" height="9" fill="#fff"/><rect x="43" y="66" width="11" height="9" fill="#fff"/><rect x="26" y="82" width="11" height="9" fill="#fff"/><rect x="0" y="106" width="120" height="12" fill="#62767E"/><rect x="8" y="111" width="14" height="3" fill="#fff"/><rect x="40" y="111" width="14" height="3" fill="#fff"/><rect x="72" y="111" width="14" height="3" fill="#fff"/><rect x="104" y="111" width="14" height="3" fill="#fff"/>'),
 elevator:svg('<polygon points="22,26 56,26 56,108 22,108" fill="#8CA0AA"/><polygon points="56,26 80,14 80,96 56,108" fill="#5F7685"/><polygon points="22,26 46,14 80,14 56,26" fill="#D8CDB4"/>'+ws(28,34,6)+'<polygon points="70,108 120,96 120,112 70,114" fill="#A3B987"/>'+TREE(102,86)),
@@ -442,6 +441,20 @@ TPOS=(()=>{const B=[.19,.86,1],P={bed:'a06 a28 t14 t25 t28 g30 o05 o13 o14 o26',
 '.26,.88,.9':'a13 t10','.5,.9,.9':'a17 a23 t09 t24 o12',
 '.36,.97,.9':'g07 g26 g29','.28,.95,.85':'g08 g27'},o={};
 Object.entries(P).forEach(([p,ids])=>{const v=p=='bed'?B:p.split(',').map(Number);ids.split(' ').forEach(i=>o[i]=v)});return o})(),SIMG={train:[2000,1761],iplay:[2000,1761],entry:[2000,1761],htrain:[2000,1761],walk:[2000,1761],hgroom:[2000,1761],salon:[2000,1761]};
+/* v142 每一天的鏡頭和光線：同一張場景圖，依任務拉近到不同角落（狗床、碗旁、門口…），並換成當天的時間、天氣或心情的顏色，連續幾天看起來不會一樣。
+   寫法「光線:放大倍率[:F 場景左右相反][:x,腳y,大小]」；F 只用在戶外、浴室、美容、診所、飲食區，客廳和玄關方向固定。 */
+const SHOT=(()=>{const o={};Object.entries({
+a:'am:1 noon:1.4::.76,.92,.9 rose:1.25 am:1.15 leaf:1.4 night:1.5 gold:1 sky:1.1 noon:1.2:F dusk:1 noon:1.1 gold:1.35:F hot:1 cosy:1.35 cosy:1.2 am:1.3::.6,.9,.9 leaf:1:F dusk:1.25:F rain:1 dusk:1.3 mint:1.3 grey:1.35 dusk:1.2 am:1.2 day:1.4 gold:1.15 mint:1:F night:1.5 rose:1.2 cosy:1.5',
+t:'am:1 noon:1.4::.74,.92,.9 mint:1.5 cosy:1.2 grey:1.2 noon:1.1 gold:1 leaf:1.1 am:1 dusk:1.2:F rose:1.3 gold:1.2 grey:1.45 dusk:1.5 mint:1 am:1.2 noon:1 leaf:1.3:F dusk:1.25 gold:1.35::.76,.93,.9 grey:1.4 noon:1.3 day:1.3 dusk:1 night:1.4 rose:1.1 night:1.15 cosy:1.3::.7,.93,.9 rose:1 cosy:1.5',
+g:'am:1 rose:1 gold:1.3:F mint:1.3 sky:1 leaf:1.4:F noon:1.1 rose:1.1 grey:1.35:F am:1.15 dusk:1.2 sky:1.1 cosy:1.35 mint:1:F gold:1 am:1.3:F leaf:1.4 noon:1.25:F grey:1.2 mint:1.4:F grey:1.35 noon:1 dusk:1.2:F gold:1.4 grey:1.5 mint:1.2 dusk:1.1 leaf:1.15:F rose:1.3:F night:1.4',
+o:'am:1 gold:1.1 sky:1.35:F mint:1.5 night:1.5 noon:1 rose:1.3 sky:1 am:1.3:F mint:1.1 leaf:1.25:F leaf:1 grey:1.35 dusk:1.5 gold:1.35 am:1 dusk:1.1 grey:1.5 dusk:1.3:F mint:1:F night:1.1 noon:1.4 cosy:1.15 sky:1.3:F am:1.3 night:1.4 sky:1.2 gold:1.4 rose:1.1 cosy:1.5'
+}).forEach(([k,s])=>s.split(' ').forEach((x,i)=>{const [m,z,f,p]=x.split(':');o[k+String(i+1).padStart(2,'0')]={m,z:1+(z-1)*.7,f:f=='F',p:p?p.split(',').map(Number):null}}));return o})(),
+/* 光線：[疊色, 混合方式] */
+MOOD={am:'linear-gradient(200deg,#FFF0C8 0%,#FFF9EC 45%,#EBF4F9 100%)',noon:'linear-gradient(180deg,#F7FCFF 0%,#FFFEF4 100%)',gold:'linear-gradient(160deg,#FFE9B6 0%,#FFF4D9 60%,#FFEBC8 100%)',dusk:'linear-gradient(180deg,#F9CAAD 0%,#FFE4C8 50%,#F0D4D7 100%)',night:'linear-gradient(180deg,#AEBADB 0%,#C3C8E5 55%,#D9D1E4 100%)',rain:'linear-gradient(180deg,#C3CFD8 0%,#D7E0E6 100%)',grey:'linear-gradient(180deg,#D6DBE6 0%,#E7E6EC 100%)',hot:'linear-gradient(180deg,#FFE0A2 0%,#FFEEC2 45%,#FFD6B1 100%)',cosy:'radial-gradient(circle at 18% 25%,#FFF5D6 0%,#F9DDB6 45%,#E4C3AB 100%)',mint:'linear-gradient(180deg,#DCF1E9 0%,#F2FAF5 100%)',sky:'linear-gradient(180deg,#D6E9F6 0%,#F0F8FC 100%)',rose:'linear-gradient(180deg,#FCE0E0 0%,#FFF2EC 100%)',leaf:'linear-gradient(180deg,#E4F1C8 0%,#F6FAE5 100%)'},
+/* 日曆頁上的時間文字跟著光線走 */
+MDM={am:'早晨',leaf:'早晨',mint:'早晨',sky:'早晨',noon:'午後',gold:'午後',rose:'午後',grey:'午後',hot:'午後',day:'午後',rain:'雨天',dusk:'黃昏',cosy:'夜晚',night:'夜晚'},
+/* 回憶錄、報告的小照片用同一天的光線和角落 */
+shotBg=(id,sn,url,mn=1.25)=>{const h=(D.C4S||{})[id]==sn&&SHOT[id],u=url||A[sn]||A.home;if(!h)return `background-image:url(${u})`;const p=h.p||TPOS[id]||DPOS[sn]||DPOS.home,g=MOOD[h.m];return `background-image:${g?g+',':''}url(${u});background-size:${g?'100% 100%,':''}${Math.round(Math.max(mn,h.z)*100)}% auto;background-position:${g?'0 0,':''}${Math.round(p[0]*100)}% 84%;background-blend-mode:multiply`};
 /* v128 狗狗跟著四個階段長大：體型（幼犬小一點，長大後正常）、場景光線（早晨→白天→午後→黃昏）、高齡期毛色變淡、動作變慢；
    客廳（home）出現那個階段會用到的生活用品（assets/props，來自「插圖小物件」）；換階段時，場景上方淡入一行階段說明（不用多按）。 */
 const GROW=[.76,.9,1,1],GSTG=[['STAGE 01','剛到家，還在認識環境','🏠'],['STAGE 02','開始建立生活習慣','⏰'],['STAGE 03','一起學習照顧與健康管理','🩺'],['STAGE 04','進入老年，照顧方式也跟著改變','🌙']],
@@ -450,12 +463,16 @@ function grow(si,sn){const sc=$('#scn');if(!sc)return;sc.dataset.g=si;
 
 if(S.gs!==si){const first=S.gs==null;S.gs=si;const g=$('#gst');if(g){{const hb=$('.hud9'),sr=sc.getBoundingClientRect();if(hb){const r=hb.getBoundingClientRect();g.style.top=Math.round(Math.max(12,r.bottom-sr.top+10))+'px'}}g.innerHTML=`<small>${GSTG[si][2]} ${SH[si]}・${GSTG[si][0]}</small><b>${GSTG[si][1]}</b>`;g.classList.remove('on');void g.offsetWidth;g.classList.add('on');clearTimeout(grow.t);grow.t=setTimeout(()=>g.classList.remove('on'),first?3600:4200)}}}
 function placeDog(sn,np){const sc=$('#scn'),dw=$('#dw'),im=dw&&$('img',dw);if(!sc||!im)return;
-const k0=B[S.b].k,z=np==(SVP[k0]&&SVP[k0].z)||/_sleep$/.test(np),tid=(SEQ[S.pi]||{}).id,tp=tid&&D.C4S&&D.C4S[tid]==sn&&TPOS[tid],[u,v,k]=(z&&DPOSZ[sn])||tp||DPOS[sn]||DPOS.home,bust=dw.dataset.bust=='1';
-dw.style.height=(parseFloat(nph(np,46))*k*(bust?.82:1)*GROW[sg(S.day)]).toFixed(1)+'%';
-const go=()=>{const W=sc.clientWidth,H=sc.clientHeight;if(!W||!H)return;const [iw,ih]=SIMG[sn]||[2079,1831],s=Math.max(W/iw,H/ih),ox=(W-iw*s)/2,oy=(H-ih*s)*.84,
+const k0=B[S.b].k,z=np==(SVP[k0]&&SVP[k0].z)||/_sleep$/.test(np),tid=(SEQ[S.pi]||{}).id,own=tid&&D.C4S&&D.C4S[tid]==sn,sh=(own&&SHOT[tid])||{z:1},tp=own&&(sh.p||TPOS[tid]),[u0,v,k]=(z&&DPOSZ[sn])||tp||DPOS[sn]||DPOS.home,u=sh.f?1-u0:u0,Z=sh.z,bust=dw.dataset.bust=='1';
+dw.style.height=(parseFloat(nph(np,46))*k*Math.sqrt(Z)*(bust?.82:1)*GROW[sg(S.day)]).toFixed(1)+'%';dw.dataset.f=sh.f?1:'';sc.dataset.m=sh.m||'';
+{const gl=$('.glt',sc);if(gl){const m=MOOD[sh.m];gl.style.background=m||'';gl.style.mixBlendMode=m?'multiply':''}}
+const go=()=>{const W=sc.clientWidth,H=sc.clientHeight;if(!W||!H)return;const [iw,ih]=SIMG[sn]||[2079,1831],s=Math.max(W/iw,H/ih)*Z,
 sr=sc.getBoundingClientRect(),hb=$('.hud9'),tb=$('.tkb9'),st=$('#hud');
 let top=8,bot=H-8;if(hb){const r=hb.getBoundingClientRect();top=Math.max(top,r.bottom-sr.top+6)}
 [tb,st].forEach(e=>{if(!e)return;const r=e.getBoundingClientRect();if(r.width&&r.top-sr.top>H*.5)bot=Math.min(bot,r.top-sr.top-6)});
+/* 鏡頭：以狗狗站的位置為中心拉近，圖一定蓋滿畫面 */
+const cl=(v,a,b)=>Math.max(a,Math.min(b,v)),ox=Z>1?cl(W/2-u*iw*s,W-iw*s,0):(W-iw*s)/2,oy=Z>1?cl(bot-10-v*ih*s,H-ih*s,0):(H-ih*s)*.84,sl=$('.sl[data-s="'+sn+'"]',sc);
+if(sl){sl.style.backgroundSize=(iw*s).toFixed(1)+'px '+(ih*s).toFixed(1)+'px';sl.style.backgroundPosition=(sh.f?W-iw*s-ox:ox).toFixed(1)+'px '+oy.toFixed(1)+'px';sl.style.transform=sh.f?'scaleX(-1)':''}
 const ih2=im.offsetHeight||dw.offsetHeight,iw2=im.naturalWidth&&im.naturalHeight?ih2*im.naturalWidth/im.naturalHeight:im.offsetWidth;
 let x=ox+u*iw*s-iw2/2,y=oy+v*ih*s;x=Math.max(8,Math.min(W-iw2-8,x));y=Math.min(bot,Math.max(top+ih2,y));
 /* 桌機的健康／心情數值卡在左上：狗狗頭太高、又太靠左時往右挪，不被數值卡蓋住 */
@@ -476,7 +493,7 @@ $('#dw').className='dogw '+(S.happy<40||S.health<40?'sad':S.happy>=75?'hp':'')}
 function pop(i,v,t,cls){const c=$$('#hud>div')[i];$$('u',c).forEach(x=>x.remove());if(v)c.insertAdjacentHTML('beforeend',`<u class="${cls||(v>0?'p':'n')}">${t||(v>0?'+':'−')+Math.abs(v)}</u>`)}
 const ORN='<svg class="orn" viewBox="0 0 200 70" aria-hidden="true"><polygon points="0,70 50,18 90,70" fill="#9FA34F"/><polygon points="50,18 90,70 30,70" fill="#7E8A3C"/><polygon points="70,70 120,28 170,70" fill="#F09A55"/><polygon points="120,28 170,70 110,70" fill="#D9722A"/><polygon points="140,70 175,40 200,70" fill="#EF8F78"/></svg>';
 function leaf(pi){const it=SEQ[pi],d=it.d,el=document.createElement('article');el.className='leaf';const si=sg(d),q=it.t=='q'?EV(it.id):null,sd=0,bn=B[S.b].n,
-hdr=(ic,tp)=>`<div class="lh"><div><div class="ic">${ic}</div><div class="mt">${SG[si][0]} · DAY ${FS[si]}–${SG[si][2]}</div><div class="tm ${sd?'sd':''}">${sd?'● 突然發生的事情':'◐ '+MD[d%4]} · ${tp}</div></div><div class="dy${it.t=='t'?' gh':''}"><small>DAY</small><b>${String(d).padStart(2,'0')}</b></div></div>`;
+hdr=(ic,tp)=>`<div class="lh"><div><div class="ic">${ic}</div><div class="mt">${SG[si][0]} · DAY ${FS[si]}–${SG[si][2]}</div><div class="tm ${sd?'sd':''}">${sd?'● 突然發生的事情':'◐ '+(MDM[(SHOT[it.id]||{}).m]||MD[d%4])} · ${tp}</div></div><div class="dy${it.t=='t'?' gh':''}"><small>DAY</small><b>${String(d).padStart(2,'0')}</b></div></div>`;
 if(it.t=='f'){const sc=(S.health+S.happy)/2,ln=sc>=75?'牠的一生沒有什麼大事，只是每一天，你都把牠放在心上。':sc>=50?'這一生裡有幾次你慢了一步，但你一直在，牠都看見了。':'這段路比你想的還要辛苦。這不是失敗：陪一隻狗走完一生，本來就不簡單。';
 el.innerHTML=`${hdr('★','回顧')}<h2>${S.name} 的一生</h2><p class="sc">${ln}</p><div class="btns"><button class="tr2" data-a="memo">翻開我們的回憶錄 →</button></div>`;return el}
 if(it.t=='t'){const x=it.x||D.t[it.i],tp=it.x?it.x.tip:(D.tip||[])[it.i];el.dataset.k='t';el.dataset.du=it.x?(it.d>=29?9000:7000):it.i>=6?9000:tp?7000:3600;el.innerHTML=`${hdr(x.ic,x.tp)}<div class="tw"><h2 class="tt2">${x.t}</h2><p class="tb">${fill(x.b)}</p>${tp?`<p class="ttip"><b>小知識</b>${fill(tp)}</p>`:''}</div>${ORN}<div class="pz"></div>`;return el}
@@ -718,7 +735,7 @@ SCI={home:A.home,park:A.park,play:A.play,clinic:A.clinic,bath:A.bath,dine:A.dine
 n=pool.length,
 bub=h=>{const r=fill(h.o.result||'').split(/[，。]/)[0];return r.length>14?r.slice(0,14)+'…':r},
 agef=h=>AGE[Math.min(h.d,30)-1]+' 歲・'+SH[sg(h.d)],
-img=(h,s)=>SCI[s]?`<div class="phi" style="background-image:url(${SCI[s]})"></div>`:`<div class="phi">${HOME}</div>`,
+img=(h,s)=>SCI[s]?`<div class="phi" style="${shotBg(h.e.id,s,SCI[s])}"></div>`:`<div class="phi">${HOME}</div>`,
 pol=(h,i,big)=>{const g=gr(h),s=sc(h),dc=['#C2473B','#D9A03B','#3E8E63'][g];return `<div class="pl${big?' big':''}" ${big?'':`data-i="${i}" role="button" tabindex="0" aria-label="放大查看 DAY ${h.d}"`}><div class="ph" data-s="${s}">${img(h,s)}${(np=>`<img src="${A[np]}" style="width:auto;height:${nph(np,58)}" alt="">`)(npose({t:'q',id:h.e.id},s))}<span class="bb">${bub(h)}</span></div><div class="pc"><div class="pr"><b>DAY ${String(h.d).padStart(2,'0')}</b><em>${agef(h)}</em></div><span class="pt">${h.e.title}</span><span class="po"><i style="background:${dc}"></i>${fill(h.o.label)}</span></div></div>`},
 cardW=h=>0,
 cats=Object.keys(AB).map(k=>({k,rows:H.filter(h=>(h.e.options.find(o=>o.ability)||{}).ability==k)})).filter(c=>c.rows.length),
@@ -728,7 +745,7 @@ vd=good/tot>=.7?'大部分時候，你都選了對狗狗比較好的做法。你
 m=document.createElement('div');m.className='mm';
 m.innerHTML=nav(3)+`<button class="mx" data-m="x" aria-label="返回">← 返回</button>
 <section class="m1"><div class="m1h"><div><small>MEMORIES · ${S.name} 的回憶錄</small><h2>${S.name} 的回憶</h2><p>${B[S.b].n0||S.b}・${AGE[29]} 歲・${pool.length} 張照片・點照片放大，按住左右拖曳或用箭頭移動。</p></div><div class="mctl"><button class="mbtn" data-m="prev" aria-label="往前">←</button><button class="mbtn" data-m="next" aria-label="往後">→</button></div></div>
-<div class="rpw" id="rpw"><div class="rp"><div class="pi"><img src="${A[dk]}" alt=""><b>${S.name}</b><small>${S.b}</small><span>DAY 01 來到家裡・一起生活 30 天・累計花費 NT$ ${Math.round(S.spent).toLocaleString()}</span></div>${pool.map((h,i)=>pol(h,i)).join('')}</div></div>
+<div class="rpw" id="rpw"><div class="rp"><div class="pi"><img src="${A[dk]}" alt=""><b>${S.name}</b><small>${S.b}</small><span><i class="nb">DAY 01 來到家裡・</i><i class="nb">一起生活 30 天</i><br><i class="nb">累計花費 NT$ ${Math.round(S.spent).toLocaleString()}</i></span></div>${pool.map((h,i)=>pol(h,i)).join('')}</div></div>
 <button class="tr2 mdn" data-m="dn">看看我照顧得怎麼樣 →</button></section>
 <section class="m2" id="m2">${(()=>{
 const pct=Math.round(good/tot*100),C=2*Math.PI*52,
@@ -736,7 +753,7 @@ hd=pct>=70?'你是很用心的小飼主':pct>=40?'你很用心，還可以更好
 /* 小朋友版：「做得好的地方」「可以再練習」都對應到真的經歷過的那一天 */
 dd2=d=>String(d).padStart(2,'0'),gL=H.filter(h=>gr(h)==2).slice(-3),nL=H.filter(h=>gr(h)<2).sort((x,y)=>gr(x)-gr(y)).slice(0,3),
 /* v93：做得好／可以再練習改成「那一天的場景圖＋狗狗＋DAY」的圖片卡片 */
-rkc=(h,t)=>{const s=sc(h),np=npose({t:'q',id:h.e.id},s);return `<figure class="rkc"><div class="rki" style="background-image:url(${SCI[s]||A.home})"><img src="${A[np]}" style="height:${nph(np,64)}" alt=""><em>DAY ${dd2(h.d)}</em></div><figcaption><b>${h.e.title}</b><span>${t}</span></figcaption></figure>`},
+rkc=(h,t)=>{const s=sc(h),np=npose({t:'q',id:h.e.id},s);return `<figure class="rkc"><div class="rki" style="${shotBg(h.e.id,s,SCI[s])}"><img src="${A[np]}" style="height:${nph(np,64)}" alt=""><em>DAY ${dd2(h.d)}</em></div><figcaption><b>${h.e.title}</b><span>${t}</span></figcaption></figure>`},
 gn=`<div class="rkid rkp2"><div class="rk ok"><h4>🌟 你做得好的地方</h4>${gL.length?`<div class="rkg">${gL.map(h=>rkc(h,`你選了「${fill(h.o.label)}」`)).join('')}</div>`:'<p>這次還沒有選到最好的做法，下次一定可以！</p>'}</div><div class="rk up"><h4>💪 可以再練習的地方</h4>${nL.length?`<div class="rkg">${nL.map(h=>{const b0=h.e.options.find(o=>o.ability)||h.e.options[0];return rkc(h,`下次可以「${fill(b0.label)}」`)}).join('')}</div>`:'<p>每一天你都選了很好的做法，太厲害了！</p>'}</div></div><p class="rwarn">🏠 這只是一次模擬，不是考試。健康、心情的數字也只是模擬，真正的照顧要看狗狗每天的樣子。真的要養狗，一定要先和家人好好討論、一起學習，也要全家一起負責喔！</p>`,
 bst=h=>h.e.options.find(o=>o.ability),
 stg=SH.map((nm,k)=>{const rows=H.filter(h=>sg(h.d)==k),g=rows.filter(h=>gr(h)==2).length,wr=rows.filter(h=>gr(h)<2).sort((x,y)=>gr(x)-gr(y))[0],bt=rows.find(h=>gr(h)==2),hl=wr||bt||rows[0];return{nm,rows,g,wr,hl}}).filter(x=>x.rows.length),
@@ -749,7 +766,7 @@ bar=(l,v)=>`<div class="mbr"><span>${l}</span><i><s style="width:${Math.max(4,Ma
 return `<nav class="ltb rtb" role="tablist"><button class="on" data-r="0"><b>01</b>總覽</button><button data-r="1"><b>02</b>四季與面向</button><button data-r="2"><b>03</b>推薦犬種</button></nav><div class="rpn on" data-p="0"><div class="eh"><div class="eh-l"><small>📋 我的照顧準備報告</small><h2>${S.name}<br>的一生。</h2><p>${S.b}・${AGE[29]} 歲・陪你走過 30 天。</p></div><div class="eh-r" style="background-image:url(${SCI.park})"><img src="${A[dk]}" alt=""></div></div>
 <div class="ens"><div><b>${AGE[29]}</b><small>歲・一生</small></div><div><b>${Math.round(S.spent).toLocaleString()}</b><small>累計花費 NT$（模擬）</small></div><div><b>${Math.round(S.trust)}</b><small>信任感</small></div><div><b>${good}<em> / ${tot}</em></b><small>用心的選擇</small></div></div><div class="evd"><div class="rg3"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52" fill="none" stroke="rgba(30,52,64,.14)" stroke-width="10"/><circle cx="60" cy="60" r="52" fill="none" stroke="#F09A55" stroke-width="10" stroke-linecap="round" stroke-dasharray="${(C*pct/100).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 60 60)"/></svg><b>${pct}<small>%</small></b></div><div><h3>${hd}。</h3><p>${vd.replace('下面的檢核表會告訴你，哪些地方值得再加強。','接著看看牠一生的四個季節，還有你在六個方面照顧得怎麼樣。')}</p><div class="evb">${bar('健康',S.health)}${bar('心情',S.happy)}</div></div></div>${gn}${lr5HTML()}<button class="tr2 rnx" data-r="1">看牠的四個季節 →</button></div>
 <div class="rpn" data-p="1"><div class="rbn" style="background-image:url(${SCI.park})"><img src="${A[dk]}" alt=""><div><small>A LIFE IN FOUR SEASONS</small><b>四季與六個面向</b></div></div><div class="sh2"><small>A LIFE IN FOUR SEASONS</small><h3>牠的一生，四個季節</h3></div>
-<div class="ssn">${stg.map((x,k)=>{const h=x.hl,sc0=sc(h),tx=x.wr?`「${h.e.title}」：${(bst(h)?'比較好的做法是「'+fill(bst(h).label)+'」':'再想一想')}`:`「${h.e.title}」：${fill(h.o.label)}，這個決定很好`;return `<figure class="sea"><div class="sph" style="background-image:url(${SCI[sc0]})"><img src="${A[dk]}" alt=""><em>${String(k+1).padStart(2,'0')}</em></div><figcaption><b>${x.nm}</b><span class="sdt">${Array.from({length:x.rows.length},(_,i)=>`<i class="${i<x.g?'on':''}"></i>`).join('')}</span><small>${x.g} / ${x.rows.length} 次理想做法</small><p>${tx}</p></figcaption></figure>`}).join('')}</div>
+<div class="ssn">${stg.map((x,k)=>{const h=x.hl,sc0=sc(h),tx=x.wr?`「${h.e.title}」：${(bst(h)?'比較好的做法是「'+fill(bst(h).label)+'」':'再想一想')}`:`「${h.e.title}」：${fill(h.o.label)}，這個決定很好`;return `<figure class="sea"><div class="sph" style="${shotBg(h.e.id,sc0,SCI[sc0],1.45)}"><img src="${A[npose({t:'q',id:h.e.id},sc0)]||A[dk]}" alt=""><em>${String(k+1).padStart(2,'0')}</em></div><figcaption><b>${x.nm}</b><span class="sdt">${Array.from({length:x.rows.length},(_,i)=>`<i class="${i<x.g?'on':''}"></i>`).join('')}</span><small>${x.g} / ${x.rows.length} 次理想做法</small><p>${tx}</p></figcaption></figure>`}).join('')}</div>
 <div class="sh2"><small>CARE BALANCE</small><h3>六個照顧面向</h3></div>
 ${(cs=>{const N=cs.length,cx=190,cy=165,R=100,pt=(i,r)=>{const t=-Math.PI/2+i*2*Math.PI/N;return [cx+r*Math.cos(t),cy+r*Math.sin(t)]},val=cs.map(c=>c.n?c.g/c.n:0),poly=r=>cs.map((_,i)=>pt(i,r).map(n=>n.toFixed(1)).join(',')).join(' '),vp=val.map((v,i)=>pt(i,R*Math.max(.04,v)));return `<div class="rdr"><svg viewBox="0 0 380 340" role="img" aria-label="六個照顧面向雷達圖">${[.25,.5,.75,1].map(k=>`<polygon points="${poly(R*k)}" fill="${k==1?'rgba(255,255,255,.55)':'none'}" stroke="rgba(30,52,64,.18)" stroke-width="1"/>`).join('')}${cs.map((_,i)=>`<line x1="${cx}" y1="${cy}" x2="${pt(i,R)[0].toFixed(1)}" y2="${pt(i,R)[1].toFixed(1)}" stroke="rgba(30,52,64,.15)"/>`).join('')}<polygon points="${vp.map(p=>p.map(n=>n.toFixed(1)).join(',')).join(' ')}" fill="rgba(240,154,85,.38)" stroke="#E0701E" stroke-width="2.5" stroke-linejoin="round"/>${vp.map(p=>`<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="4.5" fill="#E0701E" stroke="#fff" stroke-width="2"/>`).join('')}${cs.map((c,i)=>{const [x,y]=pt(i,R+30),an=Math.abs(x-cx)<8?'middle':x>cx?'start':'end',dx=an=='start'?-14:an=='end'?14:0;return `<text x="${(x+dx).toFixed(1)}" y="${(y-2).toFixed(1)}" text-anchor="${an}" class="rl1">${AB[c.k]}</text><text x="${(x+dx).toFixed(1)}" y="${(y+14).toFixed(1)}" text-anchor="${an}" class="rl2">${Math.round(val[i]*100)}%</text>`}).join('')}</svg><p class="rln">越靠外圈，代表那方面你做了越多好選擇。</p></div>`})('ABCDEF'.split('').map(k=>cs.find(c=>c.k==k)||{k,n:0,g:0}))}<button class="tr2 rnx" data-r="2">看推薦的犬種 →</button></div>
 <div class="rpn" data-p="2"><div class="rbn" style="background-image:url(${SCI.clinic})"><img src="${A[dk]}" alt=""><div><small>YOUR MATCH</small><b>適合你的牠</b></div></div><div class="sh2"><small>YOUR MATCH</small><h3>綜合你的選擇，推薦這兩隻</h3></div>

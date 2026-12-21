@@ -51,7 +51,7 @@
     care: svg('#E9A04A', P('16,36 48,36 44,48 20,48', '#8A5A2E') + P('16,36 48,36 46,40 18,40', '#B57A44') + heart(32, 22, 7, '#FFF7EC')),
     health: svg('#7FA7A0', P('32,12 48,18 46,36 32,50 18,36 16,18', '#F6EADA') + P('32,12 48,18 46,36 32,50', '#E4D3B2') + P('29,22 35,22 35,28 41,28 41,34 35,34 35,40 29,40 29,34 23,34 23,28 29,28', '#C2473B')),
     family: svg('#D9822B', P('32,12 52,30 12,30', '#8A4F36') + P('16,30 48,30 48,50 16,50', '#F6EADA') + P('32,30 48,30 48,50 32,50', '#E4D3B2') + heart(32, 40, 5.5, '#C2473B')),
-    final: svg('#C2473B', P('14,16 50,16 50,50 14,50', '#FFF7EC') + P('14,16 50,16 50,24 14,24', '#8A4F36') + `<circle cx="22" cy="16" r="2.4" fill="#5a3a20"/><circle cx="42" cy="16" r="2.4" fill="#5a3a20"/>` + `<text x="32" y="45" text-anchor="middle" font-family="Outfit,Arial,sans-serif" font-weight="800" font-size="18" fill="#C2473B">30</text>` + P('46,40 58,46 50,58 44,50', '#F2C46D')),
+    final: svg('#C2473B', P('14,16 50,16 50,50 14,50', '#FFF7EC') + P('14,16 50,16 50,24 14,24', '#8A4F36') + `<circle cx="22" cy="16" r="2.4" fill="#5a3a20"/><circle cx="42" cy="16" r="2.4" fill="#5a3a20"/>` + `<text x="32" y="45" text-anchor="middle" font-family="Outfit,Arial,sans-serif" font-weight="600" font-size="18" fill="#C2473B">30</text>` + P('46,40 58,46 50,58 44,50', '#F2C46D')),
     play: svg('#9FA34F', paw(26, 30, 11, '#FFF7EC') + `<circle cx="44" cy="42" r="7" fill="#E58A7A"/>` + P('44,35 51,42 44,42', '#C9604F')),
     train: svg('#8BA7C4', P('25,8 39,8 36,24 28,24', '#C2473B') + `<circle cx="32" cy="38" r="15" fill="#F2C46D"/>` + P('32,23 47,38 32,38', '#D9A03B') + paw(32, 39, 7, '#7A5A2E')),
     life: svg('#B58BC0', P('32,8 38,18 50,18 41,26 45,38 32,31 19,38 23,26 14,18 26,18', '#F2C46D') + heart(32, 44, 8, '#FFF7EC') + paw(32, 45, 3.6, '#B58BC0')),
@@ -148,7 +148,7 @@
   const nw = () => WK.filter(w => got[w.id]).length;
   const tile = (a, mine) => {
     const g = got[a.id], hide = a.hid && !g, w = a.at != null;
-    return `<li class="ach-t kid${g ? ' on' : ''}${mine ? ' new' : ''}${w ? ' wk' : ''}"><button type="button" class="ach-tb" data-ai="${a.id}" aria-expanded="false">${a.tier == 1 ? `<em class="ach-ty">${a.cat.replace('成就', '')}</em>` : w ? `<em class="ach-ty">第 ${a.at / 7} 週</em>` : ''}<i class="ach-ic">${IC[a.id]}</i>${g ? '' : '<s class="ach-lk">🔒</s>'}${mine ? '<s class="ach-nw">NEW</s>' : ''}<b>${hide ? '神秘徽章' : a.n}</b></button></li>`;
+    return `<li class="ach-t kid${g ? ' on' : ''}${mine ? ' new' : ''}${w ? ' wk' : ''}"><button type="button" class="ach-tb" data-ai="${a.id}" aria-expanded="false">${a.tier == 1 ? `<em class="ach-ty">${a.cat.replace('成就', '')}</em>` : w ? `<em class="ach-ty">第 ${a.at / 7} 週</em>` : ''}<i class="ach-ic">${IC[a.id]}</i>${g ? '' : '<s class="ach-lk">🔒</s>'}${mine ? '<s class="ach-nw">NEW</s>' : ''}<b>${hide ? '神秘徽章' : a.n.replace(/(小博士|小達人|守護者)$/, '<wbr>$1')}</b></button></li>`;
   };
   const detail = a => {
     const g = got[a.id], hide = a.hid && !g, w = a.at != null;
