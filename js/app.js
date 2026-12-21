@@ -290,7 +290,7 @@ function regModal(){if($('.rgm'))return;const o=S.owner||{},m=document.createEle
 const w0=o.w||RGW[0],p0=o.p||'';
 /* 版型（v91「我的第一張小飼主證」）：左 55% 依序填四件事；右 45% 是即時更新的證件（主要視覺）＋約定爪印＋領取按鈕。手機改成直向：標題 → 證件 → 名字、年齡 → 心願 → 犬種 → 約定 → 領取 */
 m.innerHTML=`<form class="rgb kid rgv" novalidate><div class="rgL">
-<header class="rg-hd"><small>OWNER CARD</small><h2 id="rgt">我的第一張小飼主證</h2><p>填好 4 件事，就能領取專屬證件！</p></header>
+<header class="rg-hd"><small>OWNER CARD</small><h2 id="rgt">我的第一張小飼主證</h2><p>填好 4 件事，蓋上爪印，就能領取專屬證件！</p></header>
 <section class="kq rgq q-n"><h3><i>1</i>你叫什麼名字？</h3><input id="rgn" maxlength="10" placeholder="寫下你的名字" autocomplete="off" value="${o.n||RGD.n[0]}"><span class="chp rgc" data-for="rgn"><small>快速選：</small>${RGD.n.map(v=>`<button type="button" data-v="${v}">${v}</button>`).join('')}</span><em></em></section>
 <section class="kq rgq q-a"><h3><i>2</i>你今年幾歲？</h3><span class="chp rgc rga4" data-for="rga">${RGD.a.map(v=>`<button type="button" data-v="${v}">${v} 歲</button>`).join('')}</span><div class="kstep"><small>其他年齡</small><button type="button" data-ag="-1" aria-label="少一歲">−</button><input id="rga" type="number" inputmode="numeric" min="1" max="120" value="${o.a||RGD.a[1]}" aria-label="年齡"><span>歲</span><button type="button" data-ag="1" aria-label="多一歲">＋</button></div><em></em></section>
 <section class="kq rgq q-w"><h3><i>3</i>你最想和狗狗一起做什麼？</h3><div class="ktiles">${RGW.map(x=>`<button type="button" class="ktile${x==w0?' on':''}" data-w="${x}"><i class="rgic">${RGI[x]}</i><span>${RGL[x]||x}</span></button>`).join('')}</div><input type="hidden" id="rgw" value="${w0}"></section>
@@ -303,22 +303,26 @@ m.innerHTML=`<form class="rgb kid rgv" novalidate><div class="rgL">
 <div class="oc-bd"><div class="oc-ph"><i class="kc-av">${OWI}</i></div>
 <dl class="oc-dl"><div class="oc-nm"><dt>姓名</dt><dd id="kcN"></dd></div><div><dt>年齡</dt><dd id="kcA"></dd></div><div><dt>心願</dt><dd id="kcW"></dd></div><div><dt>想養</dt><dd class="oc-dog"><i id="kcP"></i><span id="kcPn"></span></dd></div></dl></div>
 <div class="oc-ft"><span>毛²評估所・見習小飼主</span><span>NO. 30-DAY</span></div>
-<div class="kc-stamp${o.ok?' on':''}" id="kcS"><span>${RGPAW}</span><small>約定完成</small></div></div>
-<section class="kpl"><h3>成為小飼主的約定</h3><p>我願意先學習如何照顧狗狗，遇到不懂的事情會請家人幫忙，也會努力成為負責任的小飼主！</p><input type="checkbox" id="rgok" hidden${o.ok?' checked':''}><button type="button" class="kpaw${o.ok?' on':''}" aria-pressed="${!!o.ok}"><i>${RGPAW}</i><span>${o.ok?'約定完成！':'按一下，蓋上我的爪印'}</span></button><em class="rge" id="rge"></em></section>
-<button type="submit" class="rgo">領取我的小飼主證 →</button></aside></form>`;
+<div class="kc-stamp" id="kcS"><span>${RGPAW}</span><small>約定完成</small></div></div>
+<section class="kpl"><h3>成為小飼主的約定</h3><p>我願意先學習如何照顧狗狗，遇到不懂的事情會請家人幫忙，也會努力成為負責任的小飼主！</p><input type="checkbox" id="rgok" hidden><button type="button" class="kpaw" aria-pressed="false"><i>${RGPAW}</i><span>按一下，蓋上我的爪印</span></button><em class="rge" id="rge"></em></section></aside></form>`;
 const f=$('form',m),err=(id,t)=>{const el=id=='rgok'?$('#rge',m):$('#'+id,m).closest('.kq').querySelector('em');el.textContent=t||'';if(id!='rgok')$('#'+id,m).classList.toggle('bad',!!t)};
 /* 證件卡即時更新 */
 const card=()=>{const n=$('#rgn',m).value.trim(),a=$('#rga',m).value.trim(),w=$('#rgw',m).value,p=$('#rgp',m).value;$('#kcN',m).textContent=n||'你的名字';$('#kcA',m).textContent=a?a+' 歲':'？ 歲';$('#kcW',m).innerHTML=`<i class="oc-wi">${RGI[w]||''}</i>${RGL[w]||w}`;$('#kcP',m).innerHTML=p?`<img src="${A['ic_'+B[p].k]}" alt="">`:`<b>${RGQ}</b>`;$('#kcPn',m).textContent=p||'還不確定'};
 const pledge=on=>{$('#rgok',m).checked=on;const b=$('.kpaw',m);b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);$('span',b).textContent=on?'約定完成！':'按一下，蓋上我的爪印';$('#kcS',m).classList.toggle('on',on);if(on){err('rgok','');const r=b.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2)}};
-/* 領取後：先顯示完成畫面（完整證件＋恭喜），按「開始」才照原本流程：第一次打開遊玩說明、進入評估 setup() */
+/* v145 拿掉「領取我的小飼主證」按鈕：蓋上爪印後停一下，直接進入完成畫面。先顯示完成畫面（完整證件＋恭喜），按「開始」才照原本流程：第一次打開遊玩說明、進入評估 setup() */
 const go=first=>{if(m._d){m._d.remove();m._d=null}if(S.step<4){S.b=best();setup()}m.classList.add('out');setTimeout(()=>m.remove(),RM?0:300)};
 const done=first=>{m._done=first?2:1;const d=document.createElement('div');d.className='rgdone';d.setAttribute('role','status');
-d.innerHTML=`<div class="rgd-in">${$('.ocard',m).outerHTML}<h3><i class="rgpop">${RGPOP}</i>恭喜！你正式成為毛²評估所的小飼主見習生！</h3><p>下一關：回答 5 個小問題，找出和你最合拍的狗狗！</p><button type="button" class="rgd-go">出發！開始評估 →</button></div>`;
+d.innerHTML=`<div class="rgd-in">${$('.ocard',m).outerHTML}<h3><i class="rgpop">${RGPOP}</i>恭喜！你正式成為<span class="nb">毛²評估所的</span><span class="nb">小飼主見習生！</span></h3><p>下一關：回答 5 個小問題，找出和你最合拍的狗狗！</p><button type="button" class="rgd-go">出發！開始評估 →</button></div>`;
 document.body.append(d);m._d=d;const g=$('.rgd-go',d);g.addEventListener('click',()=>go(first));setTimeout(()=>g.focus({preventScroll:true}),60);
 const r=$('.ocard',d).getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2);setTimeout(()=>burst(r.left+r.width*.2,r.top+r.height*.3),250);setTimeout(()=>burst(r.left+r.width*.8,r.top+r.height*.3),450)};
-f.addEventListener('submit',ev=>{ev.preventDefault();if(m._done){go(m._done==2);return}const n=$('#rgn',m).value.trim(),a=$('#rga',m).value.trim(),ag=+a,ok=$('#rgok',m).checked;
-err('rgn',n?'':'寫下你的名字吧！');err('rga',!a?'告訴我們你幾歲吧！':(ag>=1&&ag<=120&&Number.isInteger(ag))?'':'年齡要是 1 到 120 的數字喔');err('rgok',ok?'':'記得先蓋上爪印，完成約定喔！');
-const bad=[!n&&'rgn',(!a||!(ag>=1&&ag<=120&&Number.isInteger(ag)))&&'rga',!ok&&'rgok'].find(Boolean);if(bad){const el=bad=='rgok'?$('.kpaw',m):$('#'+bad,m);el.focus();el.scrollIntoView({block:'center',behavior:RM?'auto':'smooth'});if(bad=='rgok'){el.classList.remove('shk');void el.offsetWidth;el.classList.add('shk')}return}
+/* 名字、年齡都填好才算數；沒填好就跳到那一格提醒 */
+const valid=()=>{const n=$('#rgn',m).value.trim(),a=$('#rga',m).value.trim(),ag=+a,okA=ag>=1&&ag<=120&&Number.isInteger(ag);
+err('rgn',n?'':'寫下你的名字吧！');err('rga',!a?'告訴我們你幾歲吧！':okA?'':'年齡要是 1 到 120 的數字喔');
+const bad=!n?'rgn':!a||!okA?'rga':'';if(bad){const el=$('#'+bad,m);el.focus();el.scrollIntoView({block:'center',behavior:RM?'auto':'smooth'})}return !bad};
+const stamp=()=>{if(m._p||m._done||!valid())return;m._p=1;pledge(true);setTimeout(()=>{if(m.isConnected)f.requestSubmit()},RM?300:1000)};
+f.addEventListener('submit',ev=>{ev.preventDefault();if(m._done){go(m._done==2);return}if(!valid()){m._p=0;pledge(false);return}
+if(!$('#rgok',m).checked){const el=$('.kpaw',m);err('rgok','記得先蓋上爪印，完成約定喔！');el.focus();el.classList.remove('shk');void el.offsetWidth;el.classList.add('shk');return}
+const n=$('#rgn',m).value.trim(),ag=+$('#rga',m).value.trim();
 const first=!S.reg;S.owner={n,a:ag,w:$('#rgw',m).value,p:$('#rgp',m).value,ok:1};S.ex=RGT[S.owner.w]?[RGT[S.owner.w]]:[];S.reg=1;rsave('pf');card();done(first)});
 /* 預設選項：點一下就填入；目前的值會亮起；點進欄位時，若還是預設值就整段選取，直接打字就能取代 */
 const rgOn=()=>{$$('.rgc',m).forEach(c=>{const v=$('#'+c.dataset.for,m).value.trim();$$('button',c).forEach(b=>b.classList.toggle('on',b.dataset.v==v))});card()};rgOn();
@@ -328,7 +332,7 @@ f.addEventListener('click',e=>{const t=e.target.closest('button');if(!t||t.close
 if(t.dataset.ag){const i=$('#rga',m),v=Math.min(120,Math.max(1,(+i.value||RGD.a[1])+(+t.dataset.ag)));i.value=v;err('rga','');rgOn()}
 else if(t.dataset.w!=null){$('#rgw',m).value=t.dataset.w;$$('.ktile',m).forEach(x=>x.classList.toggle('on',x==t));card()}
 else if(t.dataset.p!=null){$('#rgp',m).value=t.dataset.p;$$('.kdog',m).forEach(x=>x.classList.toggle('on',x==t));card()}
-else if(t.classList.contains('kpaw'))pledge(!$('#rgok',m).checked)});
+else if(t.classList.contains('kpaw'))stamp()});
 $('.rgh',m).addEventListener('click',()=>{m.remove();cover()});
 document.body.append(m);setTimeout(()=>{const i=$('#rgn',m);if(i&&!i.value)i.focus()},350)}
 /* 小飼主名牌：登記後整個流程固定在畫面右下角。不能點（點擊會穿過去）；底下有按鈕或文字時自動變淡，不擋內容 */

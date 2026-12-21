@@ -15,11 +15,11 @@ const gd=$('.gd-m');if(gd){ck($('.gd-x',gd));return}
 const fs=$('.fsv');if(fs){if(!$('[name=q1]:checked',fs))ck(rnd($$('[name=q1]',fs)));if(!$('[name=q2]:checked',fs))ck(rnd($$('[name=q2]',fs)));ck($('.rgo',fs));return}
 const pm=$('.ptm');if(pm){ck($('[data-pt=x]',pm));return}
 const fdm=$('.fdm');if(fdm){ck($('[data-fd=go]',fdm));return}
-const rg=$('.rgm');if(rg){const v=(id,x)=>{const el=$('#'+id,rg);if(!el.value)el.value=x};v('rgn','測試');v('rga','10');$('#rgok',rg).checked=true;$('.rgo',rg).click();return}
+const rg=$('.rgm');if(rg){const v=(id,x)=>{const el=$('#'+id,rg);if(!el.value)el.value=x};v('rgn','測試');v('rga','10');$('#rgok',rg).checked=true;$('form',rg).requestSubmit();return}
 const mm=$('.mm');
 if(mm){const s=+mm.dataset.st;if(s==1)ck($('[data-m=dn]',mm));else if(s==2)ck($('[data-m=l3]',mm));else say2('已經是最後一頁了');return}
 if($('.fw')){const f=$('.fw');if($('[data-f="1"]',f))ck($('[data-f="1"]',f));else if($('[data-f="2"]',f)){ck($('.fwa',f));ck($('[data-f="2"]',f))}else if($('[data-f="3"]',f)){ck($('.fwg',f));ck($('[data-f="3"]',f))}else ck($('[data-f="4"]',f));return}
-if($('.rgm')){const g=$('.rgm');if(!$('#rgn',g).value)$('#rgn',g).value='測試';if(!$('#rga',g).value)$('#rga',g).value='12';$('#rgok',g).checked=true;ck($('.rgo',g));return}
+if($('.rgm')){const g=$('.rgm');if(!$('#rgn',g).value)$('#rgn',g).value='測試';if(!$('#rga',g).value)$('#rga',g).value='12';$('#rgok',g).checked=true;$('form',g).requestSubmit();return}
 if($('.nmd')){ck($('[data-a=nmgo]'));return}
 if($('.intro')){say2('開場動畫播放中，結束後再按');return}
 if($('.gm')||$('.leaf')){auto();say2('自動跑完 30 天…');return}
