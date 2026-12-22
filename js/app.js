@@ -461,26 +461,39 @@ MDM={am:'早晨',leaf:'早晨',mint:'早晨',sky:'早晨',noon:'午後',gold:'�
 shotBg=(id,sn,url,mn=1.25)=>{const h=(D.C4S||{})[id]==sn&&SHOT[id],u=url||A[sn]||A.home;if(!h)return `background-image:url(${u})`;const p=h.p||TPOS[id]||DPOS[sn]||DPOS.home;return `background-image:url(${u});background-size:${Math.round(Math.max(mn,h.z)*100)}% auto;background-position:${Math.round(p[0]*100)}% 84%`};
 /* v128 狗狗跟著四個階段長大：體型（幼犬小一點，長大後正常）、場景光線（早晨→白天→午後→黃昏）、高齡期毛色變淡、動作變慢；
    客廳（home）出現那個階段會用到的生活用品（assets/props，來自「插圖小物件」）；換階段時，場景上方淡入一行階段說明（不用多按）。 */
-const GROW=[.76,.9,1,1],GSTG=[['大約 0～1 歲','牠剛到新家，每天都在認識環境','🏠'],['大約 1～3 歲','時間往前跳！牠長成年輕狗狗了','⏰'],['大約 3～8 歲','又過了幾年，牠長大成熟了','🩺'],['8 歲以後','牠變老了，需要更溫柔的照顧','🌙']],
+const GROW=[.86,.95,1,1],GSTG=[['大約 0～1 歲','牠剛到新家，每天都在認識環境','🏠'],['大約 1～3 歲','時間往前跳！牠長成年輕狗狗了','⏰'],['大約 3～8 歲','又過了幾年，牠長大成熟了','🩺'],['8 歲以後','牠變老了，需要更溫柔的照顧','🌙']],
 GPROP=0;/* v131 拿掉客廳裡的生活用品小物件 */
 function grow(si,sn){const sc=$('#scn');if(!sc)return;sc.dataset.g=si;
 
 if(S.gs!==si){const first=S.gs==null;S.gs=si;const g=$('#gst');if(g){{const hb=$('.hud9'),sr=sc.getBoundingClientRect();if(hb){const r=hb.getBoundingClientRect();g.style.top=Math.round(Math.max(12,r.bottom-sr.top+10))+'px'}}g.innerHTML=`<small>${GSTG[si][2]} ${SH[si]}・${GSTG[si][0]}</small><b>${GSTG[si][1]}</b>`;g.classList.remove('on');void g.offsetWidth;g.classList.add('on');clearTimeout(grow.t);grow.t=setTimeout(()=>g.classList.remove('on'),first?3600:4200)}}}
+/* v148 場景裡不想被狗狗擋住的東西：[左,上,右,下,重要程度]（原圖比例）。placeDog 會在當天站位附近左右找一塊最空的地方。
+   狗狗本來就要站在上面的東西（狗床、地墊、診療台、美容桌）不列入。 */
+const OBS={home:[[.22,.5,.8,.73,1],[.8,.85,1,.97,2],[0,.71,.34,.91,1.6],[.18,.87,.5,.97,1.2]],park:[[.53,.6,.86,.83,1.6],[0,.58,.43,.76,.4],[.32,.3,.58,.55,1],[.85,.2,1,.8,.6]],play:[[.3,.8,.39,.89,1.2],[.45,.83,.62,.91,1.2],[.63,.9,.83,.97,1.2],[.75,.74,1,.88,1.2],[.53,.15,1,.52,.8]],
+clinic:[[.2,.32,.42,.52,1],[.59,.13,.77,.39,1],[.02,.65,.28,.95,1]],bath:[[.12,.57,.73,.87,1],[.5,.17,.72,.57,1],[.83,.72,1,.87,1.2]],dine:[[.4,.62,.79,.76,2],[.05,.77,.16,.88,1],[.2,.82,.4,.91,1],[0,.2,.3,.76,.5],[.79,.16,1,.71,.9]],
+train:[[.24,.61,.7,.77,1.2],[.33,.3,1,.61,.8],[.84,.67,1,.85,1.2]],iplay:[[0,.38,.46,.61,1],[.34,.57,.56,.78,1.2],[.62,.35,.9,.68,1],[.8,.77,.97,.88,1.6]],entry:[[0,.55,.45,.86,1],[.15,.25,.42,.53,1.2],[.58,.58,1,.81,.5]],
+htrain:[[.55,.27,.78,.48,1.4],[.37,.07,.93,.23,1],[.55,.54,.68,.6,1.2],[.76,.4,1,.83,1]],hgroom:[[.55,.27,.78,.48,1.4],[.37,.07,.93,.23,1],[.55,.54,.68,.6,1.2],[.76,.4,1,.83,1]],walk:[[.45,.07,.56,.6,.8],[.5,.42,.74,.55,1],[.25,.18,.38,.5,.6],[.58,.83,1,1,1.6]],salon:[[.06,.5,.2,.85,1],[.54,.14,.75,.55,1],[.75,.03,1,.48,1],[.85,.55,1,.83,1],[.28,.2,.52,.4,.8]]};
 function placeDog(sn,np){const sc=$('#scn'),dw=$('#dw'),im=dw&&$('img',dw);if(!sc||!im)return;
-const k0=B[S.b].k,z=np==(SVP[k0]&&SVP[k0].z)||/_sleep$/.test(np),tid=(SEQ[S.pi]||{}).id,own=tid&&D.C4S&&D.C4S[tid]==sn,sh=(own&&SHOT[tid])||{z:1},tp=own&&(sh.p||TPOS[tid]),[u0,v,k]=(z&&DPOSZ[sn])||tp||DPOS[sn]||DPOS.home,u=sh.f?1-u0:u0,Z=sh.z,bust=dw.dataset.bust=='1';
-dw.style.height=(parseFloat(nph(np,46))*k*Math.sqrt(Z)*(bust?.82:1)*GROW[sg(S.day)]).toFixed(1)+'%';dw.dataset.f=sh.f?1:'';sc.dataset.m=sh.m||'';
+const k0=B[S.b].k,z=np==(SVP[k0]&&SVP[k0].z)||/_sleep$/.test(np),tid=(SEQ[S.pi]||{}).id,own=tid&&D.C4S&&D.C4S[tid]==sn,sh=(own&&SHOT[tid])||{z:1},tp=own&&(sh.p||TPOS[tid]),[u0,v,k]=(z&&DPOSZ[sn])||tp||DPOS[sn]||DPOS.home,fix=(sn=='home'&&u0<.2)||(z&&sn=='home'),Z=sh.z,bust=dw.dataset.bust=='1';
+dw.style.height=(parseFloat(nph(np,64))*k*Math.sqrt(Z)*(bust?.82:1)*GROW[sg(S.day)]).toFixed(1)+'%';dw.dataset.h=parseFloat(dw.style.height);dw.dataset.f=sh.f?1:'';sc.dataset.m=sh.m||'';
 /* v147 場景一律用插圖原本的顏色：拿掉每天的光線色罩（MOOD）和各階段色罩（.glt） */
 const go=()=>{const W=sc.clientWidth,H=sc.clientHeight;if(!W||!H)return;const [iw,ih]=SIMG[sn]||[2079,1831],s=Math.max(W/iw,H/ih)*Z,
 sr=sc.getBoundingClientRect(),hb=$('.hud9'),tb=$('.tkb9'),st=$('#hud');
 let top=8,bot=H-8;if(hb){const r=hb.getBoundingClientRect();top=Math.max(top,r.bottom-sr.top+6)}
 [tb,st].forEach(e=>{if(!e)return;const r=e.getBoundingClientRect();if(r.width&&r.top-sr.top>H*.5)bot=Math.min(bot,r.top-sr.top-6)});
 /* 鏡頭：以狗狗站的位置為中心拉近，圖一定蓋滿畫面 */
-const cl=(v,a,b)=>Math.max(a,Math.min(b,v)),ox=Z>1?cl(W/2-u*iw*s,W-iw*s,0):(W-iw*s)/2,oy=Z>1?cl(bot-10-v*ih*s,H-ih*s,0):(H-ih*s)*.84,sl=$('.sl[data-s="'+sn+'"]',sc);
+const cl=(v,a,b)=>Math.max(a,Math.min(b,v)),ph=innerWidth<=900,rg=v<.75&&({salon:[.45,.63],hgroom:[.26,.6],htrain:[.26,.6],clinic:[.42,.88]})[sn],anc=fix||rg,tx=W*(ph?anc?.6:.72:.5),mg=Math.max(16,W*.045),
+oy=Z>1||ph?cl(bot-10-v*ih*s,H-ih*s,0):(H-ih*s)*.84,oxAt=u=>Z>1?cl(tx-u*iw*s,W-iw*s,0):(W-iw*s)*(ph?.72:.5),sl=$('.sl[data-s="'+sn+'"]',sc);
+/* 狗狗大小：太扁的趴睡姿勢加寬一點，太高、太寬的收進畫面 */
+const rt=im.naturalWidth&&im.naturalHeight?im.naturalWidth/im.naturalHeight:1.1,room=bot-top;
+let ih2=dw.dataset.h/100*H;if(ih2*rt<W*.3)ih2=Math.min(ih2*1.3,W*.3/rt);if(ph)ih2=Math.max(ih2,room*(rt>1.6?.62:.96));ih2=Math.min(ih2,room*(ph?1:.64),W*(ph?.46:.58)/rt);
+dw.style.height=ih2.toFixed(1)+'px';const iw2=ih2*rt;
+/* 站位：在當天位置左右各 .22 內，挑擋到最少東西的地方（離原位越遠扣越多分） */
+const ob=(OBS[sn]||[]).map(o=>sh.f?[1-o[2],o[1],1-o[0],o[3],o[4]]:o),at=u=>{const ox=oxAt(u);let x=cl(ox+u*iw*s-iw2/2,ph&&!anc?Math.max(mg,W*.46):mg,W-iw2-mg),y=Math.min(bot,Math.max(top+ih2,oy+v*ih*s));
+if(st){const r=st.getBoundingClientRect(),sb=r.bottom-sr.top,sx=r.right-sr.left;if(r.width&&r.top-sr.top<H*.5&&y-ih2<sb&&x<sx+10)x=Math.min(W-iw2-mg,sx+10)}
+let c=0;ob.forEach(o=>{const L=ox+o[0]*iw*s,R=ox+o[2]*iw*s,T=oy+o[1]*ih*s,B=oy+o[3]*ih*s,a=Math.min(R,x+iw2*.92)-Math.max(L,x+iw2*.08),b=Math.min(B,y)-Math.max(T,y-ih2*.96);if(a>0&&b>0)c+=o[4]*a*b/Math.min((R-L)*(B-T),iw2*ih2)});return{u,ox,x,y,c}};
+const u1=sh.f?1-u0:u0,R0=rg?(sh.f?[1-rg[1],1-rg[0]]:rg):[.1,.92];let best=at(cl(u1,R0[0],R0[1]));if(!fix)for(let d=.02;d<.23;d+=.02)[d,-d].forEach(q=>{const p=u1+q;if(p<R0[0]||p>R0[1])return;const n=at(p);n.c+=d*.9;if(n.c<best.c-.02)best=n});
+const {ox,x,y}=best;dw.dataset.c=best.c.toFixed(2);sc.style.setProperty('--dt',Math.round(H-y+ih2)+'px');sc.style.setProperty('--dx',Math.round(x+iw2/2)+'px');sc.dataset.side=x+iw2/2<W*.5?'l':'r';
 if(sl){sl.style.backgroundSize=(iw*s).toFixed(1)+'px '+(ih*s).toFixed(1)+'px';sl.style.backgroundPosition=(sh.f?W-iw*s-ox:ox).toFixed(1)+'px '+oy.toFixed(1)+'px';sl.style.transform=sh.f?'scaleX(-1)':''}
-const ih2=im.offsetHeight||dw.offsetHeight,iw2=im.naturalWidth&&im.naturalHeight?ih2*im.naturalWidth/im.naturalHeight:im.offsetWidth;
-let x=ox+u*iw*s-iw2/2,y=oy+v*ih*s;x=Math.max(8,Math.min(W-iw2-8,x));y=Math.min(bot,Math.max(top+ih2,y));
-/* 桌機的健康／心情數值卡在左上：狗狗頭太高、又太靠左時往右挪，不被數值卡蓋住 */
-if(st){const r=st.getBoundingClientRect(),sb=r.bottom-sr.top,sx=r.right-sr.left;if(r.width&&r.top-sr.top<H*.5&&(bust?H-bot-ih2:y-ih2)<sb&&x<sx+6)x=Math.min(W-iw2-8,sx+6)}
 dw.style.right='auto';dw.style.width=Math.ceil(iw2)+'px';dw.style.left=Math.round(x)+'px';/* 半身圖（SVB）：切口靠在下方日期列／數值列的上緣、稍微藏在列的後面，看起來像從列後面探出來，不會被列整個蓋住 */
 dw.style.bottom=Math.round(bust?H-bot-2:H-y)+'px'};
 go();if(!im.complete)im.addEventListener('load',go,{once:true});clearTimeout(placeDog.t);placeDog.t=setTimeout(go,350)}
