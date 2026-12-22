@@ -25,7 +25,8 @@ function grow(r){const c=[...r.querySelectorAll('[data-fz]')];if(!c.length)retur
   for(let n=0;n<30;n++){const old=c.map(x=>+x.style.zoom);if(old.every(z=>z>=1))break;c.forEach((x,i)=>x.style.zoom=Math.min(1,old[i]+.015));if(boxes()){c.forEach((x,i)=>x.style.zoom=old[i]);break}}}
 function run(){const ph=PH();[...document.querySelectorAll(ROOT),...(ph?document.querySelectorAll('.lf .leaf:not(.tear)'):[])].forEach(r=>{fitRoot(r);grow(r)})}
 let q=0;const later=()=>{if(q)return;q=setTimeout(()=>{q=0;run()},30)};
-new MutationObserver(later).observe(document.body,{childList:true,subtree:true});
+/* v149 有新視窗／新內容時，在畫面畫出來之前就先調好大小，不會先看到大的再縮小（閃一下） */
+new MutationObserver(ms=>{const el=ms.some(m=>[...m.addedNodes].some(n=>n.nodeType==1&&n.namespaceURI!='http://www.w3.org/2000/svg'));if(el&&document.querySelector(ROOT+(PH()?',.lf .leaf':'')))run();else later()}).observe(document.body,{childList:true,subtree:true});
 document.addEventListener('load',e=>{if(e.target.tagName=='IMG'&&e.target.closest(ROOT))later()},true);
 let rt=0;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{reset();run()},120)});
 /* 開場動畫、字型載入後再檢查一次 */

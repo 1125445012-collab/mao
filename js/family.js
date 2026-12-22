@@ -90,7 +90,7 @@
     if (document.querySelector('.fsv')) return;
     const m = document.createElement('div'); m.className = 'rgm fsv'; m.setAttribute('role', 'dialog'); m.setAttribute('aria-modal', 'true'); m.setAttribute('aria-labelledby', 'fsvt');
     /* 給小朋友的版本：家人的回答做成「對話泡泡」，可以幫的忙做成「貼紙」；仍然存成 q1／q2，評估表照常使用 */
-    m.innerHTML = `<form class="rgb fsb kid" novalidate><i class="fsi">${IC.fam}</i><h2 id="fsvt">家人怎麼說？</h2><p class="rgs">養狗是全家人的事。想一想，家人聽到你想養狗會怎麼說？</p>
+    m.innerHTML = `<form class="rgb fsb kid" novalidate><i class="fsi">${EI('users-three')}</i><h2 id="fsvt">家人怎麼說？</h2><p class="rgs">養狗是全家人的事。想一想，家人聽到你想養狗會怎麼說？</p>
 <section class="kq"><h3><i>💬</i>家人最可能說哪一句？</h3><div class="ksay">${Q1.map(([k]) => `<label class="kbub${F.q1 == k ? ' on' : ''}"><input type="radio" name="q1" value="${k}"${F.q1 == k ? ' checked' : ''}><i>${Q1K[k][0]}</i><span>${Q1K[k][1]}</span></label>`).join('')}</div></section>
 <section class="kq"><h3><i>🤝</i>家人可以幫什麼忙？<small>點一下貼上貼紙，可以貼很多張</small></h3><div class="kstk">${Q2.map(([k]) => `<label class="kst2${has(k) ? ' on' : ''}"><input type="checkbox" name="q2" value="${k}"${has(k) ? ' checked' : ''}><i>${Q2K[k][0]}</i><span>${Q2K[k][1]}</span></label>`).join('')}</div></section>
 <p class="fsn">家人還沒答應也沒關係！這不代表你不適合養狗，只是幫你想想要怎麼和家人聊。</p><em class="rge" id="fse"></em>
@@ -132,7 +132,7 @@
     const m = document.createElement('div'); m.className = 'ptm'; m.setAttribute('role', 'dialog'); m.setAttribute('aria-modal', 'true'); m.dataset.id = t.id;
     const pn = pnote(t), ok = done(t.id);
     m.innerHTML = `<div class="ptb${ok ? ' ok' : ''}"><button class="ach-x" data-pt="x" aria-label="關閉">✕</button>
-<div class="pth"><i class="pti">${IC[t.id]}</i><div><span class="ptg">${IC.talk}親子任務・DAY ${dd(t.d)}</span><h2>${t.t}</h2></div></div>
+<div class="pth"><i class="pti">${IC[t.id]}</i><div><span class="ptg">${EI('chat-circle-dots')}親子任務・DAY ${dd(t.d)}</span><h2>${t.t}</h2></div></div>
 <p class="pts">${t.sc}</p>
 <p class="ptw">⚠️ 養狗要全家一起決定、一起幫忙喔！</p>
 <div class="pqs"><small>💬 ① 拿這些問題問問家人</small>${t.qs.map((q, i) => { const on = qOn(t.id, i); return `<button type="button" class="pqb${on ? ' on' : ''}" data-pt="q" data-q="${i}" aria-pressed="${on}"><span>「${q}」</span><em>${on ? '✓ 聊過了' : '聊過就點一下'}</em></button>` }).join('')}</div>
@@ -164,7 +164,7 @@ ${pn ? `<p class="ptn">${pn}</p>` : ''}
   const listModal = () => {
     document.querySelectorAll('.ptm').forEach(x => x.remove()); pause();
     const m = document.createElement('div'); m.className = 'ptm'; m.setAttribute('role', 'dialog'); m.setAttribute('aria-modal', 'true');
-    m.innerHTML = `<div class="ptb"><button class="ach-x" data-pt="x" aria-label="關閉">✕</button><div class="pth"><i class="pti">${IC.fam}</i><div><span class="ptg">${IC.talk}FAMILY · TALK</span><h2>和家人一起聊的任務</h2></div></div>
+    m.innerHTML = `<div class="ptb"><button class="ach-x" data-pt="x" aria-label="關閉">✕</button><div class="pth"><i class="pti">${EI('users-three')}</i><div><span class="ptg">${EI('chat-circle-dots')}FAMILY · TALK</span><h2>和家人一起聊的任務</h2></div></div>
 <p class="pts">每到第 7、14、21、28 天，會開放一個要和家長一起討論的任務。還沒聊的可以先保留，之後再回來記錄。</p><p class="ptp">已經聊過 <b>${nDone()} / ${PT.length}</b></p>${listHTML()}</div>`;
     document.body.append(m);
     m.addEventListener('click', e => { if (e.target === m) close(m) });
@@ -172,7 +172,7 @@ ${pn ? `<p class="ptn">${pn}</p>` : ''}
   };
 
   /* 左側的「親子任務」按鈕（只在 30 天日曆裡） */
-  const pillHTML = () => { const pend = PT.some(t => open(t) && !done(t.id)); return `${IC.talk}<span>親子任務</span><b>${nDone()}/${PT.length}</b>${pend ? '<i class="ptd" aria-label="有任務還沒完成"></i>' : ''}` };
+  const pillHTML = () => { const pend = PT.some(t => open(t) && !done(t.id)); return `${EI('chat-circle-dots')}<span>親子任務</span><b>${nDone()}/${PT.length}</b>${pend ? '<i class="ptd" aria-label="有任務還沒完成"></i>' : ''}` };
   window.ptStart = () => {
     return; /* v131 「一生」不再顯示「親子任務」按鈕 */
     const h = document.querySelector('#hud'); if (!h || document.querySelector('#ptp')) return;
@@ -187,7 +187,7 @@ ${pn ? `<p class="ptn">${pn}</p>` : ''}
 
   /* 必修課「家庭分工」分頁裡的親子任務清單（快速瀏覽：四個都能看） */
   window.ptLab = () => ''; /* v131 必修課不再列出親子任務 */
-  const ptLabOld = () => `<div class="ptlab"><div class="ftop"><h3>${IC.talk}和家人一起聊的任務</h3><span class="sc3">已經聊過 ${nDone()} / ${PT.length}</span></div><p class="lx">排好分工之後，和家長真的坐下來聊一聊。點任務看討論問題，聊完記下結果。</p>${listHTML()}</div>`;
+  const ptLabOld = () => `<div class="ptlab"><div class="ftop"><h3>${EI('chat-circle-dots')}和家人一起聊的任務</h3><span class="sc3">已經聊過 ${nDone()} / ${PT.length}</span></div><p class="lx">排好分工之後，和家長真的坐下來聊一聊。點任務看討論問題，聊完記下結果。</p>${listHTML()}</div>`;
 
   const refresh = () => {
     const p = document.querySelector('#ptp'); if (p) p.innerHTML = pillHTML();
@@ -256,7 +256,7 @@ ${pn ? `<p class="ptn">${pn}</p>` : ''}
     /* 評估表裡只放精簡版：五個項目＋狀態；個別提醒與說明收在「看提醒」裡 */
     return `<section class="fam-rp mini"><div class="mrh"><small>FAMILY · SUPPORT · 家人的支持</small><b>${nDone()}<em> / ${PT.length} 親子任務聊過</em></b></div>
 <ul class="fmr">${R.map(r => `<li class="${STA[r.s][1]}" title="${r.d.replace(/<[^>]+>/g, '')}"><b>${r.n}</b><span class="fms">${STA[r.s][0]}</span></li>`).join('')}</ul>
-<details class="fmd"><summary>看個別提醒</summary><p class="fma">${IC.talk}<span>${advice(R)}</span></p><ul class="fmx">${R.map(r => `<li><b>${r.n}</b>${r.d}</li>`).join('')}</ul></details>
+<details class="fmd"><summary>看個別提醒</summary><p class="fma">${EI('chat-circle-dots')}<span>${advice(R)}</span></p><ul class="fmx">${R.map(r => `<li><b>${r.n}</b>${r.d}</li>`).join('')}</ul></details>
 <p class="mrs">不會影響評估分數，也不代表你適不適合養狗</p>
 <button class="mrb" data-pt="list">親子任務 →</button></section>`;
   };
@@ -290,7 +290,7 @@ ${pn ? `<p class="ptn">${pn}</p>` : ''}
   window.famStep = next => {
     if (document.querySelector('.fdm')) return;
     const m = document.createElement('div'); m.className = 'fdm'; m.setAttribute('role', 'dialog'); m.setAttribute('aria-modal', 'true'); m.setAttribute('aria-labelledby', 'fdt');
-    m.innerHTML = `<div class="fdb"><div class="pth"><i class="pti">${IC.fam}</i><div><span class="ptg">${IC.talk}FAMILY · TEAM</span><h2 id="fdt">家庭分工</h2></div></div><div class="fdw"></div>
+    m.innerHTML = `<div class="fdb"><div class="pth"><i class="pti">${EI('users-three')}</i><div><span class="ptg">${EI('chat-circle-dots')}FAMILY · TEAM</span><h2 id="fdt">家庭分工</h2></div></div><div class="fdw"></div>
 <div class="ptf"><button class="tr2 ol" data-fd="back">← 回配對</button><button class="tr2" data-fd="go">完成分工，替牠取名字 →</button></div></div>`;
     const W = m.querySelector('.fdw'), draw = () => { W.innerHTML = famBody() };
     draw();
