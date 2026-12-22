@@ -1727,11 +1727,20 @@ body:has(.fdm,.ach-m,.gd-m,.rgm,.nmd) #owb{display:none}
 .dogw,.dogw.hp,.dogw.sad,.scn.sd .dogw,.lf .scn[data-g] .dogw.hp,.lart img,.moon,.stars i,.ob,.ob.dg,.ob.cal,.ob.clk,.ob.ttl,.cld,.pp,.tmr span,.tz span,.pb span,.ptd,.rp .pl,.pl,.sts>div.up,.sts>div.dn,.sts>div.up b,.sts>div.dn b,.scn.sd::before,.qz-dog.bounce img{animation:none!important}
 .scn .dogw{transition:none!important}
 .stars i{opacity:.8}.ptd{opacity:1;transform:none}
-/* 首頁：進場動畫照舊，物件到定位後就停好；只有日曆很慢很輕地左右擺 */
-.cvf.idle .cvo.fl img,.cvf.idle .cvo.hse img,.cvf.idle .cvo.dgo img,.cvf.idle .cvo.ttl img{animation:none!important}
-.cvf.idle .cvo.calo img{transform-origin:75% 0;animation:cvsw149 9s ease-in-out infinite alternate;will-change:transform}
-@keyframes cvsw149{from{transform:rotate(-.6deg)}to{transform:rotate(.6deg)}}
-@media (prefers-reduced-motion:reduce){.cvf.idle .cvo.calo img{animation:none}}
+/* v152 首頁：進場動畫結束、物件到定位後，慢慢上下浮動的呼吸感。每一輪都從靜止位置開始、回到靜止位置，不會突然跳一下。
+   小物件、書頁、標準字＝上下浮動；房子和哈士奇貼著地面，用身體起伏呼吸，腳不離地；日曆掛在上緣，輕輕擺動 */
+@keyframes hvFl{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(calc(var(--dy,-3%)*2 - .4vw)) rotate(var(--r1,1deg))}}
+@keyframes hvTt{0%,100%{transform:translateY(0)}50%{transform:translateY(calc(-2.6% - .25vw))}}
+@keyframes hvHs{0%,100%{transform:scale(1,1)}50%{transform:scale(1.02,.965)}}
+@keyframes hvDg{0%,100%{transform:scale(1,1)}50%{transform:scale(1.008,1.026)}}
+@keyframes hvCal{0%,100%{transform:rotate(0)}25%{transform:rotate(-.9deg)}75%{transform:rotate(.9deg)}}
+.cvf.idle .cvo img{will-change:transform}
+.cvf.idle .cvo.fl img{animation:hvFl calc(var(--t,5s)*1.15) ease-in-out calc(var(--l,0s)*-.22) infinite}
+.cvf.idle .cvo.ttl img{animation:hvTt 5.8s ease-in-out infinite}
+.cvf.idle .cvo.hse img{animation:hvHs 4.8s ease-in-out .4s infinite}
+.cvf.idle .cvo.dgo img{animation:hvDg 4s ease-in-out infinite}
+.cvf.idle .cvo.calo img{transform-origin:75% 0;animation:hvCal 7.5s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){.cvf.idle .cvo img{animation:none!important}}
 /* 首頁副標題：加粗、反白 */
 .cvf .cms2{font-family:var(--sans);font-weight:700;color:#fff;letter-spacing:.02em;text-shadow:0 1px 2px rgba(110,48,8,.75),0 0 10px rgba(140,62,12,.55)}
 @media(max-width:900px){.cvf .cms2{background:#C25F1C;border-radius:18px;padding:14px 18px;text-shadow:none;align-self:stretch}.cvf .cms2 b{color:#FFE9D2!important}}
