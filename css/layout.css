@@ -1865,3 +1865,11 @@ body:has(.mcard) #owb{display:none!important}
 @media(min-width:761px){.kc{width:330px!important;height:608px!important}.kc .kb{padding:14px 16px 12px;gap:8px;overflow:hidden}.kb .kbn li span,.kb .kbr{line-height:1.5}.kbn li b{white-space:nowrap}}
 @media(min-width:761px){.kc{width:340px!important;height:624px!important}.kb .kbn li{grid-template-columns:max-content minmax(0,1fr)!important;column-gap:12px}}
 @media(min-width:761px){.kbh small,.kb .kbn li span,.kb .kbr{word-break:keep-all;overflow-wrap:anywhere}}
+/* v151：新的犬種頭像（專題作者提供的 SVG），不裁圓、不切耳朵 */
+.kdog img,.rgv .kdog img{border-radius:0;object-fit:contain;background:none}
+.rgv .kdog img{width:32px!important;height:32px!important}
+.oc-dog i{overflow:visible}
+.kbh img.kic{background:#fff;padding:6px}
+.rcd .rcc{background:#fff;box-shadow:inset 0 0 0 1.5px #E5CFAF}
+@media(min-width:761px){.kc{width:372px!important}.kb .kbn li{column-gap:8px}.kb .kbn li span,.kb .kbr{line-break:strict}}
+.gd-fam b{text-wrap:balance}
