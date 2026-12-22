@@ -1882,3 +1882,68 @@ body:has(.mcard) #owb{display:none!important}
 .rcd .rcc{background:#fff;box-shadow:inset 0 0 0 1.5px #E5CFAF}
 @media(min-width:761px){.kc{width:372px!important}.kb .kbn li{column-gap:8px}.kb .kbn li span,.kb .kbr{line-break:strict}}
 .gd-fam b{text-wrap:balance}
+
+/* ===== v154 參考「毛毛評估所_動態版」的版面：一個畫面一個重點、留白多、字少 ===== */
+/* 評估題卡 */
+@media(min-width:901px){
+.qz-card{padding:30px 44px 22px!important}
+.qz-card h1{margin-top:4px}.qz-card>p{margin:6px 0 20px!important;font-size:18px}
+.qz .cards{gap:14px!important}.qz .cd{min-height:96px}
+.qz-foot{margin-top:12px}
+}
+/* 配對 */
+.rb div{grid-template-columns:auto minmax(20px,1fr)!important}
+.chk em{display:none}
+.chk span{font:500 var(--fz3)/1.6 var(--sans)}
+.mif .mnote{margin:0;font:400 var(--fz1)/1.6 var(--sans);color:#62767E;word-break:keep-all;text-wrap:balance}
+.mif .mwant,.mif .mwant.ok{padding:0;background:none;font-size:var(--fz2);color:#4A5F69}.mif .mwant.ok{color:#3E6B3A}
+@media(min-width:901px){
+.mif{gap:16px!important;padding:28px 40px!important}.chk{display:grid;gap:10px!important}
+.chk>div{display:flex;align-items:center;gap:12px}.chk i{flex:none;width:26px;height:26px}
+.rdy{padding:16px 22px}.rb{gap:8px 22px!important;margin-top:4px}
+}
+/* 家庭分工、小飼主證 */
+.fdw .fsl .fth{text-wrap:balance}
+@media(min-width:901px){.fdw .fsl{padding:16px!important;gap:6px 10px}.fdw .fgrid{gap:14px!important}
+.rgv .rgtip{display:none}.rgv .rgR{justify-content:center}
+.rgv .rgL{gap:14px!important}}
+/* 日曆頁：字距拉開，選項之間留空 */
+@media(min-width:901px) and (min-height:700px){
+.lf .leaf h2,.lf .leaf .tt2{margin-top:22px!important;font-size:30px!important}
+.lf .leaf .sc{margin:8px 0 18px!important;line-height:1.75}
+.lf .leaf .tdo{margin-bottom:16px!important}.lf .leaf .ops{gap:12px!important}.lf .leaf .opt{min-height:58px}
+}
+/* 回憶錄：照片只留天數、標題、選擇 */
+.pi .ph{position:relative;aspect-ratio:1.15;margin-bottom:14px;overflow:hidden;border-radius:2px}
+/* 照顧準備報告 */
+.m2 .rpn+.rpn{margin-top:clamp(28px,3.4vw,44px)}
+.ens{margin-top:18px;gap:16px}.ens>div{padding:20px 22px}
+.evd{margin-top:18px}.evd h3{margin-bottom:4px}
+.rkid{margin-top:18px;gap:16px}.rk{padding:22px!important;border-width:0!important}
+.rk h4{margin-bottom:14px}.rkp2 .rkg{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:14px}
+.rkc{box-shadow:none}.rkc figcaption{padding:12px 14px 16px;gap:4px}
+.rkc figcaption b{font-size:var(--fz3)}.rkc figcaption span{line-height:1.6}
+.rwarn{margin-top:18px!important;padding:4px 0!important;border:0!important;background:none!important;font-weight:400!important;font-size:var(--fz2)!important;color:#62767E!important;text-align:center;text-wrap:balance}
+.m2 .lr5{margin-top:clamp(40px,5vw,64px)!important}.lr5 .sh2{margin-bottom:18px}
+.lr5d{display:none!important}.lr5c{border:0!important;padding:20px 22px!important;background:#fff!important}
+@media(min-width:901px){.lr5g{grid-template-columns:repeat(6,minmax(0,1fr))!important;gap:16px!important}.lr5g>.lr5c{grid-column:span 2}.lr5g>.lr5c:nth-child(n+4){grid-column:span 3}.lr5g>.lr5c[open]{grid-column:1/-1}}
+.ssn{margin-top:22px}.sph{border-radius:18px!important;box-shadow:none!important}.sea figcaption{padding-top:14px}
+.sea figcaption b{font-size:22px}.sea .sdt,.mlg{display:none!important}.sea p{margin-top:4px;font-size:var(--fz2);line-height:1.6;word-break:keep-all;text-wrap:balance}
+.rdn{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:16px;margin-top:22px}
+.rdn .rdr{max-width:none;width:100%;margin:0;padding:20px;border:0;border-radius:28px;background:#fff}.rdn .rdr svg{max-width:460px}
+.rdn .nxt{margin:0;padding:clamp(24px,3.4vw,44px);border-radius:28px;display:flex;flex-direction:column;justify-content:center;gap:12px}
+.rdn .nxt b{font:900 clamp(24px,2.6vw,32px)/1.35 var(--serif9);color:#FFF7EC}.rdn .nxt p{margin:0;font:400 var(--fz3)/1.8 var(--sans);color:rgba(255,247,236,.85)}
+.rdn .nxt small{letter-spacing:.14em}
+.rcm{border:0!important;border-radius:28px!important;background:#fff!important;margin-top:22px}.rch p+p{margin-top:6px}
+@media(max-width:760px){.rdn{grid-template-columns:1fr}.rk{padding:16px!important}.ens{gap:10px}.ens>div{padding:16px}}
+/* 必修課、未來飼養計畫 */
+.m3 .plv{border-radius:24px!important;box-shadow:none}.m3 .plr{padding:10px 0}
+.m3 .plw .sh2{margin-top:clamp(36px,4vw,52px)}
+.m3 .pll{gap:12px}.m3 .pll button{min-height:58px;border-color:transparent!important;box-shadow:0 6px 16px -12px rgba(30,52,64,.35)}.m3 .pll button.on{border-color:#3E8E63!important}
+.m3 .plh{margin-bottom:18px}
+.mif p.mnote{padding:0!important;background:none!important;border:0!important}
+/* 五個學習面向：「看看」放右上角，件數不換行 */
+.lr5c>summary{position:relative}.lr5s i{position:absolute;right:0;top:0;margin:0!important}.lr5c h4{padding-right:76px}.lr5s{white-space:nowrap;margin-top:4px}.lr5c summary em,.lr5c summary span,.lr5c summary i{white-space:nowrap}.ens em{font-size:max(14px,.5em)!important}.rkc figcaption b{text-wrap:balance;word-break:keep-all;overflow-wrap:anywhere}
+.m3 .pll button span{word-break:keep-all;overflow-wrap:anywhere}
+@media(min-width:901px){.qz-card{translate:0 -28px}}
+.rkc figcaption b{word-break:normal!important;text-wrap:balance!important}
