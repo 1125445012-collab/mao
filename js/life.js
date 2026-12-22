@@ -40,3 +40,16 @@ const put=()=>{if(lb._id!==m.id||!lb.isConnected)return;[...lb.children].forEach
 clearTimeout(lifeShow.t);lifeShow.t=setTimeout(()=>{if(lb._id!==m.id||!lb.isConnected)return;if(S.day<30)lifeMake(lb,lifeOf(S.day+1));if(S.day<29){const n=lifeOf(S.day+2);lifeShow.k=[n.b,n.a].map(s=>{const q=new Image();q.src=s;return q})}},650)};
 lv._ok?put():lv._p.then(put)}
 addEventListener('resize',()=>{const go=()=>$$('#lfb .lv').forEach(lifeFit);if($('#lfb')){go();clearTimeout(lifeFit.t);lifeFit.t=setTimeout(go,350)}});
+/* 回憶錄、照顧準備報告、必修課的圖：用「一生」那一天的圖板。BOARD(天, 犬種) 回傳一格，大小跟著外框，
+   場景蓋滿、狗狗照圖板位置；外框比較扁放不下時，以腳為準等比例縮小狗狗，不裁切。 */
+document.documentElement.classList.add('nsc');
+window.BOARD=(d,br)=>{const b0=S.b;if(br)S.b=br;const m=lifeOf(d),alt=S.b;S.b=b0;requestAnimationFrame(bdAll);return `<div class="bdf" data-d="${d}" data-x="${m.x.join(',')}" data-n="${m.near?1:''}" data-l="${LPIN[m.id]||''}"><img src="${m.b}" alt=""><img class="bda" src="${m.a}" alt="${alt}"></div>`};
+function bdFit(e){const W=e.clientWidth,H=e.clientHeight;if(!W||!H)return;const [a0,a1,a2,a3]=e.dataset.x.split(',').map(Number),near=e.dataset.n,pin=e.dataset.l,cl=(v,a,b)=>Math.max(a,Math.min(b,v)),
+s=Math.max(W/2079,H/1831),iw=2079*s,ih=1831*s,btm=near||a3>.985,top=H*.07,aw=(a2-a0)*iw,ah=(a3-a1)*ih;
+let oy=btm?H-ih:cl(top-a1*ih,H-ih,0);if(!btm&&a3*ih+oy>H*.96)oy=Math.max(H-ih,H*.96-a3*ih);
+const foot=btm?H+(a3-1)*ih:Math.min(H*.97,a3*ih+oy),f=Math.min(1,(foot-top)/ah,near||pin?1:W*.96/aw),ox=cl(W/2-(a0+a2)/2*iw,W-iw,0),w=aw*f,h=ah*f;
+let x=(a0+a2)/2*iw+ox-w/2;if(pin)x=pin=='l'?ox+a0*iw:W-w;else if(f<1||(a0>=0&&a2<=1))x=cl(x,W*.02,Math.max(W*.02,W*.98-w));
+const st=(i,l,t,ww,hh)=>{i.style.cssText=Object.entries({position:'absolute',left:l.toFixed(1)+'px',top:t.toFixed(1)+'px',width:ww.toFixed(1)+'px',height:hh.toFixed(1)+'px',right:'auto',bottom:'auto','max-width':'none','max-height':'none',margin:0,padding:0,transform:'none',filter:'none','object-fit':'fill'}).map(([k,v])=>k+':'+v+'!important').join(';')};
+st(e.children[0],ox,oy,iw,ih);st(e.children[1],x,foot-h,w,h)}
+const bdRO=new ResizeObserver(L=>L.forEach(x=>bdFit(x.target)));
+function bdAll(){$$('.bdf').forEach(e=>{if(!e._o){e._o=1;bdRO.observe(e);bdFit(e)}})}
