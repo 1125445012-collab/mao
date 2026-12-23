@@ -7,8 +7,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Chiron+GoRound+TC:wght@500;700;900&family=Iansui&family=Noto+Sans+TC:wght@400;500;600;700&family=Huninn&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=158">
-<link rel="stylesheet" href="css/layout.css?v=158">
+<link rel="stylesheet" href="css/style.css?v=159">
+<link rel="stylesheet" href="css/layout.css?v=159">
 <!-- 原本版本：和新場景版放在同一個網站，遊玩紀錄加上 classic_ 分開存 -->
 <script>(()=>{const P=Storage.prototype,k=x=>'classic_'+x;for(const m of ['getItem','setItem','removeItem']){const f=P[m];P[m]=function(a,...b){return f.call(this,k(a),...b)}}})()</script>
 </head>
@@ -16,20 +16,20 @@
 <div id="app"></div>
 <canvas id="fx"></canvas>
 
-<script src="js/assets.js?v=158"></script>   <!-- 素材路徑 -->
-<script src="js/data.js?v=158"></script>     <!-- 30 天事件文字 -->
-<script src="js/icons.js?v=158"></script>    <!-- 向量小圖示 -->
-<script src="js/app.js?v=158"></script>      <!-- 封面、評估、配對、日曆、告別、回憶錄 -->
-<script src="js/config.js?v=158"></script>   <!-- 網站網址設定 -->
-<script src="js/qr.js?v=158"></script>       <!-- QR 碼產生器 -->
-<script src="js/card.js?v=158"></script>     <!-- 成果小卡 -->
-<script src="js/share.js?v=158"></script>    <!-- 帶走這份紀錄 -->
-<script src="js/audio.js?v=158"></script>    <!-- 配樂與按鈕音效 -->
-<script src="js/ach.js?v=158"></script>     <!-- 成就系統 -->
-<script src="js/family.js?v=158"></script>  <!-- 家長參與與家庭支持 -->
-<script src="js/guide.js?v=158"></script>   <!-- 遊玩說明 -->
-<script src="js/fit.js?v=158" defer></script>
-<script src="js/test-skip.js?v=158"></script><!-- 測試用 SKIP：開關在 js/config.js 的 SHOW_SKIP -->
+<script src="js/assets.js?v=159"></script>   <!-- 素材路徑 -->
+<script src="js/data.js?v=159"></script>     <!-- 30 天事件文字 -->
+<script src="js/icons.js?v=159"></script>    <!-- 向量小圖示 -->
+<script src="js/app.js?v=159"></script>      <!-- 封面、評估、配對、日曆、告別、回憶錄 -->
+<script src="js/config.js?v=159"></script>   <!-- 網站網址設定 -->
+<script src="js/qr.js?v=159"></script>       <!-- QR 碼產生器 -->
+<script src="js/card.js?v=159"></script>     <!-- 成果小卡 -->
+<script src="js/share.js?v=159"></script>    <!-- 帶走這份紀錄 -->
+<script src="js/audio.js?v=159"></script>    <!-- 配樂與按鈕音效 -->
+<script src="js/ach.js?v=159"></script>     <!-- 成就系統 -->
+<script src="js/family.js?v=159"></script>  <!-- 家長參與與家庭支持 -->
+<script src="js/guide.js?v=159"></script>   <!-- 遊玩說明 -->
+<script src="js/fit.js?v=159" defer></script>
+<script src="js/test-skip.js?v=159"></script><!-- 測試用 SKIP：開關在 js/config.js 的 SHOW_SKIP -->
 <!-- 只有這個 html 檔、旁邊沒有 css、js、assets 資料夾時，不要整頁空白，告訴使用者怎麼開 -->
 <script>if(typeof D=='undefined'||typeof S=='undefined'){document.getElementById('app').innerHTML='<div style="max-width:560px;margin:18vh auto 0;padding:0 24px;font:400 18px/1.8 sans-serif;color:#1E3440;text-align:center"><p style="font-size:26px;font-weight:700;margin:0 0 12px">網頁的檔案沒有放在一起</p><p style="margin:0">請把整個資料夾（css、js、assets）和這個檔案放在一起，壓縮檔要先解壓縮，再打開 index.html。</p></div>'}</script>
 </body>
