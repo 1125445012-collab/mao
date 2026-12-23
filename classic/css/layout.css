@@ -551,7 +551,7 @@ body:has(.rgm) #tskip{z-index:99999}
 .gd-folio{position:absolute;right:22px;bottom:14px;font:500 var(--fz1)/1 var(--num);letter-spacing:.14em;color:#9AA7AD}
 .gd-nav{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:18px}
 .gd-nav [hidden]{display:none!important}
-.gd-pv,.gd-nx{height:44px;padding:0 20px;border-radius:99px;border:1px solid var(--line9);background:#fff;font:600 max(14.5px,var(--fz1))/1 var(--sans);color:var(--ink9);cursor:pointer;white-space:nowrap}
+.gd-pv,.gd-nx{height:44px;padding:0 20px;border-radius:99px;border:1px solid var(--line9);background:#fff;font:600 max(14.5px,var(--fz1))/1 var(--sans);color:var(--ink9);cursor:pointer;white-space:nowrap;display:grid;place-items:center;text-align:center}
 .gd-nx{background:var(--ink9);border-color:var(--ink9);color:#FFF7EC}.gd-nx:hover{background:var(--or,#DE7228);border-color:var(--or,#DE7228)}
 .gd-pv:disabled{opacity:.35;cursor:default}
 .gd-nav .gd-go{margin:0}
@@ -1992,3 +1992,15 @@ body:has(.mcard) #owb{display:none!important}
 @media(min-width:901px) and (max-width:1120px){.lf{grid-template-columns:minmax(0,58fr) minmax(0,42fr)}}
 @media(min-width:1121px) and (max-width:1200px){.lf{grid-template-columns:minmax(0,59fr) minmax(0,41fr)}}
 @media(max-width:480px){.lf .leaf .opt{padding-left:8px!important;padding-right:6px!important;gap:8px!important}}
+/* ===== v159 掃月曆 QR 碼：只看那一天 ===== */
+.qrd .spd,.qrd #tskip,.qrd .leaf .pz{display:none!important}
+.qrb{display:grid;gap:8px;margin-top:16px;position:relative;z-index:2}
+.qrb .tr2{display:flex;align-items:center;justify-content:center;width:100%;min-height:48px;margin:0;text-decoration:none;box-sizing:border-box}
+.qrb>div:not(.ktip){display:flex;gap:8px}
+.qrb button{flex:1;min-height:44px;padding:6px 10px;border:1.5px solid rgba(30,52,64,.22);border-radius:14px;background:#fff;color:var(--ink9);font:500 var(--fz2)/1.35 var(--sans);cursor:pointer;white-space:nowrap;display:grid;place-items:center;text-align:center}
+.qrb button:hover,.qrb button:focus-visible{border-color:var(--or)}
+.qrd .leaf .ops.dn .opt.off{display:none}
+.qrb .ktip{position:static;display:grid;width:auto;box-shadow:none;animation:none;padding:12px 14px;gap:2px;z-index:auto}
+@media(max-width:900px){.qrb{margin-top:8px;gap:6px}.qrb .ktip{padding:7px 12px;gap:0}.qrb .ktip span{line-height:1.45}.qrb .tr2{min-height:46px;padding-top:6px;padding-bottom:6px}.leaf.qra .sc{display:none}}
+/* 選到的選項是深色底，字要用淺色 */
+.lf .leaf .opt.on b{color:#FFF7EC}
