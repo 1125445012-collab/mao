@@ -527,7 +527,7 @@ clearTimeout(S.at);const dv=[S.health,S.happy,S.trust].map((v,i)=>Math.round(v-v
 (S.learn=S.learn||{})[e.id]={d:S.day,ok:oi==0?1:0,read:1};lsave();rsave('play');
 /* v98：選完在場景右上角的空白處跳出小知識小視窗，約 2.5 秒自動消失；翻頁照原本：停一下就自動翻到下一天 */
 /* v149 提示框只留一句話：選對→為什麼；其他→更好的做法。數值照常在系統裡計算，不顯示加減 */{const k=(D.k||{})[e.id]||{},w=oi==0?(k.why||k.next):(k.next||k.why);if(w)kTip(oi,fill(w))}
-/* v146 停留時間依文字長度（選對約 4 秒，其他約 6 秒），讓孩子讀得完；1×／2×／4× 會加快，⏸ 會停住 */ {const T=oi==0?4200:5200;let p=0,last=Date.now();clearInterval(S.wt);S.wt=setInterval(()=>{if(!lf.isConnected||lf.classList.contains('tear')){clearInterval(S.wt);return}const n=Date.now();if(S.sp)p+=(n-last)*S.sp;last=n;const kt=$('.ktip');if(kt)kt.classList.toggle('ps',!S.sp);if(p>=T){clearInterval(S.wt);tear(lf)}},80)}}
+/* v146 停留時間依文字長度（選對約 4 秒，其他約 6 秒），讓孩子讀得完；1×／2×／4× 會加快，⏸ 會停住 */ if(S.qr){qrEnd(lf);return}{const T=oi==0?4200:5200;let p=0,last=Date.now();clearInterval(S.wt);S.wt=setInterval(()=>{if(!lf.isConnected||lf.classList.contains('tear')){clearInterval(S.wt);return}const n=Date.now();if(S.sp)p+=(n-last)*S.sp;last=n;const kt=$('.ktip');if(kt)kt.classList.toggle('ps',!S.sp);if(p>=T){clearInterval(S.wt);tear(lf)}},80)}}
 function kTip(oi,t){const ok=oi===0,sc=$('#scn');if(!sc)return;$$('.ktip').forEach(x=>x.remove());const d=document.createElement('div');d.className='ktip'+(ok?' ok':'');d.setAttribute('role','status');d.innerHTML=`<b>${ok?'🌟 做得很好！':oi==1?'👍 還可以更好':'💡 沒關係，換個方法'}</b><span>${t}</span><i>已暫停・按上方 1× 繼續</i>`;sc.append(d)}
 /* 知識說明彈跳視窗：放在 body 底下；關閉（我懂了／Esc）就翻到下一天 */
 function knowPop(lf,html,id){const m=document.createElement('div');m.className='knm';m.setAttribute('role','dialog');m.setAttribute('aria-modal','true');m.setAttribute('aria-label','知識說明');m.innerHTML=html;
@@ -634,9 +634,9 @@ $$('.opt',ops).forEach(x=>x.classList.add(x==btn?'on':'off'));
 ops.insertAdjacentHTML('afterend',`<div class="rs"><small>RESULT</small>${late?'<p class="hp2 late">時間到——牠等不及了，你還沒做出決定。</p>':''}<p>${fill(o.result)}</p>${hp?`<p class="hp2">${o.helper}。</p>`:''}</div>`);
 $('.pf',m).hidden=false;$('.pb',m).classList.add('end');hud();burstDog(S.health+S.happy<h0);rsave('play')}
 function pclose(){clearInterval(S.iv);const m=$('.pop');if(m)m.remove();S.pop=0;S.ps=null;hud();sched()}
-function sched(){clearInterval(S.rv);const l=$('.leaf:not(.tear)');if(!l||l.dataset.k!='t')return;l._p=l._p||0;let last=Date.now();
+function sched(){clearInterval(S.rv);if(S.qr)return;const l=$('.leaf:not(.tear)');if(!l||l.dataset.k!='t')return;l._p=l._p||0;let last=Date.now();
 S.rv=setInterval(()=>{const n=Date.now();if(S.sp&&!S.hold)l._p+=(n-last)*S.sp;last=n;const z=$('.pz',l);if(z)z.textContent=S.sp?'':'已暫停・按 1× 繼續';if(l._p>=(+l.dataset.du||3600)){clearInterval(S.rv);tear(l)}},80)}
-/* v116 進入高齡期前：先用年齡和身體變化，讓孩子知道狗狗正在慢慢變老（開著時暫停自動翻頁） */ function tear(btn){$$('.knm').forEach(x=>x.remove());const lf=btn.closest('.leaf');if(!lf||lf.classList.contains('tear')||S.pi>=SEQ.length-1)return;$$('.ktip').forEach(x=>{x.classList.add('out');setTimeout(()=>x.remove(),400)});$$('.bub').forEach(x=>x.remove());clearTimeout(S.at);clearInterval(S.rv);S.pi++;if(SEQ[S.pi].t=='f')setTimeout(()=>farewell(),RM?0:120);const pd=SEQ[S.pi].d;if(pd!=S.day)S.time=cl(S.time+10);S.day=pd;const nx=leaf(S.pi),d=.42/Math.min(S.sp||1,2);
+/* v116 進入高齡期前：先用年齡和身體變化，讓孩子知道狗狗正在慢慢變老（開著時暫停自動翻頁） */ function tear(btn){if(S.qr)return;$$('.knm').forEach(x=>x.remove());const lf=btn.closest('.leaf');if(!lf||lf.classList.contains('tear')||S.pi>=SEQ.length-1)return;$$('.ktip').forEach(x=>{x.classList.add('out');setTimeout(()=>x.remove(),400)});$$('.bub').forEach(x=>x.remove());clearTimeout(S.at);clearInterval(S.rv);S.pi++;if(SEQ[S.pi].t=='f')setTimeout(()=>farewell(),RM?0:120);const pd=SEQ[S.pi].d;if(pd!=S.day)S.time=cl(S.time+10);S.day=pd;const nx=leaf(S.pi),d=.42/Math.min(S.sp||1,2);
 lf.style.animationDuration=d+'s';lf.classList.add('tear');$('.cal').append(nx);setTimeout(()=>lf.remove(),RM?320:d*1000+40);hud();nar(S.day);sched();window.ptDay&&ptDay(S.day);window.achDay&&achDay(S.day);rsave(SEQ[S.pi].t=='f'?'end':'play');
 if(matchMedia('(max-width:900px)').matches)scrollTo({top:0,behavior:'smooth'})}
 function go(fn,x,y){if(RM||S.tr){fn();return}S.tr=1;const c=$('.cover');if(c)c.classList.add('go');root.style.setProperty('--x',x+'px');root.style.setProperty('--y',y+'px');burst(x,y);
@@ -934,4 +934,18 @@ else if(t.dataset.ma!=null){const c=t.closest('.mc'),i=+c.dataset.i;R.md=R.md||{
 else if(t.dataset.lr=='f'){FD=pg(FDa,8,{1:4,0:4});R.fd={};R.fs=0;R.fn=0;show(1)}else if(t.dataset.lr=='m'){MY=pg(MYa,6,{1:3,0:2});R.md={};R.my=0;R.mn=0;show(4)}});
 show(0)};
 labInit();m.focus();}
-cover();setTimeout(wbPop,RM?0:700);
+/* v159 掃實體月曆的 QR 碼（index.html?day=a05）：直接打開那一天的日曆頁（不是彈跳視窗）。
+   a/t/g/o＝四種類型，後面兩位數＝第幾天；可加 &dog=哈士奇 指定狗狗，沒指定就用存檔裡同類型的狗，再不然用該類型第一隻。
+   只看這一天：選完停在這頁，不翻下一天；期間不寫入任何存檔，原本玩到一半的進度不會被蓋掉。 */
+const QRD=(()=>{const p=new URLSearchParams(location.search),m=/^([atgo])(\d\d)$/.exec(p.get('day')||''),d=m&&+m[2],c=m&&Object.values(D.C4||{}).find(c=>c.ids&&c.ids[0][0]==m[1]);return c&&d>=1&&d<=30?{d,dogs:c.dogs,dog:c.dogs.includes(p.get('dog'))?p.get('dog'):''}:null})();
+function qrDay(k){const o=rload(),mine=o&&QRD.dogs.includes(o.b)?o:null;stopAll();clearInterval(S.wt);S.b=k||QRD.dog||(mine?mine.b:QRD.dogs[0]);S.qr=1;S.pf={};S.ex=[];S.name=mine&&mine.b==S.b&&mine.name?mine.name:dfn();S.dv=null;init();S.pi=QRD.d-1;S.day=QRD.d;play(1);
+const l=$('.leaf');if(l&&l.dataset.k=='t')qrEnd(l)}
+function qrEnd(l){if(!l||$('.qrb',l))return;const q=l.dataset.k!='t',other=QRD.dogs.find(x=>x!=S.b),e=document.createElement('div');e.className='qrb';
+e.innerHTML=`<a class="tr2" href="index.html">從第 1 天開始玩 →</a><div>${q?'<button type="button" data-q="again">再選一次</button>':''}<button type="button" data-q="dog">看看${other}的這一天</button></div>`;
+e.addEventListener('click',v=>{const t=v.target.closest('[data-q]');if(t)qrDay(t.dataset.q=='dog'?other:S.b)});const kt=q&&$('.ktip');if(kt)e.prepend(kt);l.append(e);l.classList.toggle('qra',q)}
+if(QRD){document.documentElement.classList.add('qrd');
+/* 這一頁只能看，不能動到存檔（聲音開關例外） */
+const P=Storage.prototype,st=P.setItem;P.setItem=function(k,v){if(/mute/i.test(k))st.call(this,k,v)};P.removeItem=()=>{};
+app.addEventListener('click',e=>{const t=e.target.closest('[data-a=home],[data-a=nav],[data-a=back],[data-a=start],[data-a=swap],[data-a=again],[data-a=memo]');if(t){e.stopImmediatePropagation();e.preventDefault();location.href='index.html'}},true);
+document.addEventListener('DOMContentLoaded',()=>{window.achCheck=window.achDay=()=>{};qrDay()})}
+else{cover();setTimeout(wbPop,RM?0:700)}
