@@ -7,10 +7,10 @@
 <title>我的陪伴紀錄｜毛²評估所</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Chiron+GoRound+TC:wght@500;700;900&family=Iansui&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Chiron+GoRound+TC:wght@500;700;900&family=Iansui&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0}
-body{min-height:100svh;background:#FCF3E9;color:#5B3826;font:500 15px/1.7 "Chiron GoRound TC","Noto Sans TC","PingFang TC",sans-serif;padding:env(safe-area-inset-top) 0 calc(28px + env(safe-area-inset-bottom))}
+body{min-height:100svh;background:#FCF3E9;color:#5B3826;font:400 15px/1.7 "Noto Sans TC","PingFang TC",sans-serif;padding:env(safe-area-inset-top) 0 calc(28px + env(safe-area-inset-bottom))}
 main{width:min(560px,100%);margin:0 auto;padding:0 6px}
 #pic{min-height:60svh;display:grid;place-items:center;color:#94603F;font-weight:700;text-align:center;padding:0}
 #pic img{display:block;width:100%;height:auto;-webkit-touch-callout:default}
@@ -42,11 +42,13 @@ svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.2;stroke
   <p id="msg"></p>
   <a class="go" href="index.html">我也來體驗 30 天 →</a>
 </main>
-<script src="js/assets.js?v=154"></script>
-<script src="js/data.js?v=154"></script>
-<script src="js/card.js?v=154"></script>
+<script src="js/assets.js?v=158"></script>
+<script src="js/data.js?v=158"></script>
+<script src="js/card.js?v=158"></script>
 <script>
 (async()=>{
+/* 直接點開（沒有成果資料）就帶到首頁，不要顯示空白頁 */
+if(location.hash.length<2){location.replace('index.html');return}
 const $=s=>document.querySelector(s),say=t=>$('#msg').textContent=t,pic=$('#pic');
 const o=CARD.decode(location.hash.slice(1));
 if(!o){pic.innerHTML='<p>這個連結不完整，沒有找到成果。<br>請再掃描一次 QR 碼。</p>';return}
